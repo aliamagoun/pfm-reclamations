@@ -1,0 +1,21 @@
+name: reclamations
+services:
+  db:
+    build: ./docker/db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?voir .env.example}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?voir .env.example}
+      POSTGRES_DB: ${POSTGRES_DB:?voir .env.example}
+    ports:
+      # Écoute locale uniquement : la base n'est jamais exposée sur le réseau.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

@@ -1,0 +1,643 @@
+# 48 concepts = groupes de gabarit. Un concept (toutes langues) appartient à UN SEUL split.
+# kind : choisit les phrases d'urgence adaptées (general / admin).
+# {lieu} est remplacé par le quartier et la commune dans la langue du texte.
+
+# ---------- VOIRIE ----------
+- id: voi_nid_de_poule
+  theme: voirie
+  service: travaux_voirie
+  split: train
+  kind: general
+  urgencies: [faible, moyenne, haute]
+  article: VOI-2
+  fr:
+    - Il y a un énorme nid-de-poule sur la route {lieu}, les voitures doivent l'éviter en zigzag.
+    - La chaussée est pleine de trous {lieu} et ma voiture a été abîmée.
+  ar: توجد حفرة كبيرة في الطريق {lieu} وتتسبب في إتلاف السيارات.
+  darija_ar: كاين واحد الحفرة كبيرة فالطريق {lieu} والطوموبيلات كيتخسرو بسبابها.
+  darija_latn: kayna wa7d l7ofra kbira f tri9 {lieu}, tomobilat kaytkhasro b sbabha.
+- id: voi_trottoir_casse
+  theme: voirie
+  service: travaux_voirie
+  split: train
+  kind: general
+  urgencies: [faible, moyenne, haute]
+  article: VOI-3
+  fr:
+    - Le trottoir est complètement cassé {lieu}, les piétons marchent sur la route.
+    - Les dalles du trottoir sont arrachées {lieu}, impossible de passer avec une poussette.
+  ar: الرصيف متهالك تماما {lieu} ويضطر الراجلون إلى السير وسط الطريق.
+  darija_ar: الطروطوار مهرس كامل {lieu} والناس كيتمشاو وسط الطريق.
+  darija_latn: trottoir mherress kamel {lieu}, nass kaytmchaw f west tri9.
+- id: voi_trottoir_occupe
+  theme: voirie
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: VOI-5
+  fr:
+    - Un café a installé ses tables sur tout le trottoir {lieu}, on ne peut plus passer.
+    - Des vendeurs occupent toute la voie publique {lieu} avec leurs étals.
+  ar: يحتل مقهى الرصيف بأكمله بالكراسي والطاولات {lieu} ولم يعد بإمكان الراجلين المرور.
+  darija_ar: واحد القهوة حاطة الطوابل والكراسى على الطروطوار كامل {lieu} وما بقيناش كنلقاو منين ندوزو.
+  darija_latn: wa7d l9ahwa 7atta tablat w krassa 3la trottoir kamel {lieu}, ma b9inach n9dro ndozo.
+- id: voi_piste_non_goudronnee
+  theme: voirie
+  service: travaux_voirie
+  split: val
+  kind: general
+  urgencies: [faible, moyenne]
+  article: VOI-1
+  fr:
+    - Notre rue n'a jamais été goudronnée {lieu}, c'est de la boue en hiver et de la poussière en été.
+    - Nous demandons le revêtement de la piste {lieu}, elle devient impraticable dès qu'il pleut.
+  ar: الزنقة التي نسكن بها غير معبدة {lieu} وتتحول إلى أوحال كلما نزل المطر.
+  darija_ar: الزنقة ديالنا ما مزفتاش {lieu} وملي كتطيح الشتا كتولي كلها غيس.
+  darija_latn: zen9a dyalna ma mzeftach {lieu}, mli katti7 chta katwelli kolha ghiss.
+- id: voi_affaissement
+  theme: voirie
+  service: travaux_voirie
+  split: test
+  kind: general
+  urgencies: [moyenne, haute]
+  article: VOI-2
+  fr:
+    - La chaussée s'est affaissée {lieu} et une partie de la route s'enfonce de jour en jour.
+    - Le sol s'est effondré au milieu de la rue {lieu}, l'asphalte est fissuré sur plusieurs mètres.
+  ar: حدث انهيار في جزء من الطريق {lieu} والتشققات تتسع يوما بعد يوم.
+  darija_ar: الطريق هبطات من الوسط {lieu} والشقوق كل نهار كيكبرو.
+  darija_latn: tri9 hebtat mn lwest {lieu}, w cho9o9 kol nhar kaykebro.
+- id: voi_vehicule_abandonne
+  theme: voirie
+  service: police_administrative
+  split: test
+  kind: general
+  urgencies: [faible, moyenne]
+  article: VOI-6
+  fr:
+    - Une voiture abandonnée sans plaques occupe la chaussée {lieu} depuis des mois.
+    - Une épave de camionnette bloque une partie de la rue {lieu}, personne ne vient l'enlever.
+  ar: توجد سيارة مهجورة بدون لوحات ترقيم تحتل جانب الطريق {lieu} ولم يقم أحد بإزالتها.
+  darija_ar: كاينة طوموبيل مخلية بلا نمرة حابسة جنب الطريق {lieu} وحتى واحد ما جا يهزها.
+  darija_latn: kayna tomobil mkhellya bla nemra 7absa jenb tri9 {lieu}, 7ta wa7d ma ja yhezha.
+
+# ---------- EAU ET ASSAINISSEMENT ----------
+- id: eau_fuite
+  theme: eau_assainissement
+  service: eau_assainissement
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: EAU-2
+  fr:
+    - Une canalisation d'eau potable a éclaté {lieu}, l'eau coule dans la rue sans arrêt.
+    - Il y a une grosse fuite d'eau {lieu}, des milliers de litres sont gaspillés.
+  ar: انفجرت قناة الماء الصالح للشرب {lieu} والمياه تتدفق في الشارع دون توقف.
+  darija_ar: تفركع قادوس ديال الما {lieu} والما غادي فالزنقة بلا ما يوقف.
+  darija_latn: tfergue3 9adous dyal lma {lieu}, lma ghadi f zen9a bla ma yw9ef.
+- id: eau_egout_bouche
+  theme: eau_assainissement
+  service: eau_assainissement
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: EAU-3
+  fr:
+    - Les égouts sont bouchés {lieu}, les eaux usées remontent devant les maisons.
+    - Le réseau d'assainissement déborde {lieu}, l'odeur est insupportable.
+  ar: قنوات الصرف الصحي مختنقة {lieu} والمياه العادمة تخرج أمام المنازل.
+  darija_ar: الواد الحار مخنوق {lieu} والما الخانز كيخرج قدام الديور.
+  darija_latn: lwad l7ar mkhno9 {lieu}, lma lkhanez kaykhrej 9eddam dyour.
+- id: eau_tranchee_ouverte
+  theme: eau_assainissement
+  service: travaux_voirie
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: EAU-6
+  fr:
+    - Après la réparation de la conduite d'eau {lieu}, la tranchée n'a jamais été rebouchée ni regoudronnée.
+    - Des travaux d'assainissement sont terminés {lieu} mais la rue est restée creusée, il faut refaire la chaussée.
+  ar: انتهت أشغال إصلاح قناة الماء {lieu} لكن الخندق ترك مفتوحا ولم يعد تزفيت الطريق.
+  darija_ar: صلحو القادوس ديال الما {lieu} وخلاو الطريق محفورة، ما ردموها ما زفتوها.
+  darija_latn: sel7o l9adous dyal lma {lieu} w khellaw tri9 m7foura, la redmoha la zeftoha.
+- id: eau_facture_anormale
+  theme: eau_assainissement
+  service: eau_assainissement
+  split: val
+  kind: admin
+  urgencies: [faible, moyenne]
+  article: EAU-5
+  fr:
+    - Ma facture d'eau a triplé ce mois-ci {lieu} alors que ma consommation n'a pas changé.
+    - Je conteste le montant de ma facture d'eau {lieu}, le compteur n'a pas été relevé.
+  ar: تضاعفت فاتورة الماء ثلاث مرات هذا الشهر {lieu} رغم أن استهلاكي لم يتغير.
+  darija_ar: فاتورة الما جاتني طالعة بزاف هاد الشهر {lieu} وأنا ما زدت والو فالاستهلاك.
+  darija_latn: facture dyal lma jatni tal3a bzaf had chher {lieu}, w ana ma zedt walo f consommation.
+- id: eau_coupure
+  theme: eau_assainissement
+  service: eau_assainissement
+  split: test
+  kind: general
+  urgencies: [moyenne]
+  article: EAU-1
+  fr:
+    - Nous sommes sans eau au robinet {lieu}, sans avoir été prévenus.
+    - L'eau est coupée chaque jour de midi à minuit {lieu}, sans aucune annonce.
+  ar: الماء مقطوع عن منازلنا {lieu} دون أي إشعار مسبق.
+  darija_ar: الما مقطوع علينا فالروبيني {lieu} وما علمنا حتى واحد.
+  darija_latn: lma me9tou3 3lina f robinet {lieu}, w ma 3lemna 7ta wa7d.
+- id: eau_regard_ouvert
+  theme: eau_assainissement
+  service: eau_assainissement
+  split: test
+  kind: general
+  urgencies: [moyenne, haute]
+  article: EAU-4
+  fr:
+    - Une bouche d'égout est restée sans couvercle {lieu}, on ne la voit pas la nuit.
+    - La plaque du regard d'assainissement a disparu {lieu}, le trou est grand ouvert.
+  ar: بالوعة الصرف الصحي بدون غطاء {lieu} ولا يمكن رؤيتها ليلا.
+  darija_ar: البالوعة ديال الواد الحار بلا غطا {lieu} وبالليل ما كتبانش.
+  darija_latn: lballou3a dyal lwad l7ar bla ghta {lieu}, w b lil ma katbanch.
+
+# ---------- ÉCLAIRAGE PUBLIC ----------
+- id: ecl_lampadaire_panne
+  theme: eclairage_public
+  service: eclairage
+  split: train
+  kind: general
+  urgencies: [faible, moyenne, haute]
+  article: ECL-1
+  fr:
+    - Les lampadaires sont en panne {lieu}, toute la rue est dans le noir.
+    - L'éclairage public ne fonctionne plus {lieu}, on n'ose plus sortir le soir.
+  ar: أعمدة الإنارة العمومية معطلة {lieu} والشارع غارق في الظلام.
+  darija_ar: البولات ديال الزنقة خاسرين {lieu} والدنيا ظلام بالليل.
+  darija_latn: lbolat dyal zen9a khasrin {lieu}, denya dlam b lil.
+- id: ecl_cable_denude
+  theme: eclairage_public
+  service: eclairage
+  split: train
+  kind: general
+  urgencies: [haute]
+  article: ECL-3
+  fr:
+    - Des fils électriques dénudés pendent d'un poteau d'éclairage {lieu}, à portée de main.
+    - Le coffret électrique d'un lampadaire est ouvert {lieu}, les câbles sont à nu.
+  ar: أسلاك كهربائية عارية تتدلى من عمود الإنارة {lieu} في متناول اليد.
+  darija_ar: خيوط ديال الضو عريانين مدليين من البوطو {lieu} وأي واحد يقد يقيسهم.
+  darija_latn: khyout dyal do 3eryanin mdelyin mn poteau {lieu}, ay wa7d y9der y9isshom.
+- id: ecl_branches
+  theme: eclairage_public
+  service: proprete
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: ECL-5
+  fr:
+    - Les branches des arbres cachent complètement les lampadaires {lieu}, il faudrait les élaguer.
+    - La lumière publique ne passe plus à travers les arbres {lieu}, ils n'ont pas été taillés depuis longtemps.
+  ar: أغصان الأشجار تحجب ضوء أعمدة الإنارة {lieu} ويجب تقليمها.
+  darija_ar: الشجر كبر وغطى على البولات ديال الزنقة {lieu}، خاص اللي يزبرو.
+  darija_latn: chjer kber w ghetta 3la lbolat dyal zen9a {lieu}, khass li yzebro.
+- id: ecl_allume_jour
+  theme: eclairage_public
+  service: eclairage
+  split: val
+  kind: general
+  urgencies: [faible, moyenne]
+  article: ECL-4
+  fr:
+    - Les lampadaires restent allumés toute la journée {lieu}, c'est du gaspillage d'électricité.
+    - L'éclairage public fonctionne en plein jour {lieu} et s'éteint parfois la nuit.
+  ar: تبقى مصابيح الإنارة العمومية مشتعلة طوال النهار {lieu} وفي ذلك تبذير للكهرباء.
+  darija_ar: البولات ديال الزنقة كيبقاو شاعلين النهار كامل {lieu}، هادشي راه تبذير ديال الضو.
+  darija_latn: lbolat dyal zen9a kayb9aw cha3lin nhar kamel {lieu}, hadchi rah tabdir dyal do.
+- id: ecl_rue_non_equipee
+  theme: eclairage_public
+  service: eclairage
+  split: test
+  kind: general
+  urgencies: [faible, moyenne]
+  article: ECL-2
+  fr:
+    - Notre ruelle n'a aucun point lumineux {lieu}, nous demandons l'installation de lampadaires.
+    - Aucun poteau d'éclairage n'a été prévu dans le nouveau lotissement {lieu}.
+  ar: لا توجد أي أعمدة إنارة في الزقاق {lieu} ونطلب تزويده بالمصابيح.
+  darija_ar: الدرب ديالنا ما فيه حتى بوطو ديال الضو {lieu}، بغيناكم تركبو لينا البولات.
+  darija_latn: derb dyalna ma fih 7ta poteau dyal do {lieu}, bghinakom trekbo lina lbolat.
+- id: ecl_poteau_penche
+  theme: eclairage_public
+  service: eclairage
+  split: test
+  kind: general
+  urgencies: [moyenne, haute]
+  article: ECL-3
+  fr:
+    - Un poteau d'éclairage penche fortement {lieu} et menace de tomber.
+    - La base du lampadaire est rouillée {lieu}, il bouge dès qu'il y a du vent.
+  ar: عمود الإنارة مائل بشكل كبير {lieu} ويوشك على السقوط.
+  darija_ar: البوطو ديال الضو مايل بزاف {lieu} وقريب يطيح.
+  darija_latn: poteau dyal do mayel bzaf {lieu} w 9rib yti7.
+
+# ---------- DÉCHETS ----------
+- id: dec_ramassage_retard
+  theme: dechets
+  service: proprete
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: DEC-1
+  fr:
+    - Le camion de ramassage des ordures n'est pas passé {lieu}, les sacs s'entassent.
+    - Les poubelles ne sont plus vidées {lieu} et les déchets débordent sur la rue.
+  ar: لم تمر شاحنة جمع النفايات {lieu} وتراكمت أكياس الأزبال.
+  darija_ar: الكاميو ديال الزبل ما دازش {lieu} والميكات تجمعو فالزنقة.
+  darija_latn: camion dyal zbel ma dazch {lieu}, w lmikat tjem3o f zen9a.
+- id: dec_bacs_manquants
+  theme: dechets
+  service: proprete
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: DEC-2
+  fr:
+    - Il n'y a pas de bac à ordures {lieu}, les gens jettent leurs sacs par terre.
+    - Le conteneur à déchets a été cassé {lieu} et n'a pas été remplacé.
+  ar: لا توجد حاويات للنفايات {lieu} فيرمي الناس الأزبال على الأرض.
+  darija_ar: ما كاينش الطارو ديال الزبل {lieu} والناس كيلوحو الميكات فالأرض.
+  darija_latn: ma kaynch taro dyal zbel {lieu}, nass kaylou7o lmikat f lard.
+- id: dec_gravats
+  theme: dechets
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: DEC-4
+  fr:
+    - Un entrepreneur a déversé ses gravats de chantier {lieu}, il faudrait le sanctionner.
+    - Un voisin jette les débris de ses travaux sur la voie publique {lieu}, malgré nos remarques.
+  ar: قام مقاول برمي مخلفات البناء {lieu} ونطلب تحرير مخالفة في حقه.
+  darija_ar: واحد المقاول لاح الردم ديال البني {lieu}، خاصكم تخطيوه.
+  darija_latn: wa7d lmo9awil la7 redem dyal lbni {lieu}, khasskom tkhettiweh.
+- id: dec_animal_mort
+  theme: dechets
+  service: proprete
+  split: val
+  kind: general
+  urgencies: [moyenne, haute]
+  article: DEC-5
+  fr:
+    - Le cadavre d'un animal se trouve au bord de la route {lieu}, il faut l'enlever.
+    - Un chien mort est resté près des poubelles {lieu}, les mouches envahissent tout.
+  ar: توجد جثة حيوان على جانب الطريق {lieu} ويجب إزالتها.
+  darija_ar: كاينة شي جيفة ديال حيوان جنب الطريق {lieu}، خاص اللي يهزها.
+  darija_latn: kayna chi jifa dyal 7ayawan jenb tri9 {lieu}, khass li yhezha.
+- id: dec_depotoir_sauvage
+  theme: dechets
+  service: proprete
+  split: test
+  kind: general
+  urgencies: [faible, moyenne, haute]
+  article: DEC-3
+  fr:
+    - Un terrain vide s'est transformé en dépotoir {lieu}, tout le monde y jette ses ordures.
+    - Une décharge sauvage grandit {lieu}, elle attire les rats et les insectes.
+  ar: تحولت قطعة أرضية فارغة إلى مطرح عشوائي للأزبال {lieu}.
+  darija_ar: واحد الأرض خاوية ولات مزبلة {lieu}، كلشي كيلوح فيها الزبل.
+  darija_latn: wa7d lard khawya wellat mzebla {lieu}, kolchi kaylou7 fiha zbel.
+- id: dec_brulage
+  theme: dechets
+  service: police_administrative
+  split: test
+  kind: general
+  urgencies: [moyenne, haute]
+  article: DEC-6
+  fr:
+    - Des gens brûlent des ordures et du plastique {lieu}, la fumée entre chez nous.
+    - Chaque soir quelqu'un met le feu aux déchets {lieu}, l'air est irrespirable.
+  ar: يقوم بعض الأشخاص بحرق الأزبال والبلاستيك {lieu} والدخان يدخل إلى بيوتنا.
+  darija_ar: كاين اللي كيحرق الزبل والميكا {lieu} والدخان كيدخل لينا للديور.
+  darija_latn: kayn li kay7re9 zbel w lmika {lieu}, dekhan kaydkhel lina l dyour.
+
+# ---------- URBANISME ----------
+- id: urb_construction_sans_permis
+  theme: urbanisme
+  service: urbanisme
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: URB-1
+  fr:
+    - Une construction est en cours sans autorisation {lieu}, aucun panneau de permis n'est affiché.
+    - Mon voisin construit sans permis {lieu}, je demande un contrôle.
+  ar: هناك بناء بدون رخصة {lieu} ولا توجد أي لوحة للترخيص.
+  darija_ar: واحد كيبني بلا رخصة {lieu}، بغيناكم تجيو تشوفو.
+  darija_latn: wa7d kaybni bla rokhsa {lieu}, bghinakom tjiw tchoufo.
+- id: urb_batiment_ruine
+  theme: urbanisme
+  service: urbanisme
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: URB-3
+  fr:
+    - Une vieille maison menace de s'effondrer {lieu}, des pierres tombent de la façade.
+    - Un immeuble abandonné est très fissuré {lieu}, nous avons peur qu'il s'écroule.
+  ar: منزل قديم آيل للسقوط {lieu} والحجارة تتساقط من واجهته.
+  darija_ar: كاينة واحد الدار قديمة غادي تريب {lieu} والحجر كيطيح منها.
+  darija_latn: kayna wa7d dar 9dima ghadi trib {lieu}, l7jer kayti7 mnha.
+- id: urb_permis_retard
+  theme: urbanisme
+  service: urbanisme
+  split: train
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: URB-2
+  fr:
+    - J'ai déposé une demande de permis de construire pour un terrain {lieu} et je n'ai aucune réponse.
+    - Mon dossier d'autorisation de construire est bloqué, il concerne une parcelle {lieu}.
+  ar: وضعت طلب رخصة البناء لقطعة أرضية {lieu} ولم أتوصل بأي جواب.
+  darija_ar: حطيت الطلب ديال رخصة البني على واحد الأرض {lieu} وما جاوبني حتى واحد.
+  darija_latn: 7ettit talab dyal rokhsat lbni 3la wa7d lard {lieu}, w ma jawbni 7ta wa7d.
+- id: urb_empietement
+  theme: urbanisme
+  service: urbanisme
+  split: val
+  kind: general
+  urgencies: [faible, moyenne]
+  article: URB-4
+  fr:
+    - Un propriétaire a construit un mur qui empiète sur le passage public {lieu}.
+    - Quelqu'un a clôturé une partie de l'espace vert communal {lieu} pour agrandir sa maison.
+  ar: قام أحد الملاك ببناء سور فوق الممر العمومي {lieu}.
+  darija_ar: واحد بنى حيط وزاد على الممر ديال الناس {lieu}.
+  darija_latn: wa7d bna 7it w zad 3la lmamar dyal nass {lieu}.
+- id: urb_etage_illegal
+  theme: urbanisme
+  service: urbanisme
+  split: test
+  kind: general
+  urgencies: [faible, moyenne]
+  article: URB-1
+  fr:
+    - Un étage supplémentaire a été ajouté à un immeuble {lieu}, au-delà de la hauteur permise.
+    - Le propriétaire d'en face rajoute un quatrième niveau {lieu} alors que son plan en prévoit deux.
+  ar: أضاف صاحب العمارة طابقا إضافيا {lieu} يتجاوز العلو المسموح به.
+  darija_ar: مول العمارة زاد طبقة فوق اللي مسموح ليه {lieu}.
+  darija_latn: moul l3imara zad tab9a fo9 li msmou7 lih {lieu}.
+- id: urb_note_renseignement
+  theme: urbanisme
+  service: urbanisme
+  split: test
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: URB-5
+  fr:
+    - J'attends la note de renseignements urbanistiques pour un terrain {lieu}.
+    - Le certificat de conformité de ma nouvelle maison {lieu} ne m'a pas été délivré.
+  ar: أنتظر الحصول على مذكرة المعلومات التعميرية لقطعة أرضية {lieu}.
+  darija_ar: كنتسنى الورقة ديال المعلومات ديال التعمير على واحد الأرض {lieu}.
+  darija_latn: kantsenna lwer9a dyal lma3loumat dyal ta3mir 3la wa7d lard {lieu}.
+
+# ---------- NUISANCES ----------
+- id: nui_bruit_cafe
+  theme: nuisances
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: NUI-1
+  fr:
+    - Un café met la musique très fort jusqu'à deux heures du matin {lieu}, on ne dort plus.
+    - Une salle des fêtes fait un bruit infernal toutes les nuits {lieu}.
+  ar: مقهى يشغل الموسيقى بصوت مرتفع إلى وقت متأخر من الليل {lieu} ولا نستطيع النوم.
+  darija_ar: واحد القهوة كتطلق الموسيقى مجهدة حتى للجوج ديال الليل {lieu}، ما بقيناش كننعسو.
+  darija_latn: wa7d l9ahwa kattle9 lmosi9a mjehda 7ta l jouj dyal lil {lieu}, ma b9inach kanne3so.
+- id: nui_chantier_nuit
+  theme: nuisances
+  service: urbanisme
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: NUI-2
+  fr:
+    - Un chantier sans autorisation fait du bruit la nuit {lieu}, avec des marteaux-piqueurs.
+    - Les engins d'un chantier de construction travaillent dès cinq heures du matin {lieu}, le bruit est insupportable.
+  ar: ضجيج ورش بناء غير مرخص {lieu} يستمر طوال الليل ويمنعنا من الراحة.
+  darija_ar: واحد الشانطي ديال البني كيدير الصداع بالليل {lieu} وما عندوش الرخصة.
+  darija_latn: wa7d chantier dyal lbni kaydir sda3 b lil {lieu}, w ma 3ndouch rokhsa.
+- id: nui_odeurs_atelier
+  theme: nuisances
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: NUI-3
+  fr:
+    - Une usine dégage des odeurs chimiques très fortes {lieu}, les voisins toussent.
+    - Un atelier de peinture rejette ses vapeurs vers les habitations {lieu}.
+  ar: تنبعث روائح كيميائية قوية من معمل {lieu} ويعاني الجيران من السعال.
+  darija_ar: واحد المعمل كيخرج منو ريحة قاصحة ديال الكيماوي {lieu} والجيران كيكحبو.
+  darija_latn: wa7d lma3mel kaykhrej mno ri7a 9as7a dyal lkimawi {lieu}, jiran kayke7bo.
+- id: nui_chiens_errants
+  theme: nuisances
+  service: police_administrative
+  split: val
+  kind: general
+  urgencies: [moyenne, haute]
+  article: NUI-4
+  fr:
+    - Une meute de chiens errants circule {lieu} et aboie toute la nuit.
+    - Des chiens sans maître poursuivent les passants {lieu}.
+  ar: تتجول كلاب ضالة {lieu} وتطارد المارة.
+  darija_ar: الكلاب الضالة كثرو {lieu} وكيتبعو الناس.
+  darija_latn: lklab dalla ketro {lieu}, w kaytab3o nass.
+- id: nui_atelier_bruyant
+  theme: nuisances
+  service: police_administrative
+  split: test
+  kind: general
+  urgencies: [faible, moyenne]
+  article: NUI-1
+  fr:
+    - Une menuiserie utilise ses machines toute la journée au rez-de-chaussée {lieu}, le vacarme est continu.
+    - Un soudeur travaille devant les maisons {lieu}, le bruit du métal ne s'arrête jamais.
+  ar: ورشة نجارة تشغل آلاتها طوال اليوم أسفل العمارة {lieu} والضجيج لا يتوقف.
+  darija_ar: واحد النجار خدام بالماكينات النهار كامل تحت الديور {lieu} والصداع ما كيحبسش.
+  darija_latn: wa7d nejjar khdam b lmakinat nhar kamel te7t dyour {lieu}, sda3 ma kay7besch.
+- id: nui_moustiques
+  theme: nuisances
+  service: proprete
+  split: test
+  kind: general
+  urgencies: [faible, moyenne, haute]
+  article: NUI-5
+  fr:
+    - Une mare d'eau stagnante attire des nuées de moustiques {lieu}, nous demandons une désinsectisation.
+    - Les moustiques ont envahi nos maisons {lieu}, aucun traitement n'a été fait cette année.
+  ar: انتشر البعوض بكثرة {lieu} بسبب المياه الراكدة ونطلب رش المبيدات.
+  darija_ar: الناموس كثر بزاف {lieu} بسباب الما الواقف، بغيناكم ترشو الدوا.
+  darija_latn: namous kter bzaf {lieu} b sbab lma lwa9ef, bghinakom trecho dwa.
+
+# ---------- TRANSPORT ----------
+- id: tra_bus_retard
+  theme: transport
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: TRA-1
+  fr:
+    - Le bus n'arrive jamais à l'heure {lieu}, on attend parfois plus d'une heure.
+    - La ligne de bus a été supprimée {lieu} sans prévenir les usagers.
+  ar: الحافلة لا تحترم مواعيدها {lieu} وننتظر أحيانا أكثر من ساعة.
+  darija_ar: الطوبيس عمرو ما كيجي فالوقت {lieu}، كنتسناو كثر من ساعة.
+  darija_latn: tobis 3emro ma kayji f lwe9t {lieu}, kantsennaw kter mn sa3a.
+- id: tra_feu_panne
+  theme: transport
+  service: travaux_voirie
+  split: train
+  kind: general
+  urgencies: [moyenne, haute]
+  article: TRA-3
+  fr:
+    - Le feu de circulation est en panne au carrefour {lieu}, les voitures passent toutes en même temps.
+    - Le panneau stop a disparu au croisement {lieu}, il y a souvent des accrochages.
+  ar: إشارة المرور معطلة في ملتقى الطرق {lieu} والسيارات تمر في فوضى.
+  darija_ar: الفيروج خاسر فالكروازما {lieu} والطوموبيلات كيدوزو مخلطين.
+  darija_latn: feu rouge khasser f croisement {lieu}, tomobilat kaydozo mkheltin.
+- id: tra_taxi_tarif
+  theme: transport
+  service: police_administrative
+  split: train
+  kind: general
+  urgencies: [faible, moyenne]
+  article: TRA-2
+  fr:
+    - Les petits taxis refusent de mettre le compteur {lieu} et demandent le prix qu'ils veulent.
+    - Un chauffeur de taxi a refusé de me prendre {lieu} parce que le trajet était trop court.
+  ar: يرفض سائقو سيارات الأجرة تشغيل العداد {lieu} ويطلبون أثمنة مرتفعة.
+  darija_ar: الطاكسيات ما بغاوش يخدمو الكونطور {lieu} وكيطلبو الثمن اللي بغاو.
+  darija_latn: taxiyat ma bghawch ykhedmo lcompteur {lieu}, w kaytelbo taman li bghaw.
+- id: tra_abribus_casse
+  theme: transport
+  service: travaux_voirie
+  split: val
+  kind: general
+  urgencies: [faible, moyenne]
+  article: TRA-4
+  fr:
+    - L'abribus est détruit {lieu}, les voyageurs attendent sous la pluie.
+    - Il n'y a plus ni banc ni toit à l'arrêt de bus {lieu}.
+  ar: مأوى انتظار الحافلات مخرب {lieu} والركاب ينتظرون تحت المطر.
+  darija_ar: البلاصة فين كنتسناو الطوبيس مهرسة {lieu} والناس واقفين تحت الشتا.
+  darija_latn: lblassa fin kantsennaw tobis mherrsa {lieu}, nass wa9fin te7t chta.
+- id: tra_passage_pieton
+  theme: transport
+  service: travaux_voirie
+  split: test
+  kind: general
+  urgencies: [moyenne, haute]
+  article: TRA-5
+  fr:
+    - Il n'y a ni passage piéton ni ralentisseur devant l'école {lieu}, les voitures roulent vite.
+    - Le marquage du passage piéton est effacé {lieu}, les conducteurs ne s'arrêtent plus.
+  ar: لا يوجد ممر للراجلين ولا مخفض للسرعة أمام المدرسة {lieu} والسيارات تسير بسرعة.
+  darija_ar: ما كاين لا باساج بييطون لا ضودان قدام المدرسة {lieu} والطوموبيلات كيجريو.
+  darija_latn: ma kayn la passage pieton la dodane 9eddam lmedrassa {lieu}, tomobilat kayjriw.
+- id: tra_bus_surcharge
+  theme: transport
+  service: police_administrative
+  split: test
+  kind: general
+  urgencies: [faible, moyenne]
+  article: TRA-1
+  fr:
+    - Les autobus sont bondés le matin {lieu}, les élèves restent à l'arrêt faute de place.
+    - Il faut plus de véhicules sur la ligne de bus {lieu}, les passagers voyagent debout et serrés.
+  ar: الحافلات مكتظة كل صباح {lieu} ولا يجد التلاميذ مكانا للركوب.
+  darija_ar: الطوبيسات عامرين كل صباح {lieu} والتلامد كيبقاو بلا بلاصة.
+  darija_latn: tobisat 3amrin kol sba7 {lieu}, tlamed kayb9aw bla blassa.
+
+# ---------- ADMINISTRATION ----------
+- id: adm_acte_naissance
+  theme: administration
+  service: etat_civil_accueil
+  split: train
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: ADM-1
+  fr:
+    - J'ai demandé un acte de naissance à l'état civil {lieu} et il n'est toujours pas prêt.
+    - Il y a une erreur dans mon extrait d'acte de naissance délivré {lieu}, je demande une correction.
+  ar: طلبت عقد الازدياد من مصلحة الحالة المدنية {lieu} ولم يتم تسليمه بعد.
+  darija_ar: طلبت عقد الازدياد من الحالة المدنية {lieu} ومازال ما عطاوهش ليا.
+  darija_latn: tlebt 3a9d lizdiad mn l7ala lmadania {lieu}, w mazal ma 3tawhch lia.
+- id: adm_agent_impoli
+  theme: administration
+  service: etat_civil_accueil
+  split: train
+  kind: admin
+  urgencies: [faible, moyenne]
+  article: ADM-4
+  fr:
+    - L'agent du guichet m'a mal parlé à la commune {lieu} et a refusé de m'expliquer la procédure.
+    - J'ai été mal reçu au bureau communal {lieu}, personne n'a voulu me renseigner.
+  ar: عاملني موظف الشباك بطريقة غير لائقة في مقر الجماعة {lieu} ورفض إرشادي.
+  darija_ar: الموظف اللي فالشباك هضر معايا خايب فالجماعة {lieu} وما بغاش يشرح ليا.
+  darija_latn: lmowaddaf li f guichet hder m3aya khayeb f jama3a {lieu}, w ma bghach ychre7 lia.
+- id: adm_site_web
+  theme: administration
+  service: etat_civil_accueil
+  split: train
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: ADM-5
+  fr:
+    - Le site de la commune affiche une erreur quand je demande un document en ligne, j'habite {lieu}.
+    - Je n'arrive pas à prendre rendez-vous sur le portail de la commune, j'habite {lieu}.
+  ar: الموقع الإلكتروني للجماعة لا يعمل عند طلب الوثائق، وأنا أسكن {lieu}.
+  darija_ar: السيت ديال الجماعة ما خدامش ملي كنطلب الوراق، أنا ساكن {lieu}.
+  darija_latn: site dyal jama3a ma khdamch mli kantleb lwra9, ana saken {lieu}.
+- id: adm_certificat_residence
+  theme: administration
+  service: etat_civil_accueil
+  split: val
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: ADM-2
+  fr:
+    - On m'a demandé trois fois les mêmes papiers pour un certificat administratif {lieu}.
+    - Je n'ai pas encore reçu mon attestation administrative, demandée au bureau {lieu}.
+  ar: طلبت شهادة إدارية من المكتب {lieu} وطلبوا مني نفس الوثائق عدة مرات.
+  darija_ar: بغيت واحد الشهادة إدارية من البيرو {lieu} وكل مرة كيطلبو مني نفس الوراق.
+  darija_latn: bghit wa7d chahada idaria mn lbiro {lieu}, w kol merra kaytelbo mni nefs lwra9.
+- id: adm_file_attente
+  theme: administration
+  service: etat_civil_accueil
+  split: test
+  kind: admin
+  urgencies: [faible, moyenne]
+  article: ADM-3
+  fr:
+    - Un seul guichet est ouvert à la commune {lieu}, la file d'attente dure toute la matinée.
+    - Les bureaux de l'annexe administrative {lieu} ouvrent en retard et ferment avant l'heure.
+  ar: شباك واحد فقط مفتوح في مقر الجماعة {lieu} والانتظار يدوم الصباح كله.
+  darija_ar: كاين غير شباك واحد محلول فالجماعة {lieu} والصف كيدوز فيه الصباح كامل.
+  darija_latn: kayn ghir guichet wa7d me7loul f jama3a {lieu}, saf kaydoz fih sba7 kamel.
+- id: adm_legalisation
+  theme: administration
+  service: etat_civil_accueil
+  split: test
+  kind: admin
+  urgencies: [faible, moyenne, haute]
+  article: ADM-2
+  fr:
+    - Je n'ai pas pu faire légaliser ma signature {lieu}, le responsable était absent.
+    - Le service de légalisation des copies conformes est fermé {lieu} sans explication.
+  ar: لم أتمكن من المصادقة على توقيعي {lieu} بسبب غياب المسؤول.
+  darija_ar: ما قديتش نصحح الإمضاء ديالي {lieu} حيت المسؤول ما كاينش.
+  darija_latn: ma 9dditch nsa7e7 limda dyali {lieu}, 7it lmas2oul ma kaynch.

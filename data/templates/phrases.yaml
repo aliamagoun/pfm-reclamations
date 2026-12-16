@@ -1,0 +1,168 @@
+# Phrases porteuses d'urgence et de sentiment, réparties par split :
+# une phrase vue à l'entraînement n'apparaît jamais en val ni en test.
+urgency:
+  general:
+    faible:
+      train:
+        fr: ["Ce n'est pas urgent mais ce serait bien de s'en occuper.", "Merci de le prévoir quand vous en aurez l'occasion."]
+        ar: ["الأمر ليس مستعجلا لكن نتمنى معالجته.", "المرجو برمجة التدخل عندما تسمح الظروف."]
+        darija_ar: ["ماشي شي حاجة مزروبة ولكن مزيان إلا صلحتوها.", "ملي تلقاو الوقت شوفو لينا هاد المشكل."]
+        darija_latn: ["machi chi 7aja mzerouba walakin mzyan ila sle7toha.", "mli tl9aw lwe9t choufo lina had lmochkil."]
+      val:
+        fr: ["Rien de grave pour l'instant, c'est un simple signalement."]
+        ar: ["لا توجد خطورة حاليا وهذا مجرد إشعار."]
+        darija_ar: ["ما كاين حتى خطر دابا، غير بغيت نعلمكم."]
+        darija_latn: ["ma kayn 7ta khatar daba, ghir bghit n3lemkom."]
+      test:
+        fr: ["Cela peut attendre, je voulais juste vous informer.", "Une intervention dans les prochains mois serait suffisante."]
+        ar: ["يمكن للأمر أن ينتظر وأردت فقط إخباركم.", "يكفي التدخل خلال الأشهر المقبلة."]
+        darija_ar: ["هادشي يقد يتسنى، غير قلت نخبركم.", "واخا غير من هنا لشي شهور تصلحوه."]
+        darija_latn: ["hadchi y9der ytsenna, ghir glt nkhberkom.", "wakha ghir mn hna l chi chhour tsel7oh."]
+    moyenne:
+      train:
+        fr: ["Cela gêne les habitants tous les jours.", "Merci d'intervenir dans les prochains jours."]
+        ar: ["هذا الوضع يزعج السكان يوميا.", "نرجو التدخل خلال الأيام القادمة."]
+        darija_ar: ["هادشي كيبرزط السكان كل نهار.", "بغيناكم تدخلو فهاد الأيام."]
+        darija_latn: ["hadchi kayberzet sokkan kol nhar.", "bghinakom tdakhlo f had liyam."]
+      val:
+        fr: ["La situation complique notre quotidien et doit être réglée bientôt."]
+        ar: ["هذه الوضعية تعقد حياتنا اليومية ويجب حلها قريبا."]
+        darija_ar: ["هادشي صعب علينا المعيشة وخاصو يتحل قريب."]
+        darija_latn: ["hadchi s3eb 3lina lm3icha w khasso yt7el 9rib."]
+      test:
+        fr: ["Tout le quartier en souffre, une solution cette semaine serait la bienvenue.", "Le problème revient sans cesse et perturbe la vie des familles."]
+        ar: ["كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع.", "المشكل يتكرر باستمرار ويؤثر على حياة الأسر."]
+        darija_ar: ["الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة.", "المشكل كل مرة كيرجع ومبرزط العائلات."]
+        darija_latn: ["l7ouma kamla metdarra, yarit tl9aw 7el had simana.", "lmochkil kol merra kayrje3 w mberzet l3a2ilat."]
+    haute:
+      train:
+        fr: ["C'est très dangereux, il faut intervenir aujourd'hui même.", "Une personne a déjà été blessée à cause de cela."]
+        ar: ["الوضع خطير جدا ويجب التدخل اليوم.", "أصيب شخص بجروح بسبب هذا المشكل."]
+        darija_ar: ["هادشي خطر بزاف، خاصكم تجيو اليوم.", "راه تجرح واحد بسباب هادشي."]
+        darija_latn: ["hadchi khatar bzaf, khasskom tjiw lyoum.", "rah tjre7 wa7d b sbab hadchi."]
+      val:
+        fr: ["La vie des enfants est menacée, n'attendez pas un drame."]
+        ar: ["حياة الأطفال مهددة فلا تنتظروا وقوع كارثة."]
+        darija_ar: ["الدراري الصغار فخطر، ما تسناوش حتى توقع شي مصيبة."]
+        darija_latn: ["drari sghar f khatar, ma tsennawch 7ta tw9e3 chi mosiba."]
+      test:
+        fr: ["Quelqu'un risque d'y laisser la vie, envoyez une équipe immédiatement.", "Ma voisine âgée vient d'être transportée à l'hôpital."]
+        ar: ["قد يفقد أحدهم حياته، أرسلوا فريقا على الفور.", "تم نقل جارتي المسنة إلى المستشفى قبل قليل."]
+        darija_ar: ["يقد شي واحد يموت، صيفطو شي فرقة دابا دابا.", "جارتي مرا كبيرة يالاه داوها للسبيطار."]
+        darija_latn: ["y9der chi wa7d ymout, sifto chi fer9a daba daba.", "jarti mra kbira yallah dawha l sbitar."]
+  admin:
+    faible:
+      train:
+        fr: ["Je ne suis pas pressé, je voudrais seulement être informé.", "Il n'y a pas d'échéance de mon côté."]
+        ar: ["لست مستعجلا وأريد فقط بعض المعلومات.", "ليس لدي أي أجل محدد."]
+        darija_ar: ["ما مزروبش، غير بغيت نعرف.", "ما عندي حتى أجل."]
+        darija_latn: ["ma mzroubch, ghir bghit n3ref.", "ma 3ndi 7ta ajal."]
+      val:
+        fr: ["Une réponse quand vous pourrez me conviendra."]
+        ar: ["يكفيني أن تجيبوني عندما يتيسر لكم ذلك."]
+        darija_ar: ["جاوبوني غير ملي تساليو."]
+        darija_latn: ["jawboni ghir mli tsaliw."]
+      test:
+        fr: ["Prenez le temps nécessaire pour étudier ma demande."]
+        ar: ["خذوا الوقت اللازم لدراسة طلبي."]
+        darija_ar: ["خودو وقتكم وشوفو الطلب ديالي."]
+        darija_latn: ["khoudo we9tkom w choufo talab dyali."]
+    moyenne:
+      train:
+        fr: ["J'ai besoin d'une réponse dans les prochains jours.", "Je me suis déjà déplacé plusieurs fois pour rien."]
+        ar: ["أحتاج إلى جواب خلال الأيام القادمة.", "تنقلت عدة مرات دون جدوى."]
+        darija_ar: ["محتاج الجواب فهاد الأيام.", "مشيت وجيت شحال من مرة على والو."]
+        darija_latn: ["me7taj ljawab f had liyam.", "mchit w jit ch7al mn merra 3la walo."]
+      val:
+        fr: ["Cela bloque mes démarches et je voudrais une solution bientôt."]
+        ar: ["هذا يعطل إجراءاتي وأتمنى حلا قريبا."]
+        darija_ar: ["هادشي معطل ليا الغراض ديالي وبغيت شي حل قريب."]
+        darija_latn: ["hadchi m3ettel lia laghrad dyali w bghit chi 7el 9rib."]
+      test:
+        fr: ["Je perds des journées de travail et j'aimerais que ce soit réglé cette semaine."]
+        ar: ["أضيع أيام عملي وأرجو تسوية الأمر هذا الأسبوع."]
+        darija_ar: ["كنضيع نهارات ديال الخدمة، بغيت هادشي يتقاد هاد السيمانة."]
+        darija_latn: ["kandiye3 nharat dyal lkhedma, bghit hadchi yt9ad had simana."]
+    haute:
+      train:
+        fr: ["Le délai expire demain, sinon je perds mes droits.", "J'en ai besoin aujourd'hui pour une hospitalisation."]
+        ar: ["ينتهي الأجل غدا وإلا سأفقد حقوقي.", "أحتاج إلى ذلك اليوم من أجل الدخول إلى المستشفى."]
+        darija_ar: ["الأجل كيسالي غدا وإلا غادي يضيع ليا حقي.", "محتاج هادشي اليوم على ود السبيطار."]
+        darija_latn: ["lajal kaysali ghedda w ila ghadi ydi3 lia 7e99i.", "me7taj hadchi lyoum 3la wed sbitar."]
+      val:
+        fr: ["Mon concours ferme ses inscriptions ce soir."]
+        ar: ["ينتهي التسجيل في المباراة هذا المساء."]
+        darija_ar: ["الكونكور كيسد التسجيل هاد العشية."]
+        darija_latn: ["concours kaysed tasjil had l3chiya."]
+      test:
+        fr: ["Je dois présenter le dossier au tribunal demain matin, c'est ma dernière chance."]
+        ar: ["علي تقديم الملف إلى المحكمة صباح الغد وهذه فرصتي الأخيرة."]
+        darija_ar: ["خاصني نحط الدوسي فالمحكمة غدا الصباح، هادي آخر فرصة ليا."]
+        darija_latn: ["khassni n7et dossier f lme7kama ghedda sba7, hadi akher forsa lia."]
+
+sentiment:
+  neutre:
+    train:
+      fr: ["Merci de votre attention.", "Je vous remercie d'avance pour votre aide."]
+      ar: ["شكرا على اهتمامكم.", "أشكركم مسبقا على مساعدتكم."]
+      darija_ar: ["شكرا على الاهتمام ديالكم.", "الله يجازيكم بخير."]
+      darija_latn: ["chokran 3la lihtimam dyalkom.", "lah yjazikom bikhir."]
+    val:
+      fr: ["Je reste à votre disposition pour toute précision."]
+      ar: ["أبقى رهن إشارتكم لأي توضيح."]
+      darija_ar: ["إلا بغيتو شي معلومة أنا موجود."]
+      darija_latn: ["ila bghito chi ma3louma ana mawjoud."]
+    test:
+      fr: ["Cordialement, bonne journée à toute l'équipe.", "Merci d'avance et bon courage."]
+      ar: ["مع فائق الاحترام والتقدير.", "بارك الله فيكم وفي مجهوداتكم."]
+      darija_ar: ["تحياتي ليكم ونهار مبروك.", "الله يعاونكم على الخدمة."]
+      darija_latn: ["ta7iyati likom w nhar mabrouk.", "lah y3awnkom 3la lkhedma."]
+  mecontent:
+    train:
+      fr: ["Nous sommes déçus par le manque de suivi.", "Je ne suis pas satisfait de la gestion de ce dossier."]
+      ar: ["نحن مستاؤون من غياب المتابعة.", "لست راضيا عن تدبير هذا الملف."]
+      darija_ar: ["ما عاجبناش الحال حيت ما كاين لا متابعة لا والو.", "أنا ما راضيش على هاد الخدمة."]
+      darija_latn: ["ma 3ajbnach l7al 7it ma kayn la motaba3a la walo.", "ana ma radich 3la had lkhedma."]
+    val:
+      fr: ["C'est décevant de devoir encore réclamer."]
+      ar: ["من المؤسف أن نضطر إلى الشكوى من جديد."]
+      darija_ar: ["بصراحة تقلقنا حيت عاودنا شكينا."]
+      darija_latn: ["b saraha t9elle9na 7it 3awdna chkina."]
+    test:
+      fr: ["Nous regrettons que nos demandes restent sans réponse.", "J'attendais mieux de la part de la commune."]
+      ar: ["يؤسفنا أن تبقى طلباتنا دون جواب.", "كنت أنتظر من الجماعة خدمة أفضل."]
+      darija_ar: ["بقا فينا الحال حيت ما جاوبتوناش.", "كنت كنتسنى من الجماعة ما حسن."]
+      darija_latn: ["b9a fina l7al 7it ma jawbtonach.", "kont kantsenna mn jama3a ma 7sen."]
+  en_colere:
+    train:
+      fr: ["C'est une honte, vous vous moquez de nous !", "Y en a marre de votre incompétence !"]
+      ar: ["هذا عار عليكم، أنتم تستهزئون بنا!", "سئمنا من تهاونكم وإهمالكم!"]
+      darija_ar: ["حشومة عليكم، واش كتضحكو علينا!", "عيينا من هاد التخربيق ديالكم!"]
+      darija_latn: ["7chouma 3likom, wach katde7ko 3lina!", "3yina mn had tkherbi9 dyalkom!"]
+    val:
+      fr: ["C'est scandaleux, personne ne fait son travail !"]
+      ar: ["هذه فضيحة، لا أحد يقوم بعمله!"]
+      darija_ar: ["هادي فضيحة، حتى واحد ما كيدير خدمتو!"]
+      darija_latn: ["hadi fdi7a, 7ta wa7d ma kaydir khdemto!"]
+    test:
+      fr: ["Nous sommes furieux, c'est du mépris envers les citoyens !", "Ça suffit, j'en ai ras-le-bol de vos promesses !"]
+      ar: ["نحن غاضبون جدا، هذا احتقار للمواطنين!", "كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!"]
+      darija_ar: ["طلع لينا الدم، هادي حكرة!", "صافي بركا، طلعتو لينا فراسنا بالكذوب!"]
+      darija_latn: ["tle3 lina dem, hadi 7ogra!", "safi baraka, tle3to lina f rasna b lkdoub!"]
+
+# Phrases neutres, sans lien avec les étiquettes : partagées entre splits.
+greeting:
+  fr: ["Bonjour,", "Madame, Monsieur,", "Bonsoir,"]
+  ar: ["السلام عليكم،", "تحية طيبة وبعد،"]
+  darija_ar: ["السلام عليكم،", "سلام،"]
+  darija_latn: ["salam,", "slm,", "salam 3likom,"]
+
+# Données personnelles FICTIVES. {name}, {phone}, {cin}, {email} sont remplis par le générateur.
+pii:
+  fr: ["Je m'appelle {name}, mon numéro est {phone}.", "Contactez-moi au {phone}, CIN {cin}.", "{name}, CIN {cin}, tél. {phone}.", "Vous pouvez m'écrire à {email}."]
+  ar: ["اسمي {name} ورقم هاتفي {phone}.", "رقم بطاقتي الوطنية {cin} وهاتفي {phone}.", "يمكنكم مراسلتي على {email}."]
+  darija_ar: ["سميتي {name} والنمرة ديالي {phone}.", "لاكارط ديالي {cin} وعيطو ليا على {phone}.", "صيفطو ليا على {email}."]
+  darija_latn: ["smiti {name} w nemra dyali {phone}.", "la carte dyali {cin}, 3ayto lia 3la {phone}.", "sifto lia 3la {email}."]
+names:
+  latn: ["Karim Testaoui", "Salma Exempli", "Youssef Fictif", "Nadia Demoui", "Hamid Modelaoui", "Fatima Essaidemo"]
+  arab: ["كريم التجريبي", "سلمى المثالي", "يوسف النموذجي", "نادية الافتراضي", "حميد التجريبي", "فاطمة النموذجي"]
