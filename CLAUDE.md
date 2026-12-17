@@ -16,6 +16,11 @@ MVP en 3 à 4 jours : la démo de bout en bout passe avant tout.
 docker compose up -d --build --wait                        # base
 uv sync                                                    # dépendances
 uv run python -m reclamations.datagen --show 10            # données synthétiques
+uv run python scripts/seed_db.py                           # charge la base (texte masqué)
+uv run python -m reclamations.agents.classifier            # entraîne le classifieur
+uv run python -m evaluation.preprocessing                  # langue, PII, géocodage
+uv run python -m evaluation.classification --split val --tune   # réglage (jamais sur le gold)
+uv run python -m evaluation.classification --split gold    # mesure finale, cache du LLM
 uv run pytest -m "not llm and not db"                      # tests rapides
 uv run pytest                                              # tous (base et Ollama requis)
 uv run ruff check .
@@ -37,6 +42,12 @@ uv run ruff check .
 - **Split par concept** : un concept, toutes langues comprises, reste dans un seul split.
 - Ne jamais écraser `gold_a_valider.csv` (corrections manuelles) ; ne jamais supprimer le modèle `llama3`.
 - PyTorch reste en version CPU : la VRAM est réservée à Ollama.
+
+## Trieur
+- Français et arabe : reformulation en français, puis classement. Darija : classement direct.
+- Fusion par champ : poids du LLM et probabilités du classifieur, par groupe de langues
+  (`data/fusion_weights.json`). Le prompt reprend `docs/guide_annotation.md` : modifier les deux.
+- **Ne jamais modifier le prompt après avoir lu les erreurs du gold** sans le signaler dans le rapport.
 
 ## Méthode
 Étapes 1 à 8, avec arrêt et « go » des étudiants après chacune.

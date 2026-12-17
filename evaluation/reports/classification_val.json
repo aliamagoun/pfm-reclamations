@@ -1,0 +1,152 @@
+{
+  "split": "val",
+  "n": 80,
+  "review": null,
+  "weights": {
+    "standard": {
+      "theme": 0.5,
+      "urgency": 0.5,
+      "service": 0.5,
+      "sentiment": 0.2
+    },
+    "darija": {
+      "theme": 0.5,
+      "urgency": 0.2,
+      "service": 0.25,
+      "sentiment": 0.2
+    }
+  },
+  "meta": {
+    "model": "qwen2.5:7b",
+    "n_examples": 6,
+    "seconds_per_complaint": 1.89
+  },
+  "metrics": {
+    "llm": {
+      "theme": {
+        "f1": 0.924,
+        "by_language": {
+          "fr": 1.0,
+          "ar": 1.0,
+          "darija_ar": 0.771,
+          "darija_latn": 0.433
+        },
+        "gap": 0.567
+      },
+      "urgency": {
+        "f1": 0.79,
+        "by_language": {
+          "fr": 0.902,
+          "ar": 1.0,
+          "darija_ar": 0.445,
+          "darija_latn": 0.41
+        },
+        "gap": 0.59
+      },
+      "service": {
+        "f1": 0.921,
+        "by_language": {
+          "fr": 1.0,
+          "ar": 1.0,
+          "darija_ar": 0.757,
+          "darija_latn": 0.448
+        },
+        "gap": 0.552
+      },
+      "sentiment": {
+        "f1": 0.777,
+        "by_language": {
+          "fr": 0.765,
+          "ar": 0.888,
+          "darija_ar": 0.852,
+          "darija_latn": 0.324
+        },
+        "gap": 0.564
+      }
+    },
+    "classifier": {
+      "theme": {
+        "f1": 0.625,
+        "by_language": {
+          "fr": 0.829,
+          "ar": 0.432,
+          "darija_ar": 0.375,
+          "darija_latn": 0.146
+        },
+        "gap": 0.683
+      },
+      "urgency": {
+        "f1": 0.451,
+        "by_language": {
+          "fr": 0.461,
+          "ar": 0.497,
+          "darija_ar": 0.262,
+          "darija_latn": 0.41
+        },
+        "gap": 0.235
+      },
+      "service": {
+        "f1": 0.461,
+        "by_language": {
+          "fr": 0.5,
+          "ar": 0.531,
+          "darija_ar": 0.314,
+          "darija_latn": 0.139
+        },
+        "gap": 0.392
+      },
+      "sentiment": {
+        "f1": 0.682,
+        "by_language": {
+          "fr": 0.742,
+          "ar": 0.623,
+          "darija_ar": 0.541,
+          "darija_latn": 0.611
+        },
+        "gap": 0.201
+      }
+    },
+    "hybrid": {
+      "theme": {
+        "f1": 0.924,
+        "by_language": {
+          "fr": 1.0,
+          "ar": 1.0,
+          "darija_ar": 0.771,
+          "darija_latn": 0.433
+        },
+        "gap": 0.567
+      },
+      "urgency": {
+        "f1": 0.759,
+        "by_language": {
+          "fr": 0.902,
+          "ar": 1.0,
+          "darija_ar": 0.333,
+          "darija_latn": 0.229
+        },
+        "gap": 0.771
+      },
+      "service": {
+        "f1": 0.921,
+        "by_language": {
+          "fr": 1.0,
+          "ar": 1.0,
+          "darija_ar": 0.757,
+          "darija_latn": 0.448
+        },
+        "gap": 0.552
+      },
+      "sentiment": {
+        "f1": 0.815,
+        "by_language": {
+          "fr": 0.8,
+          "ar": 0.95,
+          "darija_ar": 0.852,
+          "darija_latn": 0.404
+        },
+        "gap": 0.546
+      }
+    }
+  }
+}

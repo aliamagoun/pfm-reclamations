@@ -48,6 +48,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # rend le dossier evaluation/ importable
 markers = [
     "db: nécessite la base PostgreSQL démarrée",
     "llm: nécessite Ollama",

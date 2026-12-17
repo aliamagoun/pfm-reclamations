@@ -30,7 +30,7 @@ Limite : un score obtenu sur des données synthétiques ne garantit pas la perfo
 
 ## Avancement
 - [x] Étape 1 : fondations et données
-- [ ] Étape 2 : prétraitement et Trieur
+- [x] Étape 2 : prétraitement et Trieur
 - [ ] Étape 3 : Enquêteur et Rédacteur
 - [ ] Étape 4 : graphe et boucle humaine
 - [ ] Étape 5 : sécurité et traçabilité

@@ -1,0 +1,459 @@
+{
+ "meta": {
+  "model": "qwen2.5:7b",
+  "n_examples": 6,
+  "seconds_per_complaint": 0.87
+ },
+ "predictions": {
+  "R-0002": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "mecontent"
+  },
+  "R-0003": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "mecontent"
+  },
+  "R-0013": {
+   "theme": "eau_assainissement",
+   "urgency": "moyenne",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0016": {
+   "theme": "urbanisme",
+   "urgency": "haute",
+   "service": "urbanisme",
+   "sentiment": "en_colere"
+  },
+  "R-0021": {
+   "theme": "urbanisme",
+   "urgency": "faible",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0037": {
+   "theme": "urbanisme",
+   "urgency": "haute",
+   "service": "urbanisme",
+   "sentiment": "en_colere"
+  },
+  "R-0038": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "mecontent"
+  },
+  "R-0041": {
+   "theme": "nuisances",
+   "urgency": "moyenne",
+   "service": "police_administrative",
+   "sentiment": "neutre"
+  },
+  "R-0042": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0054": {
+   "theme": "dechets",
+   "urgency": "moyenne",
+   "service": "proprete",
+   "sentiment": "neutre"
+  },
+  "R-0055": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "etat_civil_accueil",
+   "sentiment": "mecontent"
+  },
+  "R-0058": {
+   "theme": "eclairage_public",
+   "urgency": "moyenne",
+   "service": "eclairage",
+   "sentiment": "mecontent"
+  },
+  "R-0060": {
+   "theme": "nuisances",
+   "urgency": "haute",
+   "service": "police_administrative",
+   "sentiment": "en_colere"
+  },
+  "R-0065": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "en_colere"
+  },
+  "R-0067": {
+   "theme": "eau_assainissement",
+   "urgency": "moyenne",
+   "service": "eau_assainissement",
+   "sentiment": "neutre"
+  },
+  "R-0076": {
+   "theme": "transport",
+   "urgency": "faible",
+   "service": "police_administrative",
+   "sentiment": "neutre"
+  },
+  "R-0083": {
+   "theme": "voirie",
+   "urgency": "moyenne",
+   "service": "travaux_voirie",
+   "sentiment": "en_colere"
+  },
+  "R-0090": {
+   "theme": "dechets",
+   "urgency": "faible",
+   "service": "proprete",
+   "sentiment": "mecontent"
+  },
+  "R-0094": {
+   "theme": "dechets",
+   "urgency": "faible",
+   "service": "proprete",
+   "sentiment": "en_colere"
+  },
+  "R-0101": {
+   "theme": "dechets",
+   "urgency": "haute",
+   "service": "proprete",
+   "sentiment": "en_colere"
+  },
+  "R-0102": {
+   "theme": "voirie",
+   "urgency": "moyenne",
+   "service": "travaux_voirie",
+   "sentiment": "neutre"
+  },
+  "R-0107": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0113": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "en_colere"
+  },
+  "R-0118": {
+   "theme": "eau_assainissement",
+   "urgency": "moyenne",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0120": {
+   "theme": "transport",
+   "urgency": "faible",
+   "service": "police_administrative",
+   "sentiment": "en_colere"
+  },
+  "R-0128": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0146": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0149": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "etat_civil_accueil",
+   "sentiment": "mecontent"
+  },
+  "R-0150": {
+   "theme": "urbanisme",
+   "urgency": "haute",
+   "service": "urbanisme",
+   "sentiment": "mecontent"
+  },
+  "R-0153": {
+   "theme": "transport",
+   "urgency": "moyenne",
+   "service": "police_administrative",
+   "sentiment": "mecontent"
+  },
+  "R-0157": {
+   "theme": "dechets",
+   "urgency": "moyenne",
+   "service": "proprete",
+   "sentiment": "mecontent"
+  },
+  "R-0170": {
+   "theme": "eclairage_public",
+   "urgency": "moyenne",
+   "service": "eclairage",
+   "sentiment": "mecontent"
+  },
+  "R-0175": {
+   "theme": "voirie",
+   "urgency": "moyenne",
+   "service": "travaux_voirie",
+   "sentiment": "neutre"
+  },
+  "R-0182": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "etat_civil_accueil",
+   "sentiment": "en_colere"
+  },
+  "R-0188": {
+   "theme": "eclairage_public",
+   "urgency": "haute",
+   "service": "eclairage",
+   "sentiment": "mecontent"
+  },
+  "R-0190": {
+   "theme": "transport",
+   "urgency": "moyenne",
+   "service": "travaux_voirie",
+   "sentiment": "mecontent"
+  },
+  "R-0191": {
+   "theme": "eclairage_public",
+   "urgency": "haute",
+   "service": "eclairage",
+   "sentiment": "mecontent"
+  },
+  "R-0192": {
+   "theme": "transport",
+   "urgency": "moyenne",
+   "service": "police_administrative",
+   "sentiment": "neutre"
+  },
+  "R-0196": {
+   "theme": "nuisances",
+   "urgency": "moyenne",
+   "service": "police_administrative",
+   "sentiment": "mecontent"
+  },
+  "R-0200": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0211": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "urbanisme",
+   "sentiment": "en_colere"
+  },
+  "R-0220": {
+   "theme": "eau_assainissement",
+   "urgency": "faible",
+   "service": "eau_assainissement",
+   "sentiment": "neutre"
+  },
+  "R-0235": {
+   "theme": "nuisances",
+   "urgency": "haute",
+   "service": "police_administrative",
+   "sentiment": "mecontent"
+  },
+  "R-0246": {
+   "theme": "eclairage_public",
+   "urgency": "moyenne",
+   "service": "eclairage",
+   "sentiment": "mecontent"
+  },
+  "R-0263": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0287": {
+   "theme": "eclairage_public",
+   "urgency": "faible",
+   "service": "proprete",
+   "sentiment": "en_colere"
+  },
+  "R-0291": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "mecontent"
+  },
+  "R-0296": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0309": {
+   "theme": "eclairage_public",
+   "urgency": "moyenne",
+   "service": "eclairage",
+   "sentiment": "en_colere"
+  },
+  "R-0315": {
+   "theme": "nuisances",
+   "urgency": "haute",
+   "service": "police_administrative",
+   "sentiment": "en_colere"
+  },
+  "R-0323": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0346": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0348": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "mecontent"
+  },
+  "R-0352": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0354": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "en_colere"
+  },
+  "R-0363": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0365": {
+   "theme": "urbanisme",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0377": {
+   "theme": "dechets",
+   "urgency": "moyenne",
+   "service": "proprete",
+   "sentiment": "neutre"
+  },
+  "R-0379": {
+   "theme": "dechets",
+   "urgency": "faible",
+   "service": "proprete",
+   "sentiment": "neutre"
+  },
+  "R-0383": {
+   "theme": "voirie",
+   "urgency": "faible",
+   "service": "travaux_voirie",
+   "sentiment": "en_colere"
+  },
+  "R-0388": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "neutre"
+  },
+  "R-0394": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "en_colere"
+  },
+  "R-0401": {
+   "theme": "dechets",
+   "urgency": "moyenne",
+   "service": "proprete",
+   "sentiment": "neutre"
+  },
+  "R-0403": {
+   "theme": "eau_assainissement",
+   "urgency": "haute",
+   "service": "eau_assainissement",
+   "sentiment": "mecontent"
+  },
+  "R-0408": {
+   "theme": "administration",
+   "urgency": "haute",
+   "service": "etat_civil_accueil",
+   "sentiment": "mecontent"
+  },
+  "R-0426": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "mecontent"
+  },
+  "R-0428": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "neutre"
+  },
+  "R-0432": {
+   "theme": "voirie",
+   "urgency": "moyenne",
+   "service": "travaux_voirie",
+   "sentiment": "neutre"
+  },
+  "R-0437": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0446": {
+   "theme": "voirie",
+   "urgency": "haute",
+   "service": "travaux_voirie",
+   "sentiment": "mecontent"
+  },
+  "R-0464": {
+   "theme": "urbanisme",
+   "urgency": "moyenne",
+   "service": "urbanisme",
+   "sentiment": "neutre"
+  },
+  "R-0470": {
+   "theme": "transport",
+   "urgency": "faible",
+   "service": "police_administrative",
+   "sentiment": "mecontent"
+  },
+  "R-0476": {
+   "theme": "dechets",
+   "urgency": "faible",
+   "service": "proprete",
+   "sentiment": "neutre"
+  },
+  "R-0487": {
+   "theme": "administration",
+   "urgency": "faible",
+   "service": "etat_civil_accueil",
+   "sentiment": "mecontent"
+  },
+  "R-0496": {
+   "theme": "transport",
+   "urgency": "faible",
+   "service": "police_administrative",
+   "sentiment": "mecontent"
+  }
+ }
+}

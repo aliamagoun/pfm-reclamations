@@ -42,11 +42,11 @@ class LLMClient:
         # Ollama contraint la sortie mais ne montre pas le schéma au modèle : sans ce rappel,
         # il choisit parmi des valeurs qu'il ne connaît pas et se trompe souvent.
         schema_text = json.dumps(schema.model_json_schema(), ensure_ascii=False)
-        instruction = {
-            "role": "system",
-            "content": f"Réponds uniquement en JSON conforme à ce schéma : {schema_text}",
-        }
-        messages = [instruction, *messages]
+        instruction = f"Réponds uniquement en JSON conforme à ce schéma : {schema_text}"
+        if messages[0]["role"] == "system":  # un seul message système, mieux géré par les modèles
+            instruction = f"{messages[0]['content']}\n\n{instruction}"
+            messages = messages[1:]
+        messages = [{"role": "system", "content": instruction}, *messages]
         conversation = list(messages)
         last_error: ValidationError | None = None
         for _ in range(self.settings.llm_max_retries + 1):

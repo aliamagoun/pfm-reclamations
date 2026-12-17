@@ -61,6 +61,16 @@ class Labels(BaseModel):
     sentiment: Sentiment
 
 
+class TriageResult(BaseModel):
+    """Décision du Trieur, avec de quoi l'expliquer."""
+
+    labels: Labels
+    confidence: dict[str, float]  # score fusionné de la valeur retenue, par champ
+    disagreements: list[str]  # champs où le LLM et le classifieur divergent
+    example_ids: list[str]  # exemples few-shot montrés au LLM
+    model: str
+
+
 class PiiItem(BaseModel):
     """Donnée personnelle fictive insérée, conservée pour mesurer le rappel du masquage."""
 
