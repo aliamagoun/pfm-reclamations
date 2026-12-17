@@ -36,6 +36,12 @@ def test_few_shot_examples_come_only_from_train(rows):
     import numpy as np
 
     for row in [r for r in rows.values() if r["is_gold"]][:20]:
-        examples = find_examples(np.array(json.loads(row["embedding"])))
+        vector = np.array(json.loads(row["embedding"]))
+        # Mode évaluation : uniquement le split train.
+        examples = find_examples(vector, train_only=True)
         assert len(examples) == 6
         assert all(rows[e["id"]]["split"] == "train" for e in examples)
+        # Mode normal : des dossiers validés par un humain peuvent s'ajouter,
+        # mais jamais un cas de val ou de test.
+        for example in find_examples(vector):
+            assert example["id"] not in rows or rows[example["id"]]["split"] == "train"

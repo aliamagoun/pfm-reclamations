@@ -107,19 +107,19 @@ _CORRECTED = """
 
 def find_examples(vector: np.ndarray, k: int = N_EXAMPLES,
                   exclude_ids: list[str] | None = None,
-                  use_corrections: bool = True) -> list[dict]:
+                  train_only: bool = False) -> list[dict]:
     """Exemples few-shot, du plus proche au moins proche.
 
     Jusqu'à N_CORRECTIONS dossiers corrigés par un humain, puis les voisins étiquetés : split
     train, ou nouveaux dossiers validés par un humain. Val et test (donc le gold) sont exclus.
-    L'évaluation désactive les corrections pour ne pas dépendre des démonstrations.
+    train_only=True (évaluation) : split train seul, indépendant des dossiers traités.
     """
     exclude_ids = exclude_ids or []
     with connect() as conn:
         conn.execute("SET LOCAL hnsw.ef_search = 200")
         corrected = conn.execute(
             _CORRECTED, (exclude_ids, to_pgvector(vector), N_CORRECTIONS)
-        ).fetchall() if use_corrections else []
+        ).fetchall() if not train_only else []
         exclude_ids = [*exclude_ids, *(e["id"] for e in corrected)]
         return corrected + conn.execute(
             """SELECT c.id, c.text_masked, k.theme, k.urgency, k.service, k.sentiment
@@ -129,10 +129,11 @@ def find_examples(vector: np.ndarray, k: int = N_EXAMPLES,
                    WHERE complaint_id = c.id AND source IN ('reference', 'human')
                    ORDER BY (source = 'human') DESC, created_at DESC LIMIT 1
                ) k ON TRUE
-               WHERE (c.split = 'train' OR (c.split IS NULL AND k.source = 'human'))
+               WHERE (c.split = 'train'
+                      OR (NOT %s AND c.split IS NULL AND k.source = 'human'))
                  AND c.id <> ALL(%s)
                ORDER BY c.embedding <=> %s::vector LIMIT %s""",
-            (exclude_ids, to_pgvector(vector), k - len(corrected)),
+            (train_only, exclude_ids, to_pgvector(vector), k - len(corrected)),
         ).fetchall()
 
 
