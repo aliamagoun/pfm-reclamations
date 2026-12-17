@@ -31,6 +31,33 @@ uv run python scripts/demo.py audit C-...
 ```
 `--date` rejoue une date passée, par exemple pendant le pic d'octobre à Béni Mellal.
 
+## Évaluation
+```
+uv run python -m evaluation.run_all   # tous les indicateurs (caches LLM réutilisés)
+```
+Synthèse : `evaluation/reports/synthese.md`. Principaux résultats :
+
+| Indicateur | Résultat | Cible |
+|---|---|---|
+| F1 macro hybride sur le gold (thème, urgence, service, sentiment) | 0,80 / 0,86 / 0,80 / 0,83 | 0,85 |
+| Masquage PII, rappel sur test | 100 % | |
+| Rappel@5 des articles (test) | 0,97 | |
+| Doublons (test) : précision / rappel | 0,52 / 0,92 | |
+| Pics injectés retrouvés | 2 / 2 | |
+| Brouillons citant l'article attendu (30 cas) | 63 % | |
+| Injections détectées (jeu de développement) | 15 / 15 | |
+| Temps gagné | à mesurer (référence manuelle) | |
+
+## Documentation
+| Document | Contenu |
+|---|---|
+| `docs/architecture.md` | agents, graphe, règles du Superviseur, base |
+| `docs/deploiement.md` | backend, tunnel, Vercel, sécurité |
+| `docs/decisions.md` | décisions de conception et raisons |
+| `docs/note_09_08.md` | protection des données personnelles |
+| `docs/limites.md` | biais, limites et risques |
+| `docs/guide_annotation.md` | taxonomie et règles d'annotation |
+
 ## Données synthétiques
 | | Train | Val | Test | Total |
 |---|---|---|---|---|
@@ -51,4 +78,4 @@ Limite : un score obtenu sur des données synthétiques ne garantit pas la perfo
 - [x] Étape 5 : sécurité et traçabilité
 - [x] Étape 6 : API (voir docs/deploiement.md)
 - [x] Étape 7 : frontend
-- [ ] Étape 8 : évaluation et documentation
+- [x] Étape 8 : évaluation et documentation

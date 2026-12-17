@@ -22,6 +22,7 @@ uv run python -m evaluation.preprocessing                  # langue, PII, géoco
 uv run python -m evaluation.classification --split val --tune   # réglage (jamais sur le gold)
 uv run python -m evaluation.classification --split gold    # mesure finale, cache du LLM
 uv run python -m evaluation.investigation                  # RAG, doublons, signaux
+uv run python -m evaluation.run_all                        # tous les KPI -> reports/synthese.md
 uv run python scripts/demo.py --help                       # démo de bout en bout
 uv run python scripts/verify_audit.py --anchor             # vérifie l'audit, ancre hors base
 uv run uvicorn reclamations.api.main:app --host 127.0.0.1 --port 8000   # API (clé dans .env)

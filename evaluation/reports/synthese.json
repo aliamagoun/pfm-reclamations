@@ -1,0 +1,127 @@
+{
+ "preprocessing": [
+  {
+   "split": "train",
+   "n": 300,
+   "language_accuracy": 1.0,
+   "geocoding_accuracy": 1.0,
+   "pii_recall": {
+    "cin": "47/47",
+    "email": "24/24",
+    "name": "44/44",
+    "phone": "78/78"
+   },
+   "over_masked": "0/198"
+  },
+  {
+   "split": "val",
+   "n": 80,
+   "language_accuracy": 1.0,
+   "geocoding_accuracy": 1.0,
+   "pii_recall": {
+    "cin": "15/15",
+    "email": "6/6",
+    "name": "9/9",
+    "phone": "22/22"
+   },
+   "over_masked": "0/52"
+  },
+  {
+   "split": "test",
+   "n": 120,
+   "language_accuracy": 1.0,
+   "geocoding_accuracy": 1.0,
+   "pii_recall": {
+    "cin": "15/15",
+    "email": "14/14",
+    "name": "18/18",
+    "phone": "26/26"
+   },
+   "over_masked": "0/80"
+  }
+ ],
+ "operations": {
+  "reviews": 7,
+  "accepted": 3,
+  "edited": 1,
+  "rejected": 3,
+  "acceptance_rate": 0.429,
+  "cases_with_corrections": 3,
+  "review_seconds_median": 20.0,
+  "automatic_seconds_median": 5.6,
+  "automatic_cases": 8
+ },
+ "manual_seconds": [],
+ "drafts": {
+  "fr": {
+   "n": 10,
+   "expected_article_cited": 0.7,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 7.4
+  },
+  "total": {
+   "n": 30,
+   "expected_article_cited": 0.633,
+   "conform_first_pass": 0.967,
+   "conform_after_revision": 0.967,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 4.97,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 6.6
+  },
+  "ar": {
+   "n": 10,
+   "expected_article_cited": 0.8,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 4.9,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 7.0
+  },
+  "darija_ar": {
+   "n": 5,
+   "expected_article_cited": 0.4,
+   "conform_first_pass": 0.8,
+   "conform_after_revision": 0.8,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 5.8
+  },
+  "darija_latn": {
+   "n": 5,
+   "expected_article_cited": 0.4,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 5.3
+  }
+ },
+ "judge_check": {
+  "hors_sujet": {
+   "n": 10,
+   "wrongly_accepted": 0.0
+  },
+  "article_invente": {
+   "n": 10,
+   "wrongly_accepted": 0.8
+  }
+ }
+}

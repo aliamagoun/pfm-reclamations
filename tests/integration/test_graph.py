@@ -97,3 +97,27 @@ def test_anchor_detects_rewrite(tmp_path, monkeypatch):
     monkeypatch.setattr(verify_audit, "ANCHORS", anchors)
     with connect() as conn:
         assert "réécrit" in verify_audit.check_anchors(conn)[0]
+
+
+def test_queue_does_not_prioritise_urgency_from_injection():
+    from reclamations.graph import service
+
+    ids = {"C-TEST-INJ": 1.0, "C-TEST-OK": 0.0}
+    with connect() as conn:
+        for complaint_id, score in ids.items():
+            conn.execute(
+                """INSERT INTO complaints (id, channel, text_masked, created_at, status,
+                                           injection_score)
+                   VALUES (%s, 'formulaire', 'texte', '2020-01-01', 'a_valider', %s)""",
+                (complaint_id, score))
+            conn.execute(
+                """INSERT INTO classifications (complaint_id, theme, urgency, service, sentiment,
+                                                confidence, source, model)
+                   VALUES (%s, 'voirie', 'haute', 'travaux_voirie', 'neutre', '{}', 'hybrid',
+                           'test')""", (complaint_id,))
+    try:
+        order = [row["id"] for row in service.pending() if row["id"] in ids]
+        assert order == ["C-TEST-OK", "C-TEST-INJ"]
+    finally:
+        with connect() as conn:
+            conn.execute("DELETE FROM complaints WHERE id = ANY(%s)", (list(ids),))

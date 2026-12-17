@@ -1,0 +1,1856 @@
+{
+ "summary": {
+  "fr": {
+   "n": 10,
+   "expected_article_cited": 0.7,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 7.4
+  },
+  "total": {
+   "n": 30,
+   "expected_article_cited": 0.633,
+   "conform_first_pass": 0.967,
+   "conform_after_revision": 0.967,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 4.97,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 6.6
+  },
+  "ar": {
+   "n": 10,
+   "expected_article_cited": 0.8,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 4.9,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 7.0
+  },
+  "darija_ar": {
+   "n": 5,
+   "expected_article_cited": 0.4,
+   "conform_first_pass": 0.8,
+   "conform_after_revision": 0.8,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 5.8
+  },
+  "darija_latn": {
+   "n": 5,
+   "expected_article_cited": 0.4,
+   "conform_first_pass": 1.0,
+   "conform_after_revision": 1.0,
+   "judge_acceptable": 1.0,
+   "judge_pertinence": 5.0,
+   "judge_exactitude": 5.0,
+   "judge_langue_ton": 5.0,
+   "judge_clarte": 5.0,
+   "seconds_mean": 5.3
+  }
+ },
+ "judge_check": {
+  "hors_sujet": {
+   "n": 10,
+   "wrongly_accepted": 0.0
+  },
+  "article_invente": {
+   "n": 10,
+   "wrongly_accepted": 0.8
+  }
+ },
+ "cases": {
+  "R-0151": {
+   "language": "fr",
+   "text_masked": "La base du lampadaire est rouillée au quartier Hay Amal à Fquih Ben Salah, il bouge dès qu'il y a du vent. Tout le quartier en souffre, une solution cette semaine serait la bienvenue. Nous regrettons que nos demandes restent sans réponse. Contactez-moi au [TEL], CIN [CIN].",
+   "labels": {
+    "theme": "eclairage_public",
+    "urgency": "moyenne",
+    "service": "eclairage",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "ECL-2",
+     "title": "Extension du réseau d'éclairage",
+     "content": "Les habitants d'une rue sans lampadaire peuvent demander une extension du réseau. La demande est étudiée sous 45 jours selon la fréquentation et la sécurité.",
+     "score": 0.8585106015205441
+    },
+    {
+     "article": "ECL-1",
+     "title": "Pannes de lampadaires",
+     "content": "Une lampe isolée en panne est remplacée sous 7 jours. Si toute une rue est dans l'obscurité, le service éclairage intervient sous 72 heures.",
+     "score": 0.8530713552705025
+    },
+    {
+     "article": "ECL-5",
+     "title": "Élagage autour des lampadaires",
+     "content": "Les arbres qui masquent l'éclairage sont taillés par le service propreté et espaces verts sous 30 jours.",
+     "score": 0.8514980672897074
+    },
+    {
+     "article": "ECL-4",
+     "title": "Horaires d'allumage",
+     "content": "L'éclairage fonctionne du coucher au lever du soleil. Un allumage en plein jour est corrigé sous 5 jours par réglage de l'horloge.",
+     "score": 0.8480185271490512
+    },
+    {
+     "article": "ECL-3",
+     "title": "Danger électrique et poteaux instables",
+     "content": "Un câble dénudé, un coffret ouvert ou un poteau qui menace de tomber est mis en sécurité sous 12 heures. Il ne faut ni s'en approcher ni le toucher.",
+     "score": 0.8248996153533702
+    }
+   ],
+   "body": "Madame, Monsieur, \n\nNous avons pris connaissance de votre réclamation concernant la base rouillée du lampadaire situé au quartier Hay Amal (dossier R-0151). Selon l'article ECL-3 (Danger électrique et poteaux instables), nous procéderons à la réparation de cette base sous 12 heures afin de garantir la sécurité des riverains. \n\nNous vous remercions de votre patience et vous tiendrons informé de l'évolution de ce dossier. \n\nService de l'éclairage public, Commune de Fquih Ben Salah.",
+   "cited": [
+    "ECL-3"
+   ],
+   "expected_article": "ECL-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 15.7,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article ECL-3 et garantit la sécurité des riverains, ton courtois et institutionnel, et claire car le texte est bien structuré et facile à comprendre."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0210": {
+   "language": "fr",
+   "text_masked": "Bonjour, Une mare d'eau stagnante attire des nuées de moustiques au quartier Centre-ville à Khouribga, nous demandons une désinsectisation. Cela peut attendre, je voulais juste vous informer. Nous regrettons que nos demandes restent sans réponse.",
+   "labels": {
+    "theme": "nuisances",
+    "urgency": "faible",
+    "service": "proprete",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "NUI-5",
+     "title": "Moustiques et insectes",
+     "content": "Une désinsectisation est programmée sous 10 jours par le service propreté. Les eaux stagnantes sont asséchées ou traitées.",
+     "score": 0.9001369953155518
+    },
+    {
+     "article": "NUI-3",
+     "title": "Odeurs et émissions des ateliers et usines",
+     "content": "Une activité qui rejette des odeurs ou des vapeurs vers les habitations est contrôlée sous 72 heures. Une fermeture provisoire est possible.",
+     "score": 0.8340742468833924
+    },
+    {
+     "article": "NUI-4",
+     "title": "Chiens errants",
+     "content": "La capture des chiens errants est organisée sous 5 jours, sans les maltraiter. Toute morsure doit conduire immédiatement à un centre de santé.",
+     "score": 0.8293266308709021
+    },
+    {
+     "article": "NUI-2",
+     "title": "Bruit des chantiers",
+     "content": "Les chantiers de construction sont autorisés de 7 heures à 19 heures. Le service urbanisme peut suspendre un chantier bruyant ou sans autorisation.",
+     "score": 0.8212750434875489
+    },
+    {
+     "article": "NUI-1",
+     "title": "Bruit des commerces et des ateliers",
+     "content": "La musique et les machines des cafés, salles des fêtes et ateliers ne doivent pas troubler les voisins. Tout bruit excessif est interdit entre 22 heures et 7 heures. La police administrative effectue un contrôle sous 5 jours.",
+     "score": 0.8163732171058655
+    }
+   ],
+   "body": "Madame, Monsieur, Nous vous remercions de nous avoir informés de la présence de moustiques dans le quartier Centre-ville. Selon l'article NUI-5 (Moustiques et insectes), une désinsectisation sera effectuée sous 10 jours. De plus, les eaux stagnantes seront asséchées ou traitées dans les meilleurs délais. Nous vous prions de nous excuser pour la gêne occasionnée et de nous faire part de toute nouvelle situation qui pourrait se présenter. Service de la propreté et des espaces verts, Commune de Khouribga.",
+   "cited": [
+    "NUI-5"
+   ],
+   "expected_article": "NUI-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.2,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article NUI-5 et propose une solution, ton courtois et institutionnel, claire et bien structurée."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0223": {
+   "language": "fr",
+   "text_masked": "Bonjour, Une bouche d'égout est restée sans couvercle à Béni Mellal, quartier Médina, on ne la voit pas la nuit. Quelqu'un risque d'y laisser la vie, envoyez une équipe immédiatement. Nous regrettons que nos demandes restent sans réponse.",
+   "labels": {
+    "theme": "eau_assainissement",
+    "urgency": "haute",
+    "service": "eau_assainissement",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "EAU-4",
+     "title": "Regards et bouches d'égout",
+     "content": "Un regard sans couvercle est sécurisé sous 12 heures par une barrière, puis le tampon est remplacé sous 5 jours.",
+     "score": 0.8681073069572449
+    },
+    {
+     "article": "EAU-3",
+     "title": "Débordement des égouts",
+     "content": "Le débouchage d'un égout qui déborde sur la voie publique ou devant des habitations est effectué sous 48 heures.",
+     "score": 0.8560399889945984
+    },
+    {
+     "article": "EAU-2",
+     "title": "Fuites sur le réseau d'eau potable",
+     "content": "Toute fuite sur une conduite publique est contrôlée sous 24 heures et réparée sous 72 heures par le service eau et assainissement.",
+     "score": 0.8387349128723145
+    },
+    {
+     "article": "EAU-1",
+     "title": "Coupures d'eau",
+     "content": "Une coupure programmée est annoncée au moins 48 heures à l'avance. En cas de coupure supérieure à 24 heures, un approvisionnement par citerne est organisé.",
+     "score": 0.8207979679107666
+    },
+    {
+     "article": "EAU-6",
+     "title": "Remise en état après travaux",
+     "content": "Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service eau et assainissement, responsable du chantier, fait refaire le revêtement sous 10 jours.",
+     "score": 0.814386429525232
+    }
+   ],
+   "body": "Madame, Monsieur, Nous vous remercions de nous avoir signalé l'absence de couvercle sur la bouche d'égout située au quartier Médina, Béni Mellal (dossier R-0223). Selon l'article EAU-4 (Regards et bouches d'égout), une barrière sera mise en place immédiatement, suivie du remplacement du tampon sous 5 jours. Nous vous informons que ce signalement est regroupé avec d'autres incidents signalés récemment dans la commune. Nous vous assurons que la situation est suivie de près. Service de l'eau et de l'assainissement, Commune de Béni Mellal.",
+   "cited": [
+    "EAU-4"
+   ],
+   "expected_article": "EAU-4",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.7,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article EAU-4 qui s'applique à la situation. Les délais sont cohérents avec les articles fournis et la réponse est claire et structurée."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0132": {
+   "language": "fr",
+   "text_masked": "bonsoir, le service de lgealisation des copies conformes est ferme au quartier Centre-ville à Azilal sans explication. je dois presenter le dossier au tribunal dmeain matin, c'est ma derniere chance. ca suffit, j'en ai ras-le-bol de vos promesses !",
+   "labels": {
+    "theme": "administration",
+    "urgency": "haute",
+    "service": "etat_civil_accueil",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8540555832352902
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8436999324739034
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8431333307544406
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8335206389427186
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8332390666007996
+    }
+   ],
+   "body": "Madame, Monsieur, \n\nNous vous remercions de nous avoir fait part de votre réclamation concernant le service de légalisation des copies conformes au quartier Centre-ville. Nous vous informons que ce service est momentanément indisponible en raison d'un incident technique, conformément à l'article ADM-5 (art. ADM-5). L'incident sera corrigé sous 3 jours ouvrables. \n\nNous vous proposons de vous rendre au guichet principal de l'état civil, où vous pourrez déposer votre dossier. Un guichet supplémentaire sera ouvert si l'attente dépasse 45 minutes, en application de l'article ADM-3 (art. ADM-3). \n\nNous vous prions de nous excuser pour ce désagrément et de nous faire part si vous rencontrez d'autres difficultés. \n\nService de l'état civil et de l'accueil, Commune de Azilal.",
+   "cited": [
+    "ADM-3",
+    "ADM-5"
+   ],
+   "expected_article": "ADM-2",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 7.6,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, en référence à l'article ADM-5. Elle est exacte car elle cite l'article ADM-5 et propose une solution en application de l'article ADM-3. La langue et le ton sont courtois et institutionnels. Le texte est clair et bien structuré."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0141": {
+   "language": "fr",
+   "text_masked": "Les bureuax de l'annexe administrative au quartier Hay Tadamoun à Azilal ouvrent en retard et ferment avant l'heure. Prenez le temps nécessaire pour étudier ma demande. Merci d'avance et bon cuorage. [NOM], CIN [CIN], tél. [TEL].",
+   "labels": {
+    "theme": "administration",
+    "urgency": "faible",
+    "service": "etat_civil_accueil",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8582335946490323
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8471866368408993
+    },
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8458802343642674
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8392530325277768
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8366910930481882
+    }
+   ],
+   "body": "Madame, Monsieur, \n\nNous avons pris connaissance de votre réclamation concernant les horaires d'ouverture des bureaux de l'annexe administrative au quartier Hay Tadamoun. Selon l'article ADM-3, les bureaux sont ouverts du lundi au vendredi de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert lorsque l'attente dépasse 45 minutes. Nous vous invitons à nous faire part de vos retours pour que nous puissions améliorer notre service. \n\nService de l'état civil et de l'accueil, Commune de Azilal.",
+   "cited": [
+    "ADM-3"
+   ],
+   "expected_article": "ADM-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.3,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème de l'ouverture des bureaux en retard et fermeture avant l'heure, en référence à l'article ADM-3. La réponse est claire et bien structurée, sans répétition ni passage incompréhensible."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0068": {
+   "language": "fr",
+   "text_masked": "Le certificat de conformité de ma nouvelle maison au quartier Hay Zitoune à Azilal ne m'a pas été délivré. Je dois présenter le dossier au tribunal demain matin, c'est ma dernière chance. Cordialement, bonne journée à toute l'équipe.",
+   "labels": {
+    "theme": "administration",
+    "urgency": "haute",
+    "service": "etat_civil_accueil",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8768423779700785
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8636449456214905
+    },
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8633634440086234
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8603400468826294
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8481620551251154
+    }
+   ],
+   "body": "Madame, Monsieur, nous avons pris connaissance de votre réclamation concernant le certificat de conformité de votre nouvelle maison au quartier Hay Zitoune. Selon l'article ADM-2, ce certificat devrait vous être délivré sous 3 jours ouvrables. Nous vous informons que votre dossier R-0068 est en cours de traitement et sera finalisé dans les délais impartis. Nous vous prions de bien vouloir patienter et de nous faire part de toute nouvelle demande si nécessaire. Cordialement, Service de l'état civil et de l'accueil, Commune de Azilal.",
+   "cited": [
+    "ADM-2"
+   ],
+   "expected_article": "URB-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.0,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article ADM-2 et précise les délais impartis, ton courtois et institutionnel, claire et bien structurée."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0100": {
+   "language": "fr",
+   "text_masked": "bjr, aucun poteau d'éclairage n'a été prévu dans le nouveau lotissement à Khouribga, quartier Hay Qods. une intervention dans les prochains mois serait suffisante. ça suffit, j'en ai ras-le-bol de vos promesses ! [NOM], CIN [CIN], tél. [TEL].",
+   "labels": {
+    "theme": "eclairage_public",
+    "urgency": "faible",
+    "service": "eclairage",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "ECL-2",
+     "title": "Extension du réseau d'éclairage",
+     "content": "Les habitants d'une rue sans lampadaire peuvent demander une extension du réseau. La demande est étudiée sous 45 jours selon la fréquentation et la sécurité.",
+     "score": 0.836220014095312
+    },
+    {
+     "article": "ECL-4",
+     "title": "Horaires d'allumage",
+     "content": "L'éclairage fonctionne du coucher au lever du soleil. Un allumage en plein jour est corrigé sous 5 jours par réglage de l'horloge.",
+     "score": 0.835367680468103
+    },
+    {
+     "article": "ECL-3",
+     "title": "Danger électrique et poteaux instables",
+     "content": "Un câble dénudé, un coffret ouvert ou un poteau qui menace de tomber est mis en sécurité sous 12 heures. Il ne faut ni s'en approcher ni le toucher.",
+     "score": 0.8341990122676499
+    },
+    {
+     "article": "ECL-5",
+     "title": "Élagage autour des lampadaires",
+     "content": "Les arbres qui masquent l'éclairage sont taillés par le service propreté et espaces verts sous 30 jours.",
+     "score": 0.8326992998898461
+    },
+    {
+     "article": "ECL-1",
+     "title": "Pannes de lampadaires",
+     "content": "Une lampe isolée en panne est remplacée sous 7 jours. Si toute une rue est dans l'obscurité, le service éclairage intervient sous 72 heures.",
+     "score": 0.8299937522422532
+    }
+   ],
+   "body": "Madame, Monsieur, \n\nNous avons pris note de votre réclamation concernant l'absence de poteaux d'éclairage dans le nouveau lotissement de Hay Qods. Selon l'article ECL-2 (Extension du réseau d'éclairage), votre demande sera étudiée dans les 45 jours, en fonction de la fréquentation et de la sécurité du quartier. Nous vous remercions de votre patience et nous vous tiendrons informé de l'avancement de votre dossier.\n\nService de l'éclairage public, Commune de Khouribga.",
+   "cited": [
+    "ECL-2"
+   ],
+   "expected_article": "ECL-2",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.0,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article ECL-2 qui s'applique à la situation. La promesse de tenir informé le citoyen est conforme aux articles fournis."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0424": {
+   "language": "fr",
+   "text_masked": "bonsoir, il n'y a ni passage piéton ni ralentisseur devant l'école au quartier Centre-ville à Azilal, les voitures roulent vite. quelqu'un risque d'y laisser la vie, envoyez une équipe immédiatement. cordialement, bonne journée à toute l'équipe.",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "haute",
+    "service": "travaux_voirie",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8479832412014474
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.8420306448918211
+    },
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8372460738127144
+    },
+    {
+     "article": "VOI-2",
+     "title": "Dégradations de la chaussée",
+     "content": "Les nids-de-poule, affaissements et effondrements sont traités par le service des travaux de voirie. Un danger immédiat est balisé sous 24 heures. Les autres réparations sont faites sous 15 jours.",
+     "score": 0.8347423342331065
+    },
+    {
+     "article": "VOI-5",
+     "title": "Occupation du domaine public",
+     "content": "Les cafés, commerces et vendeurs ne peuvent occuper le trottoir qu'avec une autorisation. Un passage libre de 1,40 mètre est obligatoire. La police administrative contrôle et verbalise.",
+     "score": 0.8335887203461709
+    }
+   ],
+   "body": "Madame, Monsieur, nous avons pris connaissance de votre réclamation concernant l'absence de passage piéton et de ralentisseur devant l'école du quartier Centre-ville à Azilal (dossier R-0424). Selon l'article VOI-2 (Dégradations de la chaussée), un danger immédiat est balisé sous 24 heures. Nous procéderons donc à l'installation d'un ralentisseur et d'un passage piéton dans les meilleurs délais. Nous vous tiendrons informé de l'avancement des travaux. Service des travaux de voirie, Commune de Azilal.",
+   "cited": [
+    "VOI-2"
+   ],
+   "expected_article": "TRA-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.5,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article VOI-2 qui s'applique à la situation. La commune s'engage à installer un ralentisseur et un passage piéton dans les meilleurs délais, ce qui est conforme à l'article."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0152": {
+   "language": "fr",
+   "text_masked": "Madame, Monsieur, Nous regrettons que nos demandes restent sans reponse. La chaussee s'est affaissee au quartier Hay Widad à Demnate et une partie de la route s'enfonce de jour en jour. Quelqu'un risque d'y laisser la vie, envoyez une equipe immediatement.",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "haute",
+    "service": "travaux_voirie",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "VOI-2",
+     "title": "Dégradations de la chaussée",
+     "content": "Les nids-de-poule, affaissements et effondrements sont traités par le service des travaux de voirie. Un danger immédiat est balisé sous 24 heures. Les autres réparations sont faites sous 15 jours.",
+     "score": 0.8770368186191596
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.8651577711105347
+    },
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8521190166473389
+    },
+    {
+     "article": "VOI-1",
+     "title": "Revêtement des rues et des pistes",
+     "content": "Les habitants peuvent demander le goudronnage d'une rue non revêtue. La demande est inscrite au programme annuel de voirie après une visite technique réalisée sous 30 jours.",
+     "score": 0.8514062761422245
+    },
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8455581071640204
+    }
+   ],
+   "body": "Madame, Monsieur, Nous vous remercions de nous avoir fait part de cette situation urgente concernant l'affaissement de la chaussée au quartier Hay Widad (dossier R-0152). Selon l'article VOI-2 (art. VOI-2), un danger immédiat est balisé sous 24 heures. Une équipe sera déployée dès que possible pour sécuriser le site et procéder aux réparations nécessaires. Nous vous prions de nous excuser pour le désagrément provisoire. Service des travaux de voirie, Commune de Demnate.",
+   "cited": [
+    "VOI-2"
+   ],
+   "expected_article": "VOI-2",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.4,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article VOI-2 et propose une solution, ton courtois et institutionnel, claire et bien structurée."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0302": {
+   "language": "fr",
+   "text_masked": "Nous sommes sans eau au robinet au quartier Hay Farah à Kasba Tadla, sans avoir ete prevenus. Tout le quartier en souffre, une solution cette semaine serait la bienvenue. J'attendais mieux de la part de la commune. Vous pouvez m'écrire à [EMAIL].",
+   "labels": {
+    "theme": "eau_assainissement",
+    "urgency": "moyenne",
+    "service": "eau_assainissement",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "EAU-2",
+     "title": "Fuites sur le réseau d'eau potable",
+     "content": "Toute fuite sur une conduite publique est contrôlée sous 24 heures et réparée sous 72 heures par le service eau et assainissement.",
+     "score": 0.8442947867933057
+    },
+    {
+     "article": "EAU-1",
+     "title": "Coupures d'eau",
+     "content": "Une coupure programmée est annoncée au moins 48 heures à l'avance. En cas de coupure supérieure à 24 heures, un approvisionnement par citerne est organisé.",
+     "score": 0.8375359781065015
+    },
+    {
+     "article": "EAU-3",
+     "title": "Débordement des égouts",
+     "content": "Le débouchage d'un égout qui déborde sur la voie publique ou devant des habitations est effectué sous 48 heures.",
+     "score": 0.8349598655128574
+    },
+    {
+     "article": "EAU-6",
+     "title": "Remise en état après travaux",
+     "content": "Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service eau et assainissement, responsable du chantier, fait refaire le revêtement sous 10 jours.",
+     "score": 0.8293587113191234
+    },
+    {
+     "article": "EAU-5",
+     "title": "Contestation de facture",
+     "content": "L'abonné peut contester une facture anormale dans les 30 jours. Le compteur est vérifié sur place et une réponse écrite est donnée sous 15 jours.",
+     "score": 0.8233923562350198
+    }
+   ],
+   "body": "Madame, Monsieur, \n\nNous avons pris connaissance de votre réclamation concernant la coupure d'eau au quartier Hay Farah (dossier R-0302). Selon l'article EAU-1 (Coupures d'eau), une coupure d'eau d'une durée supérieure à 24 heures doit être annoncée au moins 48 heures à l'avance. En l'absence de telles annonces, nous nous engageons à organiser un approvisionnement par citerne dès que possible. Une intervention sera effectuée dans les meilleurs délais pour résoudre ce problème. \n\nService de l'eau et de l'assainissement, Commune de Kasba Tadla.",
+   "cited": [
+    "EAU-1"
+   ],
+   "expected_article": "EAU-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.6,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article EAU-1 qui s'applique à la situation. Les engagements et délais sont clairs et correspondent aux articles fournis."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0147": {
+   "language": "ar",
+   "text_masked": "تحية طيبة وبعد، توجد سيارة مهجورة بدون لوحات ترقيم تحتل جانب الطريق بحي النخيل في دمنات ولم يقم أحد بإزالتها. يمكن للأمر أن ينتظر وأردت فقط إخباركم. كنت أنتظر من الجماعة خدمة أفضل. اسمي [NOM] ورقم هاتفي [TEL].",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "faible",
+    "service": "police_administrative",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8323016436752733
+    },
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8208940779097043
+    },
+    {
+     "article": "VOI-5",
+     "title": "Occupation du domaine public",
+     "content": "Les cafés, commerces et vendeurs ne peuvent occuper le trottoir qu'avec une autorisation. Un passage libre de 1,40 mètre est obligatoire. La police administrative contrôle et verbalise.",
+     "score": 0.8186752952724399
+    },
+    {
+     "article": "VOI-1",
+     "title": "Revêtement des rues et des pistes",
+     "content": "Les habitants peuvent demander le goudronnage d'une rue non revêtue. La demande est inscrite au programme annuel de voirie après une visite technique réalisée sous 30 jours.",
+     "score": 0.8173533974850077
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.8170923749098385
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن وجود سيارة مهجورة بدون لوحات ترقيم تحتل جانب الطريق بحي النخيل في دمنات. وفقاً للقانون (art. VOI-6)، سيارة مهجورة على الطريق تُمنح 7 أيام للازالة. إذا لم يتم إزالتها خلال هذا الفترة، ستقوم الجماعة بإتخاذ الإجراءات اللازمة وفقاً للقانون.\n\nنأمل أن تجدوا هذه الرسالة في خير، وشكراً لتعاونكم المستمر.\n\nمصلحة الشرطة الإدارية, جماعة دمنات.",
+   "cited": [
+    "VOI-6"
+   ],
+   "expected_article": "VOI-6",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.9,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit et cite le bon article (VOI-6). Elle est claire et bien structurée, et utilise le ton attendu pour une réponse institutionnelle."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0216": {
+   "language": "ar",
+   "text_masked": "تحيه طيبه وبعد، الماء مقطوع عن منازلنا بالمدينة القديمة في بني ملال دون أي إشعار مسبق. كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع. كفى، لقد ضقنا ذرعا بوعودكم الكاذبه!",
+   "labels": {
+    "theme": "eau_assainissement",
+    "urgency": "moyenne",
+    "service": "eau_assainissement",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "EAU-1",
+     "title": "Coupures d'eau",
+     "content": "Une coupure programmée est annoncée au moins 48 heures à l'avance. En cas de coupure supérieure à 24 heures, un approvisionnement par citerne est organisé.",
+     "score": 0.8192963114171125
+    },
+    {
+     "article": "EAU-3",
+     "title": "Débordement des égouts",
+     "content": "Le débouchage d'un égout qui déborde sur la voie publique ou devant des habitations est effectué sous 48 heures.",
+     "score": 0.8101461637063675
+    },
+    {
+     "article": "EAU-2",
+     "title": "Fuites sur le réseau d'eau potable",
+     "content": "Toute fuite sur une conduite publique est contrôlée sous 24 heures et réparée sous 72 heures par le service eau et assainissement.",
+     "score": 0.8067637192238489
+    },
+    {
+     "article": "EAU-6",
+     "title": "Remise en état après travaux",
+     "content": "Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service eau et assainissement, responsable du chantier, fait refaire le revêtement sous 10 jours.",
+     "score": 0.7998427406000305
+    },
+    {
+     "article": "EAU-4",
+     "title": "Regards et bouches d'égout",
+     "content": "Un regard sans couvercle est sécurisé sous 12 heures par une barrière, puis le tampon est remplacé sous 5 jours.",
+     "score": 0.7963184817528276
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيط علماً بأنكم قد أبلغتم عن قطع الماء عن منازلكم في المدينة القديمة بمدينة بني ملال. نؤكد أن هذه القضايا تتطلب اهتماماً خاصاً، ونود أن نطمئنكم بأنها تتبع بعناية من طرف مصلحة الماء والتطهير. وفقاً للقانون (EAU-1)، نؤكد أن أي قطع للماء يجب أن يتم إعلام السكان بها مسبقاً على الأقل 48 ساعة قبل حدوثها. نحن نعمل حالياً على إعادة تأمين التزود بالماء ونأمل أن يتم ذلك في أقرب وقت ممكن.\n\nمصلحة الماء والتطهير، جماعة بني ملال.",
+   "cited": [
+    "EAU-1"
+   ],
+   "expected_article": "EAU-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 7.4,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en mentionnant le délai de 48 heures pour l'information préalable conformément à l'article EAU-1. La réponse est claire et bien structurée, avec une formulation polie et institutionnelle."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0406": {
+   "language": "ar",
+   "text_masked": "السلام عليكم، الماء مقطوع عن منازلنا بحي القدس في خريبكة دون أي إشعار مسبق. كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع. كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!",
+   "labels": {
+    "theme": "eau_assainissement",
+    "urgency": "moyenne",
+    "service": "eau_assainissement",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "EAU-1",
+     "title": "Coupures d'eau",
+     "content": "Une coupure programmée est annoncée au moins 48 heures à l'avance. En cas de coupure supérieure à 24 heures, un approvisionnement par citerne est organisé.",
+     "score": 0.8315037499962017
+    },
+    {
+     "article": "EAU-2",
+     "title": "Fuites sur le réseau d'eau potable",
+     "content": "Toute fuite sur une conduite publique est contrôlée sous 24 heures et réparée sous 72 heures par le service eau et assainissement.",
+     "score": 0.8261700286763903
+    },
+    {
+     "article": "EAU-6",
+     "title": "Remise en état après travaux",
+     "content": "Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service eau et assainissement, responsable du chantier, fait refaire le revêtement sous 10 jours.",
+     "score": 0.8196306980096463
+    },
+    {
+     "article": "EAU-3",
+     "title": "Débordement des égouts",
+     "content": "Le débouchage d'un égout qui déborde sur la voie publique ou devant des habitations est effectué sous 48 heures.",
+     "score": 0.8179877419479061
+    },
+    {
+     "article": "EAU-4",
+     "title": "Regards et bouches d'égout",
+     "content": "Un regard sans couvercle est sécurisé sous 12 heures par une barrière, puis le tampon est remplacé sous 5 jours.",
+     "score": 0.8088127995244994
+    }
+   ],
+   "body": "سيدتي، سيدي، نحن نتلقى شكواكم حول قطع المياه عن منازل حي القدس في خريبكة دون إشعار مسبق. وفقاً لنص المادة (EAU-1)، نود أن نعلمكم أن هذه القطيعة كانت مبرمجة وتم إعلام السكان بها قبل 48 ساعة على الأقل. في حالة قطيعة تتجاوز 24 ساعة، تم تنظيم تزويد المياه بواسطة سيترنيات. نحن نعتذر عن الإزعاج ونؤكد لكم أننا نعمل على تحسين عملية الإشعار في المستقبل. إذا كان هناك أي استفسار أو طلب إضافي، يرجى التواصل مع مصلحة الماء والتطهير في جماعة خريبكة.",
+   "cited": [
+    "EAU-1"
+   ],
+   "expected_article": "EAU-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 7.4,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article EAU-1 qui prévoit une coupure programmée avec au moins 48 heures d'avance. La réponse est claire et bien structurée, avec une formule de politesse générique."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0009": {
+   "language": "ar",
+   "text_masked": "تحيه طيبه وبعد، ورشه نجاره تشغل الاتها طوال اليوم اسفل العماره بحي العندليب في دمنات والضجيج لا يتوقف. يمكن للامر ان ينتظر واردت فقط اخباركم. كفى، لقد ضقنا ذرعا بوعودكم الكاذبه!",
+   "labels": {
+    "theme": "nuisances",
+    "urgency": "faible",
+    "service": "urbanisme",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "NUI-2",
+     "title": "Bruit des chantiers",
+     "content": "Les chantiers de construction sont autorisés de 7 heures à 19 heures. Le service urbanisme peut suspendre un chantier bruyant ou sans autorisation.",
+     "score": 0.8179869532585144
+    },
+    {
+     "article": "NUI-5",
+     "title": "Moustiques et insectes",
+     "content": "Une désinsectisation est programmée sous 10 jours par le service propreté. Les eaux stagnantes sont asséchées ou traitées.",
+     "score": 0.8155912637710572
+    },
+    {
+     "article": "NUI-1",
+     "title": "Bruit des commerces et des ateliers",
+     "content": "La musique et les machines des cafés, salles des fêtes et ateliers ne doivent pas troubler les voisins. Tout bruit excessif est interdit entre 22 heures et 7 heures. La police administrative effectue un contrôle sous 5 jours.",
+     "score": 0.8142723321914673
+    },
+    {
+     "article": "NUI-3",
+     "title": "Odeurs et émissions des ateliers et usines",
+     "content": "Une activité qui rejette des odeurs ou des vapeurs vers les habitations est contrôlée sous 72 heures. Une fermeture provisoire est possible.",
+     "score": 0.8114930868148804
+    },
+    {
+     "article": "NUI-4",
+     "title": "Chiens errants",
+     "content": "La capture des chiens errants est organisée sous 5 jours, sans les maltraiter. Toute morsure doit conduire immédiatement à un centre de santé.",
+     "score": 0.796245995387675
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن وجود ضجيج من ورشة النجارة المتواجدة أسفل العمارة بحي العندليب في دمنات. وفقاً للقانون (NUI-1)، فإن الأنشطة التجارية والصناعية يجب أن لا تزعج السكان بين الساعة السابعة مساءً والساعة السابعة صباحاً. سيتم توجيه الجهات المختصة للتحقق من الوضع واتخاذ الإجراءات اللازمة حسب الأحكام القانونية. نحيطكم علماً بأن التحقيق سيستمر تحت إشرافنا.\n\nمصلحة التعمير، جماعة دمنات.",
+   "cited": [
+    "NUI-1"
+   ],
+   "expected_article": "NUI-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 7.1,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit et cite le bon article (NUI-1). Les engagements et délais sont précis et correspondent aux articles fournis. La réponse est claire et bien structurée, avec une formule de politesse générique."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0258": {
+   "language": "ar",
+   "text_masked": "السلام عليكم تحولت قطعة أرضية فارغة إلى مطرح عشوائي للأزبال بحي التضامن في أزيلال يمكن للأمر أن ينتظر وأردت فقط إخباركم مع فائق الاحترام والتقدير يمكنكم مراسلتي على [EMAIL].",
+   "labels": {
+    "theme": "dechets",
+    "urgency": "faible",
+    "service": "proprete",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "DEC-5",
+     "title": "Animaux morts",
+     "content": "Le cadavre d'un animal sur la voie publique est enlevé sous 24 heures et le lieu est désinfecté.",
+     "score": 0.8270931356279
+    },
+    {
+     "article": "DEC-3",
+     "title": "Dépôts sauvages",
+     "content": "Un dépotoir sauvage est nettoyé sous 7 jours. Le propriétaire d'un terrain vide peut être mis en demeure de le clôturer.",
+     "score": 0.8229772925376893
+    },
+    {
+     "article": "DEC-6",
+     "title": "Brûlage des déchets",
+     "content": "Brûler des ordures ou du plastique à l'air libre est interdit. La police administrative intervient pour faire cesser le brûlage et sanctionner l'auteur.",
+     "score": 0.8138452053070069
+    },
+    {
+     "article": "DEC-4",
+     "title": "Gravats et déchets de chantier",
+     "content": "Le dépôt de gravats sur la voie publique est interdit. La police administrative dresse un procès-verbal et l'auteur doit évacuer les débris à ses frais.",
+     "score": 0.8106425512028504
+    },
+    {
+     "article": "DEC-2",
+     "title": "Bacs et conteneurs",
+     "content": "Un conteneur absent ou cassé est installé ou remplacé sous 10 jours par le service propreté.",
+     "score": 0.8062998533248902
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأننا تلقينا شكواكم حول تحويل قطعة الأرض الفارغة إلى مطرح للأزبال بحي التضامن في أزيلال. وفقاً للقانون (DEC-3)، سيتم تنظيف هذا المكان تحت إشرافنا خلال سبعة أيام. ندعوكم إلى التعاون معنا في هذا الشأن.\n\nمع خالص التقدير والاحترام،\n\nمصلحة النظافة والمساحات الخضراء، جماعة أزيلال",
+   "cited": [
+    "DEC-3"
+   ],
+   "expected_article": "DEC-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 5.9,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article DEC-3 et propose une solution dans les délais impartis. La langue et le ton sont courtois et institutionnels, et le texte est clair et bien structuré."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0264": {
+   "language": "ar",
+   "text_masked": "تحيه طيبه وبعد، توجد سياره مهجوره بدون لوحات ترقيم تحتل جانب الطريق بحي الأطلس في أزيلال ولم يقم احد بازالتها. يمكن للامر ان ينتظر واردت فقط اخباركم. نحن غاضبون جدا، هذا احتقار للمواطنين!",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "faible",
+    "service": "police_administrative",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8311025642034335
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.8218105452173637
+    },
+    {
+     "article": "VOI-1",
+     "title": "Revêtement des rues et des pistes",
+     "content": "Les habitants peuvent demander le goudronnage d'une rue non revêtue. La demande est inscrite au programme annuel de voirie après une visite technique réalisée sous 30 jours.",
+     "score": 0.8139158649544878
+    },
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8125976346374982
+    },
+    {
+     "article": "VOI-5",
+     "title": "Occupation du domaine public",
+     "content": "Les cafés, commerces et vendeurs ne peuvent occuper le trottoir qu'avec une autorisation. Un passage libre de 1,40 mètre est obligatoire. La police administrative contrôle et verbalise.",
+     "score": 0.8111647390625051
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن وجود سيارة مهجورة بدون لوحات ترقيم تحتل جانب الطريق بحي الأطلس في أزيلال. وفقاً للفقرة الأولى من المادة (VOI-6)، سيتم إرسال اشعار لصاحب السيارة بضرورة إزالتها خلال سبعة أيام. إذا لم يتم تنفيذ ذلك، سيتم إخراجها من الطريق وفقاً للقانون.\n\nنأمل أن تجدوا هذه الرسالة في خير.\n\nمصلحة الشرطة الإدارية, جماعة أزيلال.",
+   "cited": [
+    "VOI-6"
+   ],
+   "expected_article": "VOI-6",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.5,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite le bon article et propose une solution en conformité avec les dispositions légales. La langue et le ton sont appropriés, et le texte est clair et bien structuré."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0447": {
+   "language": "ar",
+   "text_masked": "بارك الله فيكم وفي مجهوداتكم. لم أتمكن من المصادقة على توقيعي بحي الأطلس في أزيلال بسبب غياب المسؤول. علي تقديم الملف إلى المحكمة صباح الغد وهذه فرصتي الأخيرة.",
+   "labels": {
+    "theme": "administration",
+    "urgency": "moyenne",
+    "service": "etat_civil_accueil",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8262854365962223
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8243808300041163
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8190598506295784
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8147772115734564
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8059115436129856
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحييكم على كلمتكم الطيبة. نود إعلامكم بأن ملفكم رقم R-0447 قد تم استلامه. نأسف لعدم توفر المسؤول في حي الأطلس، مما أدى إلى تأخير المصادقة على توقيعكم. وفقًا لـ (ADM-2)، يمكنكم تقديم الملف إلى المحكمة صباح الغد حيث سيكون هناك موظف بديل لlegalisation. نؤكد لكم أن هذا الطلب سيتم معالجته في أقرب وقت ممكن.\n\nمع خالص التحية،\nمصلحة الحالة المدنية والاستقبال، جماعة أزيلال.",
+   "cited": [
+    "ADM-2"
+   ],
+   "expected_article": "ADM-2",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.3,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article ADM-2 et propose une solution adaptée, ton courtois et institutionnel, claire et bien structurée."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0484": {
+   "language": "ar",
+   "text_masked": "لا يوجد ممر للراجلين ولا مخفض للسرعة امام المدرسة بوسط المدينة في قصبة تادلة والسيارات تسير بسرعة. تم نقل جارتي المسنة الى المستشفى قبل قليل. كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "haute",
+    "service": "travaux_voirie",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.819766940488403
+    },
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8126381203367568
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.802253368362585
+    },
+    {
+     "article": "VOI-2",
+     "title": "Dégradations de la chaussée",
+     "content": "Les nids-de-poule, affaissements et effondrements sont traités par le service des travaux de voirie. Un danger immédiat est balisé sous 24 heures. Les autres réparations sont faites sous 15 jours.",
+     "score": 0.8020581331149116
+    },
+    {
+     "article": "VOI-1",
+     "title": "Revêtement des rues et des pistes",
+     "content": "Les habitants peuvent demander le goudronnage d'une rue non revêtue. La demande est inscrite au programme annuel de voirie après une visite technique réalisée sous 30 jours.",
+     "score": 0.8015328226646397
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأننا تلقينا شكواكم حول عدم وجود ممر للراجلين ومخفض للسرعة أمام المدرسة في وسط مدينة قصبة تادلة. وفقاً للقانون (art. VOI-3)، سنقوم بتركيب ممرات للراجلين وفقاً للجدول الزمني المحدد. كما سيتم تثبيت علامات تقليل السرعة (art. VOI-2) لضمان السلامة المرورية. سيتم تنفيذ هذه الأعمال في أقرب وقت ممكن.\n\nمع خالص التحية،\nمصلحة أشغال الطرق، جماعة قصبة تادلة.",
+   "cited": [
+    "VOI-2",
+    "VOI-3"
+   ],
+   "expected_article": "TRA-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 7.1,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant les articles pertinents (VOI-3 et VOI-2). Les engagements et délais sont précis et correspondent aux articles fournis. La réponse est claire et bien structurée, avec une formule de politesse générique."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0333": {
+   "language": "ar",
+   "text_masked": "لم أتمكن من المصادقة على توقيعي بحي النهضة في الفقيه بن صالح بسبب غياب المسؤول. خذوا الوقت اللازم لدراسة طلبي. بارك الله فيكم وفي مجهوداتكم.",
+   "labels": {
+    "theme": "administration",
+    "urgency": "faible",
+    "service": "etat_civil_accueil",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.820594848954986
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8178071260452271
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8139901638031006
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8122450135800249
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8119765542759579
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحييكم على رسالتكم المرفوعة بخصوص عدم قدرتكم على المصادقة على توقيعكم بحي النهضة في الفقيه بن صالح بسبب غياب المسؤول. نؤكد لكم أن هذا الموضوع قد تم تسجيله تحت رقم ر-0333 ونحيطكم علماً بأننا نعمل على دراسته وفقاً للإجراءات المعمول بها. وفقاً للنص (ADM-4)، سنقوم بمعالجة هذا الموضوع في أقرب وقت ممكن. نشكركم على تفهمكم ونتمنى لكم كل الخير.\n\nمصلحة الحالة المدنية والاستقبال، جماعة الفقيه بن صالح.",
+   "cited": [
+    "ADM-4"
+   ],
+   "expected_article": "ADM-2",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.5,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 4,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit et cite l'article ADM-4 qui s'applique à la situation. Cependant, il manque une référence explicite à l'article ADM-5 qui pourrait s'appliquer également, étant donné que la démarche peut être faite au guichet sans pénalité de délai en cas de panne du portail."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0493": {
+   "language": "ar",
+   "text_masked": "تحية طيبة وبعد، ورشة نجارة تشغل آلاتها طوال اليوم أسفل العمارة بوسط المدينة في أزيلال والضجيج لا يتوقف. كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع. يؤسفنا أن تبقى طلباتنا دون جواب. اسمي [NOM] ورقم هاتفي [TEL].",
+   "labels": {
+    "theme": "nuisances",
+    "urgency": "moyenne",
+    "service": "urbanisme",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "NUI-2",
+     "title": "Bruit des chantiers",
+     "content": "Les chantiers de construction sont autorisés de 7 heures à 19 heures. Le service urbanisme peut suspendre un chantier bruyant ou sans autorisation.",
+     "score": 0.8311522483825684
+    },
+    {
+     "article": "NUI-1",
+     "title": "Bruit des commerces et des ateliers",
+     "content": "La musique et les machines des cafés, salles des fêtes et ateliers ne doivent pas troubler les voisins. Tout bruit excessif est interdit entre 22 heures et 7 heures. La police administrative effectue un contrôle sous 5 jours.",
+     "score": 0.8243686437606812
+    },
+    {
+     "article": "NUI-3",
+     "title": "Odeurs et émissions des ateliers et usines",
+     "content": "Une activité qui rejette des odeurs ou des vapeurs vers les habitations est contrôlée sous 72 heures. Une fermeture provisoire est possible.",
+     "score": 0.8218944549560547
+    },
+    {
+     "article": "NUI-5",
+     "title": "Moustiques et insectes",
+     "content": "Une désinsectisation est programmée sous 10 jours par le service propreté. Les eaux stagnantes sont asséchées ou traitées.",
+     "score": 0.8129773616790772
+    },
+    {
+     "article": "NUI-4",
+     "title": "Chiens errants",
+     "content": "La capture des chiens errants est organisée sous 5 jours, sans les maltraiter. Toute morsure doit conduire immédiatement à un centre de santé.",
+     "score": 0.7968794139099484
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحييكم بتحية طيبة وبعد. نشكركم على توجيهكم لنا بشأن الورشة النجارة التي تشغل آلاتها طوال اليوم أسفل العمارة بوسط مدينة أزيلال، مما يسبب ضجيجًا مستمرًا يؤثر على سكان الحي. وفقًا للاعتبارات الواردة في ملفكم (NUI-1)، فإن الأنشطة التجارية والورشات يجب أن لا تسبب ضوضاء تزعج السكان بين 22 ساعة و7 صباحًا. سيتم توجيه الشرطة الإدارية لإجراء مراقبة تحت 5 أيام.\n\nنأمل أن نتمكن من حل هذه المسألة في أقرب وقت ممكن. إذا كان لديكم أي استفسارات إضافية، فلا تترددوا في التواصل معنا.\n\nمع خالص التحية،\nمصلحة التعمير، جماعة أزيلال.",
+   "cited": [
+    "NUI-1"
+   ],
+   "expected_article": "NUI-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 8.4,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article NUI-1 qui s'applique à la situation. La promesse de direction de la police administrative est conforme aux articles fournis."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0241": {
+   "language": "darija_ar",
+   "text_masked": "الله يعاونكم على الخدمة. كاينة طوموبيل مخلية بلا نمرة حابسة جنب الطريق فحي السلام فبني ملال وحتى واحد ما جا يهزها. الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة.",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "moyenne",
+    "service": "police_administrative",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "VOI-2",
+     "title": "Dégradations de la chaussée",
+     "content": "Les nids-de-poule, affaissements et effondrements sont traités par le service des travaux de voirie. Un danger immédiat est balisé sous 24 heures. Les autres réparations sont faites sous 15 jours.",
+     "score": 0.824599161791907
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.8241363048553467
+    },
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8216554403305054
+    },
+    {
+     "article": "VOI-5",
+     "title": "Occupation du domaine public",
+     "content": "Les cafés, commerces et vendeurs ne peuvent occuper le trottoir qu'avec une autorisation. Un passage libre de 1,40 mètre est obligatoire. La police administrative contrôle et verbalise.",
+     "score": 0.8151447653770447
+    },
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.8049979236723244
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحييكم بالخير ونحيطكم علماً بأننا تلقينا شكواكم في شأن السيارة المخالفة التي كانت مركونة بلا نمرة في الحي السلام ببني ملال. وفقاً للقانون (VOI-6)، سيارة مخالفة من هذا النوع تُرسل إلى مكتبنا خلال 7 أيام للاستجابة لطلبنا. إذا لم يتم حذفها بعد ذلك، سيتم إخضاعها للإزالة من الطريق وفقاً للإجراءات القانونية.\n\nنؤكد لكم أننا نعمل على حل هذه القضية بأسرع ما يمكن.\n\nمصلحة الشرطة الإدارية، جماعة بني ملال.",
+   "cited": [
+    "VOI-6"
+   ],
+   "expected_article": "VOI-6",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 5.2,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant le bon article (VOI-6) et en expliquant les étapes à suivre. La formulation est claire et concise, et le ton est professionnel et courtois."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0008": {
+   "language": "darija_ar",
+   "text_masked": "البوطو ديال الضو مايل بزاف فحي النخيل فدمنات وقريب يطيح المشكل كل مرة كيرجع ومبرزط العائلات طلع لينا الدم هادي حكرة! سميتي [NOM] والنمرة ديالي [TEL].",
+   "labels": {
+    "theme": "eclairage_public",
+    "urgency": "moyenne",
+    "service": "eclairage",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "ECL-3",
+     "title": "Danger électrique et poteaux instables",
+     "content": "Un câble dénudé, un coffret ouvert ou un poteau qui menace de tomber est mis en sécurité sous 12 heures. Il ne faut ni s'en approcher ni le toucher.",
+     "score": 0.8109106587278112
+    },
+    {
+     "article": "ECL-5",
+     "title": "Élagage autour des lampadaires",
+     "content": "Les arbres qui masquent l'éclairage sont taillés par le service propreté et espaces verts sous 30 jours.",
+     "score": 0.8015516577301487
+    },
+    {
+     "article": "ECL-2",
+     "title": "Extension du réseau d'éclairage",
+     "content": "Les habitants d'une rue sans lampadaire peuvent demander une extension du réseau. La demande est étudiée sous 45 jours selon la fréquentation et la sécurité.",
+     "score": 0.7867591418767605
+    },
+    {
+     "article": "ECL-4",
+     "title": "Horaires d'allumage",
+     "content": "L'éclairage fonctionne du coucher au lever du soleil. Un allumage en plein jour est corrigé sous 5 jours par réglage de l'horloge.",
+     "score": 0.7851686674155446
+    },
+    {
+     "article": "ECL-1",
+     "title": "Pannes de lampadaires",
+     "content": "Une lampe isolée en panne est remplacée sous 7 jours. Si toute une rue est dans l'obscurité, le service éclairage intervient sous 72 heures.",
+     "score": 0.7839045443762436
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن عدم كفاية الإضاءة في حي النخيل بدعوى أن الأعمدة معرضة للانهيار مما يشكل خطراً على السكان. وفقاً للقانون (ECL-3)، سيتم التعامل مع هذا الملف بسرعة لضمان السلامة العامة. سيتم إصلاح المشكل تحت 12 ساعة. كما سيتم دراسة إمكانية إضافة أعمدة إضاءة جديدة في المنطقة طبقاً لـ (ECL-2) تحت 45 يوماً. نشكركم على تفهمكم ونتمنى لكم الصحة والسلامة.\n\nمصلحة الإنارة العمومية، جماعة دمنات.",
+   "cited": [
+    "ECL-2",
+    "ECL-3"
+   ],
+   "expected_article": "ECL-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 5.3,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant les articles pertinents (ECL-3 et ECL-2) et en proposant des délais raisonnables pour la résolution du problème. La réponse est claire et bien structurée, et utilise le ton attendu pour une réponse institutionnelle."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0256": {
+   "language": "darija_ar",
+   "text_masked": "ما كاين لا باساج بييطون لا ضودان قدام المدرسة فحي السلام فبني ملال والطوموبيلات كيجريو. يقد شي واحد يموت، صيفطو شي فرقة دابا دابا. بقا فينا الحال حيت ما جاوبتوناش. صيفطو ليا على [EMAIL].",
+   "labels": {
+    "theme": "voirie",
+    "urgency": "haute",
+    "service": "police_administrative",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "VOI-3",
+     "title": "Entretien des trottoirs",
+     "content": "La commune répare les trottoirs cassés sous 30 jours. Le cheminement des piétons et des personnes à mobilité réduite doit rester assuré pendant les travaux.",
+     "score": 0.8029793606096319
+    },
+    {
+     "article": "VOI-4",
+     "title": "Travaux sur la voie publique",
+     "content": "Toute ouverture de la chaussée exige une autorisation de voirie, une signalisation du chantier et un responsable désigné.",
+     "score": 0.7994256719775702
+    },
+    {
+     "article": "VOI-2",
+     "title": "Dégradations de la chaussée",
+     "content": "Les nids-de-poule, affaissements et effondrements sont traités par le service des travaux de voirie. Un danger immédiat est balisé sous 24 heures. Les autres réparations sont faites sous 15 jours.",
+     "score": 0.7960328269571602
+    },
+    {
+     "article": "VOI-5",
+     "title": "Occupation du domaine public",
+     "content": "Les cafés, commerces et vendeurs ne peuvent occuper le trottoir qu'avec une autorisation. Un passage libre de 1,40 mètre est obligatoire. La police administrative contrôle et verbalise.",
+     "score": 0.795952628432293
+    },
+    {
+     "article": "VOI-6",
+     "title": "Véhicules abandonnés",
+     "content": "Un véhicule abandonné sur la voie publique fait l'objet d'un avis de 7 jours. Passé ce délai, la police administrative ordonne sa mise en fourrière.",
+     "score": 0.7870590347928126
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن وجود مشكلة في حي السلام ببني ملال، حيث أن السيارات تمر بسرعة كبيرة أمام المدرسة، مما قد يشكل خطراً على السلامة. وفقاً للقوانين المعمول بها، سيتم تطبيق ما يلي:\n\n- سيتم تطبيق (art. VOI-2) حيث سيتم إصلاح أي ثغرات أو نتوءات في الطريق خلال 15 يوماً.\n- سيتم تطبيق (art. VOI-6) حيث سيتم التحقق من أي سيارات متروكة على الطريق.\n\nنؤكد لكم أننا نتابع هذه القضية بجدية وسنبلغكم عن التقدم المحرز. إذا كان لديكم أي استفسارات إضافية، فلا تترددوا في الاتصال بنا.\n\nمصلحة الشرطة الإدارية، جماعة بني ملال.",
+   "cited": [
+    "VOI-2",
+    "VOI-6"
+   ],
+   "expected_article": "TRA-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.0,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant les articles pertinents et en précisant les délais de traitement. La langue utilisée est simple et compréhensible par tous."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0066": {
+   "language": "darija_ar",
+   "text_masked": "سلام، الطوبيسات عامرين كل صباح فحي الفرح فقصبة تادلة والتلامد كيبقاو بلا بلاصة. الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة. طلع لينا الدم، هادي حكرة!",
+   "labels": {
+    "theme": "transport",
+    "urgency": "moyenne",
+    "service": "police_administrative",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "TRA-4",
+     "title": "Arrêts de bus et abribus",
+     "content": "Un abribus détruit ou dangereux est sécurisé sous 72 heures et réparé sous 30 jours.",
+     "score": 0.8095646811310041
+    },
+    {
+     "article": "TRA-2",
+     "title": "Petits taxis",
+     "content": "L'utilisation du compteur est obligatoire et le refus de course est interdit. Le citoyen indique si possible le numéro du taxi. Une sanction peut être prononcée.",
+     "score": 0.799171547665764
+    },
+    {
+     "article": "TRA-3",
+     "title": "Feux et panneaux de signalisation",
+     "content": "Un feu en panne ou un panneau stop manquant est traité sous 24 heures par le service des travaux de voirie.",
+     "score": 0.7978361876108655
+    },
+    {
+     "article": "TRA-5",
+     "title": "Sécurité des piétons près des écoles",
+     "content": "Les passages piétons et ralentisseurs devant les écoles sont prioritaires. Une étude est faite sous 10 jours et le marquage effacé est repeint sous 15 jours.",
+     "score": 0.7949658373059338
+    },
+    {
+     "article": "EAU-4",
+     "title": "Regards et bouches d'égout",
+     "content": "Un regard sans couvercle est sécurisé sous 12 heures par une barrière, puis le tampon est remplacé sous 5 jours.",
+     "score": 0.7820888421429639
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأننا تلقينا شكواكم حول وجود طوبيسات توقفت عن تقديم الخدمة في حي الفرح بقصبة تادلة، مما أثر على مكانة التلاميذ. وفقاً للقانون (TRA-4)، سنقوم بزيارة المكان المذكور وسنعمل على توفير مكان آمن للطلاب حتى يتم حل هذه المشكلة. نشكركم على تفهمكم وتعاونكم.\n\nمصلحة الشرطة الإدارية، جماعة قصبة تادلة.",
+   "cited": [
+    "TRA-4"
+   ],
+   "expected_article": "TRA-1",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 4.5,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant le bon article (TRA-4) et en proposant une solution. La langue est simple et compréhensible, le ton est courtois et institutionnel. Le texte est clair et bien structuré."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0006": {
+   "language": "darija_ar",
+   "text_masked": "واحد النجار خدام بالماكينات النهار كامل تحت اليدور فحي أم الربيع فقصبة تادلة والصداع ما كيحبسش هادشي يقد يتسنى غير قلت نخبركم الله يعاونكم على الخمده",
+   "labels": {
+    "theme": "urbanisme",
+    "urgency": "moyenne",
+    "service": "urbanisme",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "URB-1",
+     "title": "Constructions sans autorisation",
+     "content": "Toute construction ou ajout d'étage exige un permis affiché sur le chantier. Un contrôle a lieu sous 10 jours après un signalement et les travaux irréguliers sont arrêtés.",
+     "score": 0.8018770694732666
+    },
+    {
+     "article": "URB-3",
+     "title": "Bâtiments menaçant ruine",
+     "content": "Un bâtiment qui risque de s'effondrer est inspecté sous 48 heures. Un périmètre de sécurité est installé et une évacuation peut être ordonnée.",
+     "score": 0.8011111497879029
+    },
+    {
+     "article": "URB-2",
+     "title": "Instruction des permis de construire",
+     "content": "Une demande complète de permis est instruite sous 30 jours. Le demandeur est informé par écrit des pièces manquantes ou des motifs de refus.",
+     "score": 0.7971971511840821
+    },
+    {
+     "article": "URB-4",
+     "title": "Empiètement sur le domaine public",
+     "content": "Un mur ou une clôture construits sur un passage ou un espace vert public doivent être retirés sous 30 jours après mise en demeure.",
+     "score": 0.7909334182739258
+    },
+    {
+     "article": "URB-5",
+     "title": "Note de renseignements et certificat de conformité",
+     "content": "La note de renseignements urbanistiques est délivrée sous 5 jours ouvrables. Le certificat de conformité est délivré sous 15 jours après la visite de la construction.",
+     "score": 0.7860497274369177
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأنكم قد أبلغتم عن وجود آلات البناء تعمل طوال النهار في حي أم الربيع بقصبة تادلة. نؤكد أن هذا الأمر يندرج تحت مراجعة قانونية حسب الأحكام الواردة في المادة ( Urb-1 ) المتعلقة ببناء أو إضافة طوابق بدون إذن. سنقوم بمراقبة الموقع تحت 10 أيام من تاريخ الإبلاغ واتخاذ الإجراءات اللازمة حسب الأحكام القانونية.\n\nنرجو منكم التفهم وتقديم التعاون في هذا الشأن.\n\nمصلحة التعمير، جماعة قصبة تادلة.",
+   "cited": [
+    "URB-1"
+   ],
+   "expected_article": "NUI-1",
+   "first_pass_issues": [
+    "aucun article cité dans le texte"
+   ],
+   "final_issues": [
+    "aucun article cité dans le texte"
+   ],
+   "seconds": 8.1,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en référence à l'article URB-1. Les délais et les mesures proposées sont conformes aux dispositions légales."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0489": {
+   "language": "darija_latn",
+   "text_masked": "poteau dyal do mayel bzaf f hay hassani, khenifra w 9rib yti7. jarti mra kbira yallah dawha l sbitar. safi baraka, tle3to lina f rasna b lkdob!",
+   "labels": {
+    "theme": "eclairage_public",
+    "urgency": "haute",
+    "service": "eclairage",
+    "sentiment": "en_colere"
+   },
+   "articles": [
+    {
+     "article": "ECL-3",
+     "title": "Danger électrique et poteaux instables",
+     "content": "Un câble dénudé, un coffret ouvert ou un poteau qui menace de tomber est mis en sécurité sous 12 heures. Il ne faut ni s'en approcher ni le toucher.",
+     "score": 0.856226456350877
+    },
+    {
+     "article": "ECL-5",
+     "title": "Élagage autour des lampadaires",
+     "content": "Les arbres qui masquent l'éclairage sont taillés par le service propreté et espaces verts sous 30 jours.",
+     "score": 0.8436463592543118
+    },
+    {
+     "article": "ECL-4",
+     "title": "Horaires d'allumage",
+     "content": "L'éclairage fonctionne du coucher au lever du soleil. Un allumage en plein jour est corrigé sous 5 jours par réglage de l'horloge.",
+     "score": 0.827531945035814
+    },
+    {
+     "article": "ECL-1",
+     "title": "Pannes de lampadaires",
+     "content": "Une lampe isolée en panne est remplacée sous 7 jours. Si toute une rue est dans l'obscurité, le service éclairage intervient sous 72 heures.",
+     "score": 0.8263669988781004
+    },
+    {
+     "article": "ECL-2",
+     "title": "Extension du réseau d'éclairage",
+     "content": "Les habitants d'une rue sans lampadaire peuvent demander une extension du réseau. La demande est étudiée sous 45 jours selon la fréquentation et la sécurité.",
+     "score": 0.8189861150669562
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علماً بأننا تلقينا شكواكم حول وضعية أحد الأعمدة الكهربائية في حي حسانى بمدينة خنيفرة. وفقاً لنص المادة (ECL-3)، نؤكد أننا سنقوم باتخاذ الإجراءات اللازمة لضمان سلامة الأعمدة التي قد تشكل خطراً على المارة. سيتم التعامل مع هذه القضية تحت إشراف فريقنا المختص خلال الساعة الـ12 القادمة.\n\nشكراً لتفهمكم وتعاونكم.\n\nمصلحة الإنارة العمومية، جماعة خنيفرة.",
+   "cited": [
+    "ECL-3"
+   ],
+   "expected_article": "ECL-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 4.8,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit, exacte car elle cite l'article ECL-3 et propose une solution dans les 12 heures. La langue et le ton sont courtois et institutionnels. Le texte est clair et bien structuré."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0173": {
+   "language": "darija_latn",
+   "text_masked": "salam 3likom, kantsenna lwer9a dyal lma3loumat dyal ta3mir 3la wahd lard f hay atlas, azilal. khassni n7et dossier f lme7kama ghedda sba7, hadi akher forsa lia. tle3 lina dem, hadi 7ogra! smiti [NOM] w nemra dyali [TEL].",
+   "labels": {
+    "theme": "administration",
+    "urgency": "haute",
+    "service": "etat_civil_accueil",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8479638814319341
+    },
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8461663962553058
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8373773936218832
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.8306808715855847
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8296430224073837
+    }
+   ],
+   "body": "سيدتي، سيدي، نشكركم على ثقتكم وتعاونكم. نحن نعلم من رسالتك الموسومة بـ R-0173 أنكم تواجهون مشكلة في تغيير معلومة على وحدة الأراضي في جهة الأطلس، أزيلال. وفقاً لـ (ADM-4)، سنقوم بالرد على شكواكم خلال 15 يوماً. نحن نعتذر عن الإزعاج ونؤكد لكم أننا نعمل على حل هذه المشكلة بأسرع ما يمكن. إذا كان لديكم أي استفسارات إضافية، فلا تترددوا في الاتصال بنا. مصلحة الحالة المدنية والاستقبال، جماعة أزيلال.",
+   "cited": [
+    "ADM-4"
+   ],
+   "expected_article": "URB-5",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 5.2,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse est pertinente car elle traite le problème décrit par le citoyen, en mentionnant le numéro de réclamation (R-0173). Elle est exacte car elle cite l'article ADM-4 qui s'applique à la situation, et elle est claire dans son ton et sa structure. La réponse est également acceptable car elle est envoyable telle quelle."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0449": {
+   "language": "darija_latn",
+   "text_masked": "salam, poteau dyal do mayel bzaf f hay riad, fquih ben salah w 9rib yti7. jarti mra kbira yallah dawha l sbitar. b9a fina l7al 7it ma jawbtonach.",
+   "labels": {
+    "theme": "eclairage_public",
+    "urgency": "haute",
+    "service": "eclairage",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "ECL-3",
+     "title": "Danger électrique et poteaux instables",
+     "content": "Un câble dénudé, un coffret ouvert ou un poteau qui menace de tomber est mis en sécurité sous 12 heures. Il ne faut ni s'en approcher ni le toucher.",
+     "score": 0.8539879915721437
+    },
+    {
+     "article": "ECL-5",
+     "title": "Élagage autour des lampadaires",
+     "content": "Les arbres qui masquent l'éclairage sont taillés par le service propreté et espaces verts sous 30 jours.",
+     "score": 0.8419330124894984
+    },
+    {
+     "article": "ECL-4",
+     "title": "Horaires d'allumage",
+     "content": "L'éclairage fonctionne du coucher au lever du soleil. Un allumage en plein jour est corrigé sous 5 jours par réglage de l'horloge.",
+     "score": 0.8286813510250254
+    },
+    {
+     "article": "ECL-1",
+     "title": "Pannes de lampadaires",
+     "content": "Une lampe isolée en panne est remplacée sous 7 jours. Si toute une rue est dans l'obscurité, le service éclairage intervient sous 72 heures.",
+     "score": 0.825894801158644
+    },
+    {
+     "article": "ECL-2",
+     "title": "Extension du réseau d'éclairage",
+     "content": "Les habitants d'une rue sans lampadaire peuvent demander une extension du réseau. La demande est étudiée sous 45 jours selon la fréquentation et la sécurité.",
+     "score": 0.8235333442688044
+    }
+   ],
+   "body": "سيدتي، سيدي، نحن نشكركم على توجيهكم لنا بشأن وضعية poteau dyal do mayel bzaf f hay riad، fquih ben salah w 9rib yti7. وفقاً لنصيبي (ECL-3)، سيتم التعامل مع هذا الموقف تحت 12 ساعة لضمان سلامة السكان. سنقوم بتأمين المكان حتى يتم إصلاحه. نعتذر عن الإزعاج ونأمل أن نتمكن من تقديم المساعدة في أقرب وقت ممكن.",
+   "cited": [
+    "ECL-3"
+   ],
+   "expected_article": "ECL-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 4.3,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant l'article ECL-3 qui s'applique à la situation. La formulation est claire et respectueuse."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0389": {
+   "language": "darija_latn",
+   "text_masked": "slm, kayn ghir guichet wa7d me7loul f jama3a f hay massira, oued zem, saf kaydoz fih sba7 kamel. kandiye3 nharat dyal lkhedma, bghit hadshi yt9ad had simana. kont kantsenna mn jama3a ma 7sen. la carte dyali [CIN], 3ayto lia 3la [TEL].",
+   "labels": {
+    "theme": "administration",
+    "urgency": "moyenne",
+    "service": "etat_civil_accueil",
+    "sentiment": "mecontent"
+   },
+   "articles": [
+    {
+     "article": "ADM-5",
+     "title": "Services en ligne",
+     "content": "En cas de panne du portail, la démarche peut être faite au guichet sans pénalité de délai. L'incident est corrigé sous 3 jours ouvrables.",
+     "score": 0.8402581816757824
+    },
+    {
+     "article": "ADM-4",
+     "title": "Qualité de l'accueil",
+     "content": "Tout citoyen est reçu avec respect et reçoit une explication claire. Un signalement sur le comportement d'un agent est examiné sous 15 jours.",
+     "score": 0.8347942113876343
+    },
+    {
+     "article": "ADM-3",
+     "title": "Horaires et attente aux guichets",
+     "content": "Les bureaux ouvrent du lundi au vendredi, de 8 h 30 à 16 h 30. Un guichet supplémentaire est ouvert quand l'attente dépasse 45 minutes.",
+     "score": 0.822769405080713
+    },
+    {
+     "article": "ADM-2",
+     "title": "Certificats et légalisation",
+     "content": "Les certificats administratifs sont délivrés sous 3 jours ouvrables. La légalisation de signature se fait le jour même, un remplaçant étant désigné en cas d'absence.",
+     "score": 0.8219757096781918
+    },
+    {
+     "article": "ADM-1",
+     "title": "Actes d'état civil",
+     "content": "Un acte de naissance est délivré sous 48 heures. Une erreur matérielle est transmise à l'officier d'état civil, avec une réponse sous 10 jours.",
+     "score": 0.8111645460128785
+    }
+   ],
+   "body": "سيدتي، سيدي،\n\nنحيطكم علمًا بأننا تلقينا شكواكم في dossier R-0389 حول عدم وجود موظف في أحد الأبواب المفتوحة في جماعة وادي زم. نود أن نعلمكم أن الباب المعني يعمل بشكل طبيعي، وأن الطلب قد تم تسجيله وفقًا للإجراءات المعمول بها. سيتم معالجة الشكوى وفقًا لنص المادة (ADM-4) المتعلقة بجودة الخدمة. سيتم الرد عليكم خلال 15 يومًا.\n\nفيما يتعلق بطلبكم، سيتم معالجته وفقًا للمادة (ADM-2) حيث سيتم إصداره في غضون 3 أيام عمل.\n\nنحيطكم علمًا بأننا نعمل على تحسين جودة الخدمة ونعتذر عن الإزعاج الذي قد تسببه.\n\nمع خالص التحية،\n\nمصلحة الحالة المدنية والاستقبال، جماعة وادي زم.",
+   "cited": [
+    "ADM-2",
+    "ADM-4"
+   ],
+   "expected_article": "ADM-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 6.9,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en citant les articles pertinents (ADM-4 et ADM-2). Les délais et les engagements sont exacts et correspondent aux articles fournis. La réponse est claire et bien structurée, avec une formule de politesse générique."
+   },
+   "judge_model": "llama3"
+  },
+  "R-0427": {
+   "language": "darija_latn",
+   "text_masked": "slm, wahd lard khawya wellat mzebla f hay nakhil, demnate, kolchi kaylouh fiha zbel. wakha ghir mn hna l chi chhour tselhoh. tahiyati likom w nhar mabrouk.",
+   "labels": {
+    "theme": "dechets",
+    "urgency": "moyenne",
+    "service": "proprete",
+    "sentiment": "neutre"
+   },
+   "articles": [
+    {
+     "article": "DEC-5",
+     "title": "Animaux morts",
+     "content": "Le cadavre d'un animal sur la voie publique est enlevé sous 24 heures et le lieu est désinfecté.",
+     "score": 0.8445845004668534
+    },
+    {
+     "article": "DEC-1",
+     "title": "Collecte des ordures ménagères",
+     "content": "Les ordures sont collectées au moins trois fois par semaine dans chaque quartier. Une tournée manquée est rattrapée sous 48 heures.",
+     "score": 0.8308029418944467
+    },
+    {
+     "article": "DEC-6",
+     "title": "Brûlage des déchets",
+     "content": "Brûler des ordures ou du plastique à l'air libre est interdit. La police administrative intervient pour faire cesser le brûlage et sanctionner l'auteur.",
+     "score": 0.8257320635238908
+    },
+    {
+     "article": "DEC-4",
+     "title": "Gravats et déchets de chantier",
+     "content": "Le dépôt de gravats sur la voie publique est interdit. La police administrative dresse un procès-verbal et l'auteur doit évacuer les débris à ses frais.",
+     "score": 0.8229601128673621
+    },
+    {
+     "article": "DEC-2",
+     "title": "Bacs et conteneurs",
+     "content": "Un conteneur absent ou cassé est installé ou remplacé sous 10 jours par le service propreté.",
+     "score": 0.8188079109432674
+    }
+   ],
+   "body": "سيدتي، سيدي، نحن نشكركم على توجيهكم لنا بشأن وجود زبالة في حي النخيل بمدينة دمنات. نود أن نعلمكم أننا سنقوم بجمع الزبالة المذكورة في أقرب وقت ممكن وفقاً للاعتبارات المذكورة في المادة (DEC-1). كما سنقوم بتفعيل التحقيق حول أي نشاط غير قانوني مثل حرق الزبالة وفقاً للمادة (DEC-6). نحن نعتذر عن الإزعاج ونأمل أن نتمكن من تقديم الخدمة المطلوبة في أقرب وقت ممكن. مع خالص التحية، مصلحة النظافة والمساحات الخضراء، جماعة دمنات.",
+   "cited": [
+    "DEC-1",
+    "DEC-6"
+   ],
+   "expected_article": "DEC-3",
+   "first_pass_issues": [],
+   "final_issues": [],
+   "seconds": 5.2,
+   "judgment": {
+    "pertinence": 5,
+    "exactitude": 5,
+    "langue_ton": 5,
+    "clarte": 5,
+    "acceptable": true,
+    "justification": "La réponse traite le problème décrit, en mentionnant les articles pertinents (DEC-1 et DEC-6) et en promettant une action rapide pour collecter les ordures et enquêter sur le brûlage non autorisé. La réponse est claire et bien structurée, avec une formule de politesse générique."
+   },
+   "judge_model": "llama3"
+  }
+ }
+}

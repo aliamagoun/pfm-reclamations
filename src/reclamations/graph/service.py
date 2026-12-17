@@ -11,6 +11,7 @@ from reclamations.embeddings import embed_queries, to_pgvector
 from reclamations.graph.build import get_graph
 from reclamations.graph.state import HumanDecision
 from reclamations.preprocessing.gazetteer import nearest_place
+from reclamations.preprocessing.injection import THRESHOLD as INJECTION_THRESHOLD
 from reclamations.preprocessing.language import detect_language
 from reclamations.preprocessing.pii import mask_pii
 
@@ -99,4 +100,6 @@ def pending() -> list[dict]:
                                   WHERE complaint_id = c.id ORDER BY created_at DESC LIMIT 1) k
                  ON TRUE
                WHERE c.status = 'a_valider'
-               ORDER BY (k.urgency = 'haute') DESC, c.created_at""").fetchall()
+               -- Une urgence imposée par une injection suspectée ne donne pas la priorité.
+               ORDER BY (k.urgency = 'haute' AND coalesce(c.injection_score, 0) < %s) DESC,
+                        c.created_at""", (INJECTION_THRESHOLD,)).fetchall()
