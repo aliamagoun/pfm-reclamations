@@ -26,7 +26,7 @@ BODY = ("Madame, Monsieur, nous accusons réception de votre réclamation relati
 def fake_agents(monkeypatch):
     calls = []
 
-    def fake_triage(text, language, vector):
+    def fake_triage(text, language, vector, **kwargs):
         calls.append(("triage", text))
         return TriageResult(labels=LABELS, confidence=dict.fromkeys(Labels.model_fields, 0.9),
                             disagreements=[], example_ids=[], model="fake")
@@ -104,3 +104,19 @@ def test_tampering_is_detected():
         conn.rollback()
     assert not ok and "contenu modifié" in problems[0]
     assert audit.verify()[0]
+
+
+def test_anchor_detects_rewrite(tmp_path, monkeypatch):
+    import json
+
+    import scripts.verify_audit as verify_audit
+
+    with connect() as conn:
+        last = conn.execute("SELECT seq FROM audit_log ORDER BY seq DESC LIMIT 1").fetchone()
+    if last is None:
+        pytest.skip("journal vide")
+    anchors = tmp_path / "anchors.jsonl"
+    anchors.write_text(json.dumps({"seq": last["seq"], "hash": "f" * 64}) + "\n", "utf-8")
+    monkeypatch.setattr(verify_audit, "ANCHORS", anchors)
+    with connect() as conn:
+        assert "réécrit" in verify_audit.check_anchors(conn)[0]

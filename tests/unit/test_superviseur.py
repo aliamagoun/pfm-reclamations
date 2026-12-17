@@ -67,3 +67,12 @@ def test_flags():
              "draft": DRAFT}
     assert set(decide(state)[2]["flags"]) == {
         "FLAG-CONF", "FLAG-DUP", "FLAG-SIG", "FLAG-URG", "FLAG-GEO"}
+
+
+def test_urgency_to_confirm_is_not_prioritised():
+    triage = {**TRIAGE, "labels": {**TRIAGE["labels"], "urgency": "haute"},
+              "to_confirm": ["urgency"]}
+    state = {**BASE, "triage": triage, "investigation": INVESTIGATION,
+             "injection": {"suspected": True}}
+    flags = decide(state)[2]["flags"]
+    assert "FLAG-TBD" in flags and "FLAG-URG" not in flags

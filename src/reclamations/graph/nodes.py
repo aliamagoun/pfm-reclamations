@@ -70,7 +70,9 @@ def superviseur_node(state: ComplaintState) -> dict:
 
 def trieur_node(state: ComplaintState) -> dict:
     vector = np.array(json.loads(_complaint(state["complaint_id"])["embedding"]))
-    result = triage(state["text_masked"], Language(state["language"]), vector)
+    suspected = state["injection"]["suspected"]
+    result = triage(state["text_masked"], Language(state["language"]), vector,
+                    injection_suspected=suspected)
     labels = result.labels.model_dump(mode="json")
     with connect() as conn:
         conn.execute(
@@ -82,7 +84,9 @@ def trieur_node(state: ComplaintState) -> dict:
         audit.append(state["complaint_id"], "trieur", "classement", {
             "labels": labels, "confidence": result.confidence,
             "disagreements": result.disagreements, "few_shot": result.example_ids,
-            "model": result.model}, conn=conn)
+            "model": result.model, "overridden": result.overridden,
+            "to_confirm": result.to_confirm},
+            ["SEC-INJ"] if result.overridden else [], conn=conn)
     return {"triage": result.model_dump(mode="json")}
 
 

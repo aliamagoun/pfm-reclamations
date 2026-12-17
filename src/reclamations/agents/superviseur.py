@@ -28,6 +28,8 @@ RULES = {
     "FLAG-SIG": "Signal faible en cours dans la commune pour ce thème.",
     "FLAG-URG": "Urgence haute : à traiter en priorité.",
     "FLAG-GEO": "Lieu non reconnu : à préciser.",
+    "FLAG-TBD": "Injection suspectée : urgence ou sentiment à déterminer par l'agent.",
+    "SEC-INJ": "Injection suspectée : urgence et sentiment du LLM ignorés (classifieur seul).",
 }
 
 
@@ -65,10 +67,14 @@ def attention_flags(state: dict) -> list[str]:
         flags.append("FLAG-DUP")
     if investigation and investigation["signal"]:
         flags.append("FLAG-SIG")
-    if triage and triage["labels"]["urgency"] == "haute":
+    # Une urgence « à déterminer » ne doit pas être présentée comme prioritaire.
+    if triage and triage["labels"]["urgency"] == "haute" \
+            and "urgency" not in triage.get("to_confirm", []):
         flags.append("FLAG-URG")
     if not state.get("location"):
         flags.append("FLAG-GEO")
+    if triage and triage.get("to_confirm"):
+        flags.append("FLAG-TBD")
     return flags
 
 

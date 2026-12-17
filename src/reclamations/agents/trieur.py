@@ -27,6 +27,7 @@ from reclamations.schemas import (
 )
 
 N_EXAMPLES = 6
+LOW_CONFIDENCE_TO_CONFIRM = 0.5
 # Places réservées aux dossiers corrigés par un humain : e5 regroupe l'arabizi par style plus
 # que par sens, si bien qu'une correction utile peut ne pas figurer parmi les plus proches.
 N_CORRECTIONS = 2
@@ -203,13 +204,25 @@ def fuse(llm: Labels, probabilities: dict[str, dict[str, float]],
     return Labels(**values), confidence, disagreements
 
 
+# Champs que le texte d'une injection cherche le plus souvent à manipuler.
+DISTRUSTED_ON_INJECTION = ("urgency", "sentiment")
+
+
 def triage(text_masked: str, language: Language, vector: np.ndarray,
-           client: LLMClient | None = None) -> TriageResult:
+           client: LLMClient | None = None, injection_suspected: bool = False) -> TriageResult:
+    """Classement hybride. Si une injection est suspectée, l'urgence et le sentiment du LLM
+    sont ignorés : la valeur du classifieur est gardée, et si sa confiance est faible,
+    le champ est laissé « à déterminer » par l'humain (to_confirm)."""
     client = client or LLMClient()
     examples = find_examples(vector)
     llm = classify_with_llm(text_masked, language, examples, client)
     probabilities = load_classifier().predict_proba(vector.reshape(1, -1))[0]
-    labels, confidence, disagreements = fuse(
-        llm, probabilities, load_weights()[language_group(language)])
+    weights = dict(load_weights()[language_group(language)])
+    overridden = list(DISTRUSTED_ON_INJECTION) if injection_suspected else []
+    for field in overridden:
+        weights[field] = 0.0  # classifieur seul
+    labels, confidence, disagreements = fuse(llm, probabilities, weights)
+    to_confirm = [f for f in overridden if confidence[f] < LOW_CONFIDENCE_TO_CONFIRM]
     return TriageResult(labels=labels, confidence=confidence, disagreements=disagreements,
-                        example_ids=[e["id"] for e in examples], model=f"{client.model}+logreg-e5")
+                        example_ids=[e["id"] for e in examples], model=f"{client.model}+logreg-e5",
+                        overridden=overridden, to_confirm=to_confirm)

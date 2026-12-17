@@ -69,6 +69,9 @@ class TriageResult(BaseModel):
     disagreements: list[str]  # champs où le LLM et le classifieur divergent
     example_ids: list[str]  # exemples few-shot montrés au LLM
     model: str
+    # Injection suspectée : champs pris au classifieur seul, et ceux qu'un humain doit fixer.
+    overridden: list[str] = []
+    to_confirm: list[str] = []
 
 
 class PiiItem(BaseModel):

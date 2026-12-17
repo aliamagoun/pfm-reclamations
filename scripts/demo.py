@@ -33,7 +33,9 @@ def show(complaint_id: str) -> None:
         print(f"!! Injection suspectée : {state['injection']['rules']}")
     if triage:
         print("Classement : " + ", ".join(
-            f"{f}={v} ({triage['confidence'][f]:.2f})" for f, v in triage["labels"].items()))
+            f"{f}=À DÉTERMINER (suggestion {v})" if f in triage.get("to_confirm", [])
+            else f"{f}={v} ({triage['confidence'][f]:.2f})"
+            for f, v in triage["labels"].items()))
         if triage["disagreements"]:
             print(f"  désaccord LLM / classifieur sur : {', '.join(triage['disagreements'])}")
     if investigation:
