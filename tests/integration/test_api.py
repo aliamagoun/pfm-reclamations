@@ -114,3 +114,9 @@ def test_dashboard_endpoints(client):
     signals = client.get("/v1/signals", headers=HEADERS).json()
     assert {(s["commune"], s["theme"]) for s in signals} >= {
         ("Béni Mellal", "eau_assainissement"), ("Khouribga", "dechets")}
+
+
+def test_taxonomy_comes_from_schemas(client):
+    taxonomy = client.get("/v1/taxonomy", headers=HEADERS).json()
+    assert "eau_assainissement" in taxonomy["labels"]["theme"]
+    assert taxonomy["labels"]["urgency"] == ["faible", "moyenne", "haute"]

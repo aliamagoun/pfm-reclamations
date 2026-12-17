@@ -50,5 +50,5 @@ Limite : un score obtenu sur des données synthétiques ne garantit pas la perfo
 - [x] Étape 4 : graphe et boucle humaine
 - [x] Étape 5 : sécurité et traçabilité
 - [x] Étape 6 : API (voir docs/deploiement.md)
-- [ ] Étape 7 : frontend
+- [x] Étape 7 : frontend
 - [ ] Étape 8 : évaluation et documentation

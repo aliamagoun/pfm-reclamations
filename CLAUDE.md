@@ -66,6 +66,10 @@ uv run ruff check .
 ## API et sécurité
 - Toutes les routes `/v1/*` exigent `X-API-Key` ; `create_app()` refuse de démarrer sans clé.
 - Toute nouvelle route renvoyant du texte libre doit passer par `views.safe()`.
+- Frontend : le navigateur n'appelle que `/api/backend/*` (liste blanche dans
+  `frontend/src/app/api/backend/[...path]/route.ts`) ; jamais de variable `NEXT_PUBLIC_` secrète.
+  Next.js 16 : lire `frontend/node_modules/next/dist/docs/` avant d'écrire du code (`proxy.ts`
+  remplace `middleware.ts`).
 - Décisions et justifications : `docs/decisions.md` ; déploiement : `docs/deploiement.md`.
 - Ne jamais commiter avec `--no-verify` : le hook bloque si ruff ou un test échoue.
 

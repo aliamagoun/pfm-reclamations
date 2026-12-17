@@ -28,6 +28,9 @@ from reclamations.config import Settings, get_settings
 from reclamations.db import connect
 from reclamations.graph import service
 from reclamations.graph.state import HumanDecision
+from reclamations.schemas import Language, Sentiment, Service, Theme, Urgency
+
+LABEL_ENUMS = {"theme": Theme, "urgency": Urgency, "service": Service, "sentiment": Sentiment}
 
 logger = logging.getLogger("reclamations.api")
 MAX_BODY_BYTES = 64 * 1024
@@ -152,6 +155,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                    status: str | None = None, since: str | None = None,
                    until: str | None = None):
         return views.map_points(commune, theme, status, since, until)
+
+    @app.get("/v1/taxonomy", dependencies=auth)
+    def taxonomy(request: Request):
+        """Valeurs autorisées, tirées de schemas.py (seule source de la taxonomie)."""
+        return {"labels": {field: [v.value for v in enum] for field, enum in LABEL_ENUMS.items()},
+                "languages": [v.value for v in Language],
+                "statuses": ["en_traitement", "a_valider", "validee", "rejetee", "erreur",
+                             "historique"]}
 
     @app.get("/v1/signals", dependencies=auth)
     def signals(request: Request):

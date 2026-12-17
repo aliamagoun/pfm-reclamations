@@ -94,7 +94,51 @@ Limites connues :
 | GET | `/v1/audit` | journal d'audit et vérification de la chaîne |
 
 ## 7. Frontend Vercel
-À compléter à l'étape 7.
+Le site Next.js (`frontend/`) n'appelle jamais l'API depuis le navigateur : les pages appellent
+`/api/backend/*`, un route handler qui vérifie la session de démo, applique une liste blanche de
+chemins, refuse les POST d'une autre origine, puis ajoute `X-API-Key` côté serveur.
+
+### Essai local
+```
+cd frontend
+copy .env.example .env.local      # puis remplir les 4 variables
+npm install
+npm run build
+npx next start -p 3000            # http://localhost:3000, mot de passe = DEMO_PASSWORD
+```
+
+### Déploiement (une fois)
+1. Pousser le dépôt sur GitHub (privé de préférence).
+2. Sur vercel.com : *Add New > Project*, importer le dépôt, **Root Directory = `frontend`**
+   (framework Next.js détecté automatiquement).
+3. *Settings > Environment Variables* (Production), toutes **sans** préfixe `NEXT_PUBLIC_` :
+
+| Variable | Valeur |
+|---|---|
+| `BACKEND_URL` | `https://xxxx.trycloudflare.com` (URL du tunnel, sans `/` final) |
+| `API_KEY` | même valeur que dans le `.env` du backend |
+| `DEMO_PASSWORD` | mot de passe communiqué au jury (8 caractères ou plus) |
+| `SESSION_SECRET` | `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
+
+4. Ajouter l'URL Vercel (`https://<projet>.vercel.app`) à `CORS_ORIGINS` dans le `.env` du
+   backend, puis redémarrer uvicorn. (Les appels passant par le serveur Vercel, CORS ne sert
+   qu'en défense en profondeur.)
+
+### Avant chaque démonstration
+1. Démarrer Docker, Ollama, l'API (section 3), puis le tunnel (section 4).
+2. Copier la nouvelle URL trycloudflare dans `BACKEND_URL` sur Vercel, puis
+   *Deployments > Redeploy* (les variables ne sont lues qu'au déploiement).
+3. Ouvrir le site, se connecter, vérifier le tableau de bord (il lit l'API) et soumettre un
+   exemple fictif. Le premier dossier prend quelques secondes de plus (chargement du graphe).
+
+### Sécurité du site
+| Mesure | Détail |
+|---|---|
+| Mot de passe de démo | `proxy.ts` redirige toute page vers `/login` sans session |
+| Session | cookie `httpOnly`, `SameSite=Strict`, `Secure` en production, signé HMAC-SHA256, 12 h |
+| Clé d'API | uniquement dans les route handlers ; vérifié : absente du JavaScript livré |
+| Passerelle | session revérifiée, liste blanche de chemins, 64 Ko maximum, contrôle d'`Origin` sur POST |
+| Indexation | `robots: noindex` |
 
 ## 8. Vérifications régulières
 ```
