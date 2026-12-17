@@ -1,6 +1,8 @@
 # Évaluation du Trieur : gold (100 cas)
 
-Relecture humaine : 100/100 cas relus, 2 étiquettes corrigées.
+Relecture : gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204), puis contrôlé par l'équipe sur un échantillon de 20 cas.
+
+Bilan : 100/100 cas relus, 2 étiquettes corrigées, 25 cas commentés.
 
 Modèle : `qwen2.5:7b`, 6 exemples few-shot, 1.92 s par réclamation (LLM).
 Poids du LLM dans la fusion, standard : theme 0.5, urgency 0.5, service 0.5, sentiment 0.2.
@@ -150,3 +152,34 @@ Pour trois concepts, la règle d'annotation est discutable et le modèle choisit
 | sentiment | adm_legalisation | mecontent → neutre | 1 |
 | sentiment | ecl_poteau_penche | en_colere → neutre | 1 |
 | sentiment | nui_atelier_bruyant | mecontent → en_colere | 1 |
+
+## Erreurs commentées par la relecture du gold
+
+24 des 68 erreurs (champ × cas) sont expliquées par un commentaire de la relecture : autre réponse défendable d'un concept ambigu, ou étiquette corrigée. Les erreurs marquées *(sans lien)* touchent un cas commenté, mais un autre champ que celui du commentaire. Les commentaires ont été écrits sur le gold, pas sur les prédictions : ils aident à lire les erreurs, sans servir au réglage.
+
+| Cas | Langue | Erreurs (vérité → prédiction) | Commentaire de la relecture |
+|---|---|---|---|
+| R-0006 | darija_ar | theme : nuisances → urbanisme *(sans lien)*, urgency : faible → moyenne *(sans lien)*, service : police_administrative → urbanisme | concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative) |
+| R-0008 | darija_ar | urgency : haute → moyenne | poteau sur le point de tomber |
+| R-0009 | ar | service : police_administrative → urbanisme | concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative) |
+| R-0057 | ar | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0080 | ar | theme : urbanisme → administration, service : urbanisme → etat_civil_accueil | concept ambigu : urbanisme ou administration (règle du guide : urbanisme) |
+| R-0084 | darija_latn | urgency : faible → moyenne *(sans lien)* | concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative) |
+| R-0091 | fr | theme : urbanisme → administration, urgency : moyenne → faible *(sans lien)*, service : urbanisme → etat_civil_accueil | concept ambigu : urbanisme ou administration (règle du guide : urbanisme) |
+| R-0163 | fr | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0173 | darija_latn | theme : urbanisme → administration, service : urbanisme → etat_civil_accueil, sentiment : en_colere → mecontent *(sans lien)* | concept ambigu : urbanisme ou administration (règle du guide : urbanisme) |
+| R-0184 | fr | service : proprete → police_administrative *(sans lien)* | exagération du citoyen (moustiques) : laissé haute car le texte l'affirme ; limite à discuter |
+| R-0204 | ar | sentiment : neutre → en_colere *(sans lien)* | poteau sur le point de tomber |
+| R-0247 | ar | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0256 | darija_ar | theme : transport → voirie, service : travaux_voirie → police_administrative *(sans lien)*, sentiment : mecontent → en_colere *(sans lien)* | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0324 | fr | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0325 | fr | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0400 | fr | theme : urbanisme → administration, service : urbanisme → etat_civil_accueil | concept ambigu : urbanisme ou administration (règle du guide : urbanisme) |
+| R-0402 | fr | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0424 | fr | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0430 | fr | service : police_administrative → urbanisme | concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative) |
+| R-0459 | darija_ar | theme : urbanisme → administration, service : urbanisme → etat_civil_accueil | concept ambigu : urbanisme ou administration (règle du guide : urbanisme) |
+| R-0484 | ar | theme : transport → voirie | concept ambigu : transport ou voirie (règle du guide : transport) |
+| R-0493 | ar | service : police_administrative → urbanisme, sentiment : mecontent → en_colere *(sans lien)* | concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative) |
+
+Cas commentés mais correctement classés : 3 (R-0109, R-0116, R-0404).

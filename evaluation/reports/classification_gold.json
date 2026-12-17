@@ -3,7 +3,45 @@
   "n": 100,
   "review": {
     "reviewed": 100,
-    "corrected_fields": 2
+    "corrected_fields": 2,
+    "reviewers": {
+      "equipe + assistance LLM": 100
+    },
+    "comments": {
+      "R-0006": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",
+      "R-0008": "poteau sur le point de tomber",
+      "R-0009": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",
+      "R-0057": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0080": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0084": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",
+      "R-0091": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0109": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",
+      "R-0116": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0163": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0173": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0184": "exagération du citoyen (moustiques) : laissé haute car le texte l'affirme ; limite à discuter",
+      "R-0204": "poteau sur le point de tomber",
+      "R-0247": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0256": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0324": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0325": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0400": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0402": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0404": "exagération du citoyen (moustiques) : laissé haute car le texte l'affirme ; limite à discuter",
+      "R-0424": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0430": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",
+      "R-0459": "concept ambigu : urbanisme ou administration (règle du guide : urbanisme)",
+      "R-0484": "concept ambigu : transport ou voirie (règle du guide : transport)",
+      "R-0493": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)"
+    },
+    "corrections": {
+      "R-0008": [
+        "urgency"
+      ],
+      "R-0204": [
+        "urgency"
+      ]
+    }
   },
   "weights": {
     "standard": {

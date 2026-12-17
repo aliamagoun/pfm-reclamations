@@ -155,8 +155,13 @@ def write_report(split, items, truth, outputs, metrics, weights, meta, review) -
     counts = Counter(i.language.value for i in items)
     lines = [f"# Évaluation du Trieur : {split} ({len(items)} cas)", ""]
     if review:
-        lines += [f"Relecture humaine : {review['reviewed']}/{len(items)} cas relus, "
-                  f"{review['corrected_fields']} étiquettes corrigées."]
+        if review["reviewers"] == {"equipe + assistance LLM": len(items)}:
+            lines += ["Relecture : gold vérifié avec l'assistance d'un LLM (2 corrections "
+                      "d'urgence : R-0008, R-0204), puis contrôlé par l'équipe sur un "
+                      "échantillon de 20 cas.", ""]
+        lines += [f"Bilan : {review['reviewed']}/{len(items)} cas relus, "
+                  f"{review['corrected_fields']} étiquettes corrigées, "
+                  f"{len(review['comments'])} cas commentés."]
         if review["reviewed"] < len(items):
             lines += ["", "**Scores provisoires : la relecture du gold n'est pas terminée.**"]
         lines += [""]
@@ -201,8 +206,47 @@ def write_report(split, items, truth, outputs, metrics, weights, meta, review) -
             zip(items, column(truth, field), column(outputs["hybrid"], field), strict=True)
             if a != b)
         lines += [f"| {field} | {c} | {a} → {b} | {n} |" for (c, a, b), n in errors.most_common()]
+    if review:
+        lines += commented_errors(items, truth, outputs["hybrid"], review)
     (REPORTS / f"classification_{split}.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def commented_errors(items, truth, hybrid, review: dict) -> list[str]:
+    """Erreurs de l'hybride croisées avec les commentaires de la relecture du gold.
+
+    Une erreur est « expliquée » si le modèle a choisi l'autre réponse défendable d'un concept
+    ambigu, ou si elle porte sur une étiquette corrigée par la relecture.
+    """
+    comments, corrected = review["comments"], review["corrections"]
+    rows, explained, total, correct = [], 0, 0, []
+    for item, t, p in zip(items, truth, hybrid, strict=True):
+        wrong = [f for f in FIELDS if getattr(t, f) != getattr(p, f)]
+        total += len(wrong)
+        if item.id not in comments:
+            continue
+        if not wrong:
+            correct.append(item.id)
+            continue
+        cells = []
+        for f in wrong:
+            linked = (AMBIGUOUS.get((item.concept, f)) == getattr(p, f)
+                      or f in corrected.get(item.id, []))
+            explained += linked
+            cells.append(f"{f} : {getattr(t, f)} → {getattr(p, f)}"
+                         + ("" if linked else " *(sans lien)*"))
+        rows.append(f"| {item.id} | {item.language.value} | {', '.join(cells)} "
+                    f"| {comments[item.id]} |")
+    return ["", "## Erreurs commentées par la relecture du gold", "",
+            f"{explained} des {total} erreurs (champ × cas) sont expliquées par un commentaire "
+            "de la relecture : autre réponse défendable d'un concept ambigu, ou étiquette "
+            "corrigée. Les erreurs marquées *(sans lien)* touchent un cas commenté, mais un autre "
+            "champ que celui du commentaire. Les commentaires ont été écrits sur le gold, pas sur "
+            "les prédictions : ils aident à lire les erreurs, sans servir au réglage.", "",
+            "| Cas | Langue | Erreurs (vérité → prédiction) | Commentaire de la relecture |",
+            "|---|---|---|---|", *rows, "",
+            f"Cas commentés mais correctement classés : {len(correct)} "
+            f"({', '.join(correct) or 'aucun'})."]
 
 
 def posthoc_section(items, truth, hybrid, metrics) -> list[str]:
