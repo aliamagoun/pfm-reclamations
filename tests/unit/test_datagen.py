@@ -129,3 +129,22 @@ def test_texts_are_fully_rendered_and_keep_pii(items):
     for item in items:
         assert "{" not in item.text and "}" not in item.text
         assert all(p.value in item.text for p in item.pii)
+
+
+DANGEROUS = {"urb_batiment_ruine", "eau_egout_bouche", "nui_odeurs_atelier",
+             "tra_passage_pieton", "tra_feu_panne"}
+BENIGN = {"dec_depotoir_sauvage", "adm_file_attente", "ecl_branches"}
+
+
+def test_urgency_matches_situation(items, concepts):
+    allowed = {c["id"]: set(c["urgency_allowed"]) for c in concepts}
+    assert all(allowed[c] == {"haute"} for c in DANGEROUS)
+    assert all("haute" not in allowed[c] for c in BENIGN)
+    assert all(i.labels.urgency in allowed[i.concept] for i in items)
+
+
+def test_public_transport_goes_to_police_administrative(concepts):
+    buses = [c for c in concepts if c["id"].startswith("tra_") and c["article"] in
+             ("TRA-1", "TRA-4")]
+    assert len(buses) == 3
+    assert {c["service"] for c in buses} == {"police_administrative"}

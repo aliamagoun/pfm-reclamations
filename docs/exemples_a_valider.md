@@ -4,168 +4,168 @@ Données et identités fictives.
 
 ## fr
 
-**R-0154** : administration / moyenne / etat_civil_accueil / en_colere
+**R-0193** : dechets / haute / police_administrative / en_colere
 
-> Bonsoir, Je n'ai pas pu faire légaliser ma signature à Demnate, quartier Centre-ville, le responsable était absent. Je perds des journées de travail et j'aimerais que ce soit réglé cette semaine. Ça suffit, j'en ai ras-le-bol de vos promesses !
+> bjr, Chaque soir quelqu'un met le feu aux dechtes à Azilal, quartier Hay Atlas, l'air est irrespirable. Queqlu'un risque d'y laisser la vie, envoyez une equipe immediatement. Ca suffit, j'en ai ras-le-bol de vos promesses !
 
-**R-0360** : administration / faible / etat_civil_accueil / mecontent
+**R-0351** : administration / faible / etat_civil_accueil / mecontent
 
-> J'ai demandé un acte de naissance à l'état civil au quartier Hay Amalou à Khénifra et il n'est toujours pas prêt. Je ne suis pas pressé, je voudrais seulement être informé. Je ne suis pas satisfait de la gestion de ce dossier.
+> bonsoir, il y a une erreur dans mon extrait d'acte de naissance délivré au quartier Hay Amalou à Khénifra, je demande une correction. il n'y a pas d'échéance de mon côté. je ne suis pas satisfait de la gestion de ce dossier.
 
-**R-0033** : eau_assainissement / moyenne / eau_assainissement / mecontent
+**R-0071** : transport / moyenne / police_administrative / neutre
 
-> Bonsoir, Nous sommes sans eau au robinet à Kasba Tadla, quartier Hay Andalous, sans avoir ete prevenus. Tout le quartier en souffre, une solution cette semaine serait la bienvenue. J'attendais mieux de la part de la commune.
+> Madame, Monsieur, Il faut plus de véhicules sur la ligne de bus au quartier Hay Farah à Kasba Tadla, les passagers voyagent debout et serrés. Tout le quartier en souffre, une solution cette semaine serait la bienvenue. Cordialement, bonne journée à toute l'équipe.
 
-**R-0248** : transport / moyenne / police_administrative / neutre
+**R-0285** : eau_assainissement / haute / eau_assainissement / en_colere
 
-> Bonjour, Les autobus sont bondes le matin à Béni Mellal, quartier Hay Salam, les eleves restent a l'arret faute de place. Le probleme revient sans cesse et perturbe la vie des familles. Cordialement, bonne journee a toute l'equipe.
+> Une bouche d'égout est restée sans couvercle à Azilal, quartier Centre-ville, on ne la voit pas la nuit. Quelqu'un risque d'y laisser la vie, envoyez une équipe immédiatement. Nous sommes furieux, c'est du mépris envers les citoyens !
 
-**R-0377** : eau_assainissement / haute / eau_assainissement / mecontent
+**R-0372** : dechets / faible / proprete / neutre
 
-> Les egouts sont bouches au quartier Hay Al Massira à Béni Mellal, les eaux usees remontent devant les maisons. Une personne a deja ete blessee a cause de cela. Je ne suis pas satisfait de la gestion de ce dossier.
+> Il n'y a pas de bac à ordures à Khouribga, quartier Centre-ville, les gens jettent leurs sacs par terre. Ce n'est pas urgent mais ce serait bien de s'en occuper. Je vous remercie d'avance pour votre aide. Contactez-moi au 0600008978, CIN IA008978.
 
-**R-0057** : eclairage_public / faible / proprete / mecontent
+**R-0045** : dechets / faible / proprete / mecontent
 
-> La lumière publique ne passe plus à travers les arbres au quartier Hay Lakouar à Khénifra, ils n'ont pas été taillés depuis longtemps. Ce n'est pas urgent mais ce serait bien de s'en occuper. Nous sommes déçus par le manque de suivi. Je m'appelle Karim Testaoui, mon numéro est 07 00 00 26 11.
+> le conteneur a dechets a ete casse au quartier Hay Nakhil à Demnate et n'a pas ete remplace. merci de le prevoir qd vs en aurez l'occasion. nous sommes decus par le manque de suivi.
 
-**R-0252** : voirie / haute / travaux_voirie / mecontent
+**R-0248** : urbanisme / haute / urbanisme / mecontent
 
-> Bonsoir, Les dalles du trottoir sont arrachees au quartier Hay Wahda à Oued Zem, impossible de passer avec une poussette. Une personne a deja ete blessee a cause de cela. Nous sommes decus par le manque de suivi.
+> J'ai déposé une demande de permis de construire pour un trerain au quartier Centre-ville à Béni Mellal et je n'ai aucune réponse. J'en ai besoin aujourd'hui pour une hospitalsiation. Je ne suis pas satisfait de la gestion de ce dossier. Je m'appelle Youssef Fictif, mon numéro est +212600055134.
 
-**R-0406** : eau_assainissement / moyenne / eau_assainissement / mecontent
+**R-0465** : dechets / moyenne / proprete / neutre
 
-> Nous sommes sans eau au robinet au quartier Centre-ville à Demnate, sans avoir été prévenus. Tout le quartier en souffre, une solution cette semaine serait la bienvenue. J'attendais mieux de la part de la commune. Je m'appelle Salma Exempli, mon numéro est 07 00 00 87 41.
+> Cordialement, bonne journée à toute l'équipe. Un terrain vide s'est transformé en dépotoir à Kasba Tadla, quartier Hay Andalous, tout le monde y jette ses ordures. Tout le quartier en souffre, une solution cette semaine serait la bienvenue.
 
-**R-0442** : nuisances / moyenne / police_administrative / en_colere
+**R-0444** : dechets / faible / proprete / neutre
 
-> Une salle des fêtes fait un bruit infernal toutes les nuits à Khouribga, quartier Hay Fath. Cela gêne les habitants tous les jours. Y en a marre de votre incompétence !
+> madame, monsieur, les poubelles ne sont plus videes au quartier Hay Yasmine à Khouribga et les dechets debordent sur la rue. ce n'est pas urgent mais ce serait bien de s'en occuper. je vous remercie d'avance pour votre aide.
 
-**R-0428** : transport / haute / travaux_voirie / mecontent
+**R-0431** : nuisances / faible / urbanisme / en_colere
 
-> Le panneau stop a disparu au croisement au quartier Hay Andalous à Kasba Tadla, il y a souvent des accrochages. C'est très dangereux, il faut intervenir aujourd'hui même. Je ne suis pas satisfait de la gestion de ce dossier.
+> bonjour, un chantier sans autorisation fait du bruit la nuit à Béni Mellal, quartier Centre-ville, avec des marteaux-piqueurs. merci de le prévoir quand vous en aurez l'occasion. c'est une honte, vous vous moquez de nous !
 
 ## ar
 
-**R-0352** : nuisances / haute / police_administrative / mecontent
+**R-0359** : nuisances / moyenne / urbanisme / en_colere
 
-> تحية طيبة وبعد، تنبعث روائح كيميائية قوية من معمل بحي الأندلس في قصبة تادلة ويعاني الجيران من السعال. الوضع خطير جدا ويجب التدخل اليوم. نحن مستاؤون من غياب المتابعة. رقم بطاقتي الوطنية IA009444 وهاتفي +212600099444.
+> ضجيج ورش بناء غير مرخص بحي المسيرة في بني ملال يستمر طوال الليل ويمنعنا من الراحه. نرجو التدخل خلال الأيام القادمه. سئمنا من تهاونكم وإهمالكم! رقم بطاقتي الوطنية IA000486 وهاتفي 0600000486.
 
-**R-0415** : urbanisme / moyenne / urbanisme / en_colere
+**R-0333** : administration / faible / etat_civil_accueil / neutre
 
-> اضاف صاحب العمارة طابقا اضايفا بحي القدس في خريبكة يتجاوز العلو المسموح به. كل سكان الحي متضررون ونتمنى حلا خلال هذا الاسبوع. كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!
+> لم أتمكن من المصادقة على توقيعي بحي النهضة في الفقيه بن صالح بسبب غياب المسؤول. خذوا الوقت اللازم لدراسة طلبي. بارك الله فيكم وفي مجهوداتكم.
 
-**R-0070** : urbanisme / moyenne / urbanisme / en_colere
+**R-0122** : eau_assainissement / moyenne / eau_assainissement / mecontent
 
-> أضاف صاحب العمارة طابقا إضافيا بحي الأقواس في خنيفرة يتجاوز العلو المسموح به. كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع. كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!
+> تحية طيبة وبعد، الماء مقطوع عن منالزنا بحي النخيل في دمنات دون أي إشعار مسبق. كل سكان الحي مترضرون ونتمنى حلا خلال هذا الأسبوع. كنت أنتظر من الجماعة خدمة أفضل.
 
-**R-0134** : transport / moyenne / travaux_voirie / mecontent
+**R-0180** : dechets / moyenne / proprete / en_colere
 
-> السلام عليكم، يؤسفنا ان تبقى طلباتنا دون جواب. لا يوجد ممر للراجلين ولا مخفض للسرعة امام المدرسة بحي الياسمين في خريبكة والسيارات تسير بسرعة. كل سكان الحي متضررون ونتمنى حلا خلال هذا الاسبوع. يمكنكم مراسلتي على citoyen6550@example.com.
+> تحولت قطعه أرضيه فارغه إلى مطرح عشوائي للأزبال بالمدينة القديمة في بني ملال. كل سكان الحي متضررون ونتمنى حلا خلال هذا الأسبوع. كفى، لقد ضقنا ذرعا بوعودكم الكاذبه!
 
-**R-0257** : administration / haute / etat_civil_accueil / neutre
+**R-0284** : voirie / haute / eau_assainissement / neutre
 
-> الموقع الإلكتروني للجماعة لا يعمل عند طلب الوثائق وأنا أسكن بحي النهضة في الفقيه بن صالح أحتاج إلى ذلك اليوم من أجل الدخول إلى المستشفى شكرا على اهتمامكم رقم بطاقتي الوطنية IA009345 وهاتفي 0600009345.
+> انتهت أشغال إصلاح قناة الماء بوسط المدينة في قصبة تادلة لكن الخندق ترك مفتوحا ولم يعد تزفيت الطريق أصيب شخص بجروح بسبب هذا المشكل شكرا على اهتمامكم
 
-**R-0483** : transport / haute / travaux_voirie / en_colere
+**R-0484** : transport / haute / travaux_voirie / en_colere
 
-> لا يوجد ممر للراجلين ولا مخفض للسرعه أمام المدرسه بوسط المدينة في قصبة تادلة والسيارات تسير بسرعه قد يفقد أحدهم حياته أرسلوا فريقا على الفور كفى لقد ضقنا ذرعا بوعودكم الكاذبه!
+> لا يوجد ممر للراجلين ولا مخفض للسرعة امام المدرسة بوسط المدينة في قصبة تادلة والسيارات تسير بسرعة. تم نقل جارتي المسنة الى المستشفى قبل قليل. كفى، لقد ضقنا ذرعا بوعودكم الكاذبة!
 
-**R-0416** : eclairage_public / faible / proprete / neutre
+**R-0419** : urbanisme / haute / urbanisme / mecontent
 
-> تحيه طيبه وبعد، أغصان الأشجار تحجب ضوء أعمده الإناره بحي الأطلس في أزيلال ويجب تقليمها. الأمر ليس مستعجلا لكن نتمنى معالجته. شكرا على اهتمامكم. رقم بطاقتي الوطنية IA002089 وهاتفي 07 00 00 20 89.
+> منزل قديم ايل للسقوط بحي القدس في خريبكة والحجاره تتساقط من واجهته اصيب شخص بجروح بسبب هذا المشكل لست راضيا عن تدبير هذا الملف
 
-**R-0296** : urbanisme / moyenne / urbanisme / en_colere
+**R-0321** : administration / moyenne / etat_civil_accueil / mecontent
 
-> تحيه طيبه وبعد، سئمنا من تهاونكم واهمالكم! منزل قديم ايل للسقوط بوسط المدينة في بني ملال والحجاره تتساقط من واجهته. هذا الوضع يزعج السكان يوميا. رقم بطاقتي الوطنية IA000458 وهاتفي 0600000458.
+> نحن مستاؤون من غياب المتابعه. عاملني موظف الشباك بطريقه غير لائقه في مقر الجماعه بحي الزيتون في أزيلال ورفض ارشادي. تنقلت عده مرات دون جدوى. رقم بطاقتي الوطنية IA004006 وهاتفي +212600044006.
 
-**R-0490** : eclairage_public / faible / proprete / en_colere
+**R-0488** : dechets / moyenne / proprete / mecontent
 
-> السلام عليكم، أغصان الأشجار تحجب ضوء أعمده الإناره بحي الياسمين في خريبكة ويجب تقليمها. المرجو برمجه التدخل عندما تسمح الظروف. سئمنا من تهاونكم وإهمالكم!
+> السلام عليكم، لا توجد حاويات للنفايات بحي النور في وادي زم فيرمي الناس الازبال على الارض. هذا الوضع يزعج السكان يوميا. نحن مستاؤون من غياب المتابعة.
 
-**R-0287** : nuisances / moyenne / proprete / mecontent
+**R-0293** : administration / faible / etat_civil_accueil / mecontent
 
-> تحية طيبة وبعد، يؤسفنا أن تبقى طلباتنا دون جواب. انتشر البعوض بكثرة بوسط المدينة في أزيلال بسبب المياه الراكدة ونطلب رش المبيدات. المشكل يتكرر باستمرار ويؤثر على حياة الأسر.
+> السلام عليكم لم اتمكن من المصادقة على توقيعي بحي الأندلس في قصبة تادلة بسبب غياب المسؤول خذوا الوقت اللازم لدراسة طلبي كنت انتظر من الجماعة خدمة افضل
 
 ## darija_ar
 
-**R-0323** : eau_assainissement / moyenne / eau_assainissement / neutre
+**R-0350** : dechets / haute / police_administrative / neutre
 
-> الما مقطوع علينا فالروبيني فحي الزيتون فأزيلال وما علمنا حتى واحد. الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة. الله يعاونكم على الخدمة. لاكارط ديالي IA001657 وعيطو ليا على +212600011657.
+> كاين اللي كيحرق الزبل والميكا فحي الأندلس فقصبة تادلة والدخان كيدخل لينا للديور. يقد شي واحد يموت، صيفطو شي فرقة دابا دابا. الله يعاونكم على الخدمة. لاكارط ديالي IA007002 وعيطو ليا على 07 00 00 70 02.
 
-**R-0160** : voirie / faible / travaux_voirie / neutre
+**R-0149** : administration / haute / etat_civil_accueil / mecontent
 
-> الطروطوار مهرس كامل فحي الأطلس فأزيلال والناس كيتمشاو وسط الطريق. ملي تلقاو الوقت شوفو لينا هاد المشكل. الله يجازيكم بخير.
+> طلبت عقد الازدياد من الحالة المدنية فحي الأقواس فخنيفرة ومازال ما عطاوهش ليا. الاجل كيسالي غدا والا غادي يضيع ليا حقي. ما عاجبناش الحال حيت ما كاين لا متابعة لا والو.
 
-**R-0393** : dechets / moyenne / police_administrative / mecontent
+**R-0401** : dechets / faible / police_administrative / neutre
 
-> واحد المقاول لاح الردم ديال البني فحي الياسمين فخريبكة، خاصكم تخطيوه. هادشي كيبرزط السكان كل نهار. انا ما راضيش على هاد الخدمه. لاكارط ديالي IA003050 وعيطو ليا على 07 00 00 30 50.
+> واحد المقاول لاح الردم ديال البني فوسط المدينة فوادي زم، خاصكم تحيدوه. ملي تلقاو الوقت شوفو لينا هاد المشكل. الله يجازيكم بخير.
 
-**R-0118** : administration / haute / etat_civil_accueil / mecontent
+**R-0065** : eau_assainissement / haute / eau_assainissement / mecontent
 
-> السلام عليكم، طلبت عقد الازدياد من الحالة المدنية فحي الفرح فقصبة تادلة ومازال ما عطاوهش ليا. الأجل كيسالي غدا وإلا غادي يضيع ليا حقي. أنا ما راضيش على هاد الخدمة.
+> الواد الحار مخنوق فحي التضامن فأزيلال والما الخانز كيخرج قدام الديور هادشي خطر بزاف خاصكم تجيو اليوم أنا ما راضيش على هاد الخدمة
 
-**R-0184** : dechets / faible / proprete / en_colere
+**R-0192** : transport / faible / police_administrative / neutre
 
-> الكاميو ديال الزبل ما دازش فوسط المدينة فالفقيه بن صالح والميكات تجمعو فالزنقة. ماشي شي حاجة مزروبة ولكن مزيان الا صلحتوها. عيينا من هاد التخربيق ديالكم!
+> الطوبيس عمرو ما كيجي فالوقت فحي القدس فخريبكة، كنتسناو كثر من ساعه. ماشي شي حاجه مزروبه ولكن مزيان إلا صلحتوها. شكرا على الاهتمام ديالكم. لاكارط ديالي IA006563 وعيطو ليا على +212600066563.
 
-**R-0356** : administration / haute / etat_civil_accueil / en_colere
+**R-0395** : nuisances / moyenne / proprete / mecontent
 
-> سلام، ما قديتش نصحح الإمضاء ديالي فحي النور فوادي زم حيت المسؤول ما كاينش. خاصني نحط الدوسي فالمحكمة غدا الصباح، هادي آخر فرصة ليا. طلع لينا الدم، هادي حكرة!
+> سلام، الناموس كثر بزاف فحي المسيرة فوادي زم بسباب الما الواقف، بغيناكم ترشو الدوا. الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة. بقا فينا الحال حيت ما جاوبتوناش.
 
-**R-0017** : dechets / moyenne / police_administrative / mecontent
+**R-0006** : nuisances / faible / police_administrative / neutre
 
-> كاين اللي كيحرق الزبل والميكا فالمدينة القديمة فبني ملال والدخان كيدخل لينا للديور. الحومه كامله متضرره، ياريت تلقاو حل هاد السيمانه. بقا فينا الحال حيت ما جاوبتوناش. لاكارط ديالي IA006098 وعيطو ليا على +212600066098.
+> واحد النجار خدام بالماكينات النهار كامل تحت اليدور فحي أم الربيع فقصبة تادلة والصداع ما كيحبسش هادشي يقد يتسنى غير قلت نخبركم الله يعاونكم على الخمده
 
-**R-0055** : eclairage_public / moyenne / proprete / mecontent
+**R-0055** : administration / haute / etat_civil_accueil / neutre
 
-> الشجر كبر وغطى على البولات ديال الزنقه فحي الزيتون فأزيلال، خاص اللي يزبرو. هادشي كيبرزط السكان كل نهار. ما عاجبناش الحال حيت ما كاين لا متابعه لا والو. لاكارط ديالي IA003787 وعيطو ليا على 07 00 00 37 87.
+> السلام عليكم، السيت ديال الجماعة ما خدامش ملي كنطلب الوراق، أنا ساكن فحي السلام فبني ملال. محتاج هادشي اليوم على ود السبيطار. الله يجازيكم بخير.
 
-**R-0084** : dechets / moyenne / proprete / mecontent
+**R-0142** : eau_assainissement / moyenne / eau_assainissement / neutre
 
-> سلام، كاينه شي جيفه ديال حيوان جنب اطلريق فحي الأمل فالفقيه بن صالح، خاص اللي يهزها. هادشي صعب علينا المعيشه وخاصو يتحل قريب. بصارحه تقلقنا حيت عاودنا شكينا.
+> فاتورة الما جاتني طالعة بزاف هاد الشهر فحي أم الربيع فقصبة تادلة وأنا ما زدت والو فالاستهلاك. هادشي معطل ليا الغراض ديالي وبغيت شي حل قريب. إلا بغيتو شي معلومة أنا موجود.
 
-**R-0116** : administration / faible / etat_civil_accueil / en_colere
+**R-0066** : transport / moyenne / police_administrative / en_colere
 
-> كاين غير شباك واحد محلول فالجماعة فحي النخيل فدمنات والصف كيدوز فيه الصباح كامل خودو وقتكم وشوفو الطلب ديالي صافي بركا طلعتو لينا فراسنا بالكذوب!
+> سلام، الطوبيسات عامرين كل صباح فحي الفرح فقصبة تادلة والتلامد كيبقاو بلا بلاصة. الحومة كاملة متضررة، ياريت تلقاو حل هاد السيمانة. طلع لينا الدم، هادي حكرة!
 
 ## darija_latn
 
-**R-0162** : eau_assainissement / haute / travaux_voirie / mecontent
+**R-0175** : urbanisme / haute / urbanisme / neutre
 
-> sel7o l9adous dyal lma f hay riad, fquih ben salah w khellaw triq m7foura, la redmoha la zeftoha. hadchi khatar bzaf, khasskom tjiw lyoum. ma 3ajbnach l7al 7it ma kayn la motaba3a la walo.
+> salam 3likom, kayna wa7d dar 9dima ghadi trib f hay amal, fquih ben salah, l7jer kayti7 mnha. rah tjre7 wa7d b sbab hadchi. chokran 3la lihtimam dyalkom.
 
-**R-0425** : dechets / haute / proprete / en_colere
+**R-0449** : eclairage_public / haute / eclairage / mecontent
 
-> slm, safi baraka, tle3to lina f rasna b lkdob! wa7d lard khawya wellat mzebla f hay amal, fquih ben salah, kolchi kaylou7 fiha zbel. yqder chi wa7d ymout, sifto chi ferqa daba daba.
+> salam, poteau dyal do mayel bzaf f hay riad, fquih ben salah w 9rib yti7. jarti mra kbira yallah dawha l sbitar. b9a fina l7al 7it ma jawbtonach.
 
-**R-0475** : transport / moyenne / travaux_voirie / mecontent
+**R-0470** : transport / faible / police_administrative / mecontent
 
-> salam feu rouge khasser f croisement f hay atlas, azilal tomobilat kaydozo m5eltin bghinakom tda5lo f had liyam ana ma radich 3la had l5edma
+> taxiyat ma bghawch ykhedmo lcompteur f hay atlas, azilal, w kaytelbo taman li bghaw. machi chi 7aja mzerouba walakin mzyan ila sle7toha. ma 3ajbnach l7al 7it ma kayn la motaba3a la walo. smiti Nadia Demoui w nemra dyali +212600033175.
 
-**R-0472** : dechets / haute / proprete / neutre
+**R-0451** : dechets / haute / proprete / neutre
 
-> salam 3likom, ila bghito chi ma3louma ana mawjoud. kayna chi jifa dyal 7ayawan jenb tri9 f centre-ville, azilal, khass li yhezha. drari sghar f khatar, ma tsennawch 7ta tw9e3 chi mosiba. la carte dyali IA001058, 3ayto lia 3la 0600001058.
+> kayna chi jifa dyal 7ayawan jenb triq f hay nahda, fquih ben salah, khass li yhezha. drari sghar f khatar, ma tsennawch 7ta tw9e3 chi mosiba. ila bghito chi ma3loma ana mawjod.
 
-**R-0158** : administration / faible / etat_civil_accueil / mecontent
+**R-0110** : eau_assainissement / moyenne / eau_assainissement / mecontent
 
-> salam, kayn ghir guishet wahd mehloul f jama3a f hay widad, demnate, saf kaydoz fih sba7 kamel. 5oudo we9tkom w shoufo talab dyali. kont kantsenna mn jama3a ma 7sen. smiti Fatima Essaidemo w nemra dyali 07 00 00 19 99.
+> slm, lma me9tou3 3lina f robinet f hay fath, khouribga, w ma 3lemna 7ta wa7d. l7ouma kamla metdarra, yarit tl9aw 7el had simana. b9a fina l7al 7it ma jawbtonach.
 
-**R-0071** : administration / haute / etat_civil_accueil / mecontent
+**R-0050** : voirie / moyenne / travaux_voirie / en_colere
 
-> slm, bghit wa7d chahada idaria mn lbiro f hay andalib, demnate, w kol merra kaytelbo mni nefs lwra9. concours kaysed tasjil had l3chiya. b saraha t9elle9na 7it 3awdna chkina.
+> slm, hadi fdi7a, 7ta wa7d ma kaydir khdemto! zen9a dyalna ma mzeftach f centre-ville, khenifra, mli katti7 chta katwelli kolha ghiss. hadchi s3eb 3lina lm3icha w khasso yt7el 9rib.
 
-**R-0088** : voirie / haute / travaux_voirie / en_colere
+**R-0102** : voirie / faible / police_administrative / neutre
 
-> kayna wa7d l7ofra kbira f tri9 f hay tadamoun, azilal, tomobilat kaytkhasro b sbabha. rah tjre7 wa7d b sbab hadchi. 7chouma 3likom, wach katde7ko 3lina! sifto lia 3la citoyen6201@example.com.
+> wa7d l9ahwa 7atta tablat w krassa 3la trottoir kamel f hay wahda, oued zem, ma b9inach n9dro ndozo. mli tl9aw lwe9t choufo lina had lmochkil. chokran 3la lihtimam dyalkom. smiti Fatima Essaidemo w nemra dyali 0600006269.
 
-**R-0176** : administration / moyenne / etat_civil_accueil / neutre
+**R-0220** : transport / faible / police_administrative / en_colere
 
-> salam, lmowaddaf li f guichet hder m3aya khayeb f jama3a f hay amal, fquih ben salah, w ma bghach ychreh lia. mchit w jit chhal mn merra 3la walo. lah yjazikom bikhir.
+> salam 3likom, taxiyat ma bghawch ykhedmo lcompteur f centre-ville, azilal, w kaytelbo taman li bghaw. mli tl9aw lwe9t choufo lina had lmochkil. 3yina mn had tkherbi9 dyalkom!
 
-**R-0040** : voirie / moyenne / police_administrative / mecontent
+**R-0090** : dechets / moyenne / proprete / en_colere
 
-> slm, wa7d lqahwa 7atta tablat w krassa 3la trottoir kamel f hay atlas, azilal, ma bqinach nqdro ndozo. bghinakom tdakhlo f had liyam. ma 3ajbnach l7al 7it ma kayn la motaba3a la walo. la carte dyali IA001480, 3ayto lia 3la 0600001480.
+> salam, ma kaynch taro dyal zbel f hay salam, beni mellal, nass kaylou7o lmikat f lard. bghinakom tdakhlo f had liyam. 7chouma 3likom, wach katde7ko 3lina! sifto lia 3la citoyen2639@example.com.
 
-**R-0492** : transport / faible / travaux_voirie / mecontent
+**R-0497** : nuisances / haute / police_administrative / neutre
 
-> lblassa fin kantsennaw tobis mherrsa f centre-ville, kasba tadla nass wa9fin te7t chta ma kayn 7ta khatar daba ghir bghit n3lemkom b saraha t9elle9na 7it 3awdna chkina
+> lklab dalla ketro f centre-ville, fquih ben salah, w kaytab3o nass. drari sghar f khatar, ma tsennawch 7ta twqe3 chi mosiba. ila bghito chi ma3louma ana mawjoud.

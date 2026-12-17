@@ -184,7 +184,7 @@ class ComplaintGenerator:
         else:
             raise RuntimeError(f"Aucun emplacement libre pour {theme} / {split}")
 
-        levels = concept["urgencies"]
+        levels = concept["urgency_allowed"]
         urgency = self.rng.choices(levels, [URGENCY_WEIGHTS[level] for level in levels])[0]
         return _Case(
             split=split,

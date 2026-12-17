@@ -1,5 +1,7 @@
 # 48 concepts = groupes de gabarit. Un concept (toutes langues) appartient à UN SEUL split.
 # kind : choisit les phrases d'urgence adaptées (general / admin).
+# urgency_allowed : seules urgences possibles. Une situation dangereuse n'autorise que
+# « haute » ; une situation bénigne exclut « haute » (phrases de danger de mort).
 # {lieu} est remplacé par le quartier et la commune dans la langue du texte.
 
 # ---------- VOIRIE ----------
@@ -8,7 +10,7 @@
   service: travaux_voirie
   split: train
   kind: general
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: VOI-2
   fr:
     - Il y a un énorme nid-de-poule sur la route {lieu}, les voitures doivent l'éviter en zigzag.
@@ -21,7 +23,7 @@
   service: travaux_voirie
   split: train
   kind: general
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: VOI-3
   fr:
     - Le trottoir est complètement cassé {lieu}, les piétons marchent sur la route.
@@ -34,7 +36,7 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: VOI-5
   fr:
     - Un café a installé ses tables sur tout le trottoir {lieu}, on ne peut plus passer.
@@ -47,7 +49,7 @@
   service: travaux_voirie
   split: val
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: VOI-1
   fr:
     - Notre rue n'a jamais été goudronnée {lieu}, c'est de la boue en hiver et de la poussière en été.
@@ -60,7 +62,7 @@
   service: travaux_voirie
   split: test
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: VOI-2
   fr:
     - La chaussée s'est affaissée {lieu} et une partie de la route s'enfonce de jour en jour.
@@ -73,7 +75,7 @@
   service: police_administrative
   split: test
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: VOI-6
   fr:
     - Une voiture abandonnée sans plaques occupe la chaussée {lieu} depuis des mois.
@@ -88,7 +90,7 @@
   service: eau_assainissement
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: EAU-2
   fr:
     - Une canalisation d'eau potable a éclaté {lieu}, l'eau coule dans la rue sans arrêt.
@@ -101,7 +103,7 @@
   service: eau_assainissement
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [haute]
   article: EAU-3
   fr:
     - Les égouts sont bouchés {lieu}, les eaux usées remontent devant les maisons.
@@ -109,12 +111,12 @@
   ar: قنوات الصرف الصحي مختنقة {lieu} والمياه العادمة تخرج أمام المنازل.
   darija_ar: الواد الحار مخنوق {lieu} والما الخانز كيخرج قدام الديور.
   darija_latn: lwad l7ar mkhno9 {lieu}, lma lkhanez kaykhrej 9eddam dyour.
-- id: eau_tranchee_ouverte
-  theme: eau_assainissement
-  service: travaux_voirie
+- id: voi_tranchee_ouverte
+  theme: voirie
+  service: eau_assainissement
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: EAU-6
   fr:
     - Après la réparation de la conduite d'eau {lieu}, la tranchée n'a jamais été rebouchée ni regoudronnée.
@@ -127,7 +129,7 @@
   service: eau_assainissement
   split: val
   kind: admin
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: EAU-5
   fr:
     - Ma facture d'eau a triplé ce mois-ci {lieu} alors que ma consommation n'a pas changé.
@@ -140,7 +142,7 @@
   service: eau_assainissement
   split: test
   kind: general
-  urgencies: [moyenne]
+  urgency_allowed: [moyenne]
   article: EAU-1
   fr:
     - Nous sommes sans eau au robinet {lieu}, sans avoir été prévenus.
@@ -153,7 +155,7 @@
   service: eau_assainissement
   split: test
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: EAU-4
   fr:
     - Une bouche d'égout est restée sans couvercle {lieu}, on ne la voit pas la nuit.
@@ -168,7 +170,7 @@
   service: eclairage
   split: train
   kind: general
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: ECL-1
   fr:
     - Les lampadaires sont en panne {lieu}, toute la rue est dans le noir.
@@ -181,7 +183,7 @@
   service: eclairage
   split: train
   kind: general
-  urgencies: [haute]
+  urgency_allowed: [haute]
   article: ECL-3
   fr:
     - Des fils électriques dénudés pendent d'un poteau d'éclairage {lieu}, à portée de main.
@@ -194,10 +196,10 @@
   service: proprete
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: ECL-5
   fr:
-    - Les branches des arbres cachent complètement les lampadaires {lieu}, il faudrait les élaguer.
+    - Les branches des arbres cachent l'éclairage public {lieu}, il faudrait les élaguer.
     - La lumière publique ne passe plus à travers les arbres {lieu}, ils n'ont pas été taillés depuis longtemps.
   ar: أغصان الأشجار تحجب ضوء أعمدة الإنارة {lieu} ويجب تقليمها.
   darija_ar: الشجر كبر وغطى على البولات ديال الزنقة {lieu}، خاص اللي يزبرو.
@@ -207,7 +209,7 @@
   service: eclairage
   split: val
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: ECL-4
   fr:
     - Les lampadaires restent allumés toute la journée {lieu}, c'est du gaspillage d'électricité.
@@ -220,7 +222,7 @@
   service: eclairage
   split: test
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: ECL-2
   fr:
     - Notre ruelle n'a aucun point lumineux {lieu}, nous demandons l'installation de lampadaires.
@@ -233,7 +235,7 @@
   service: eclairage
   split: test
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: ECL-3
   fr:
     - Un poteau d'éclairage penche fortement {lieu} et menace de tomber.
@@ -248,7 +250,7 @@
   service: proprete
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: DEC-1
   fr:
     - Le camion de ramassage des ordures n'est pas passé {lieu}, les sacs s'entassent.
@@ -261,7 +263,7 @@
   service: proprete
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: DEC-2
   fr:
     - Il n'y a pas de bac à ordures {lieu}, les gens jettent leurs sacs par terre.
@@ -274,20 +276,20 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: DEC-4
   fr:
     - Un entrepreneur a déversé ses gravats de chantier {lieu}, il faudrait le sanctionner.
     - Un voisin jette les débris de ses travaux sur la voie publique {lieu}, malgré nos remarques.
   ar: قام مقاول برمي مخلفات البناء {lieu} ونطلب تحرير مخالفة في حقه.
-  darija_ar: واحد المقاول لاح الردم ديال البني {lieu}، خاصكم تخطيوه.
-  darija_latn: wa7d lmo9awil la7 redem dyal lbni {lieu}, khasskom tkhettiweh.
+  darija_ar: واحد المقاول لاح الردم ديال البني {lieu}، خاصكم تحيدوه.
+  darija_latn: wa7d lmo9awil la7 redem dyal lbni {lieu}, khasskom t7ydoh.
 - id: dec_animal_mort
   theme: dechets
   service: proprete
   split: val
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: DEC-5
   fr:
     - Le cadavre d'un animal se trouve au bord de la route {lieu}, il faut l'enlever.
@@ -300,7 +302,7 @@
   service: proprete
   split: test
   kind: general
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne]
   article: DEC-3
   fr:
     - Un terrain vide s'est transformé en dépotoir {lieu}, tout le monde y jette ses ordures.
@@ -313,7 +315,7 @@
   service: police_administrative
   split: test
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: DEC-6
   fr:
     - Des gens brûlent des ordures et du plastique {lieu}, la fumée entre chez nous.
@@ -328,7 +330,7 @@
   service: urbanisme
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: URB-1
   fr:
     - Une construction est en cours sans autorisation {lieu}, aucun panneau de permis n'est affiché.
@@ -341,7 +343,7 @@
   service: urbanisme
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [haute]
   article: URB-3
   fr:
     - Une vieille maison menace de s'effondrer {lieu}, des pierres tombent de la façade.
@@ -354,7 +356,7 @@
   service: urbanisme
   split: train
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: URB-2
   fr:
     - J'ai déposé une demande de permis de construire pour un terrain {lieu} et je n'ai aucune réponse.
@@ -367,7 +369,7 @@
   service: urbanisme
   split: val
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: URB-4
   fr:
     - Un propriétaire a construit un mur qui empiète sur le passage public {lieu}.
@@ -380,7 +382,7 @@
   service: urbanisme
   split: test
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: URB-1
   fr:
     - Un étage supplémentaire a été ajouté à un immeuble {lieu}, au-delà de la hauteur permise.
@@ -393,7 +395,7 @@
   service: urbanisme
   split: test
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: URB-5
   fr:
     - J'attends la note de renseignements urbanistiques pour un terrain {lieu}.
@@ -408,7 +410,7 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: NUI-1
   fr:
     - Un café met la musique très fort jusqu'à deux heures du matin {lieu}, on ne dort plus.
@@ -421,7 +423,7 @@
   service: urbanisme
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: NUI-2
   fr:
     - Un chantier sans autorisation fait du bruit la nuit {lieu}, avec des marteaux-piqueurs.
@@ -434,7 +436,7 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [haute]
   article: NUI-3
   fr:
     - Une usine dégage des odeurs chimiques très fortes {lieu}, les voisins toussent.
@@ -447,7 +449,7 @@
   service: police_administrative
   split: val
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [moyenne, haute]
   article: NUI-4
   fr:
     - Une meute de chiens errants circule {lieu} et aboie toute la nuit.
@@ -460,7 +462,7 @@
   service: police_administrative
   split: test
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: NUI-1
   fr:
     - Une menuiserie utilise ses machines toute la journée au rez-de-chaussée {lieu}, le vacarme est continu.
@@ -473,7 +475,7 @@
   service: proprete
   split: test
   kind: general
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: NUI-5
   fr:
     - Une mare d'eau stagnante attire des nuées de moustiques {lieu}, nous demandons une désinsectisation.
@@ -488,7 +490,7 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: TRA-1
   fr:
     - Le bus n'arrive jamais à l'heure {lieu}, on attend parfois plus d'une heure.
@@ -501,7 +503,7 @@
   service: travaux_voirie
   split: train
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [haute]
   article: TRA-3
   fr:
     - Le feu de circulation est en panne au carrefour {lieu}, les voitures passent toutes en même temps.
@@ -514,7 +516,7 @@
   service: police_administrative
   split: train
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: TRA-2
   fr:
     - Les petits taxis refusent de mettre le compteur {lieu} et demandent le prix qu'ils veulent.
@@ -524,10 +526,10 @@
   darija_latn: taxiyat ma bghawch ykhedmo lcompteur {lieu}, w kaytelbo taman li bghaw.
 - id: tra_abribus_casse
   theme: transport
-  service: travaux_voirie
+  service: police_administrative
   split: val
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: TRA-4
   fr:
     - L'abribus est détruit {lieu}, les voyageurs attendent sous la pluie.
@@ -540,7 +542,7 @@
   service: travaux_voirie
   split: test
   kind: general
-  urgencies: [moyenne, haute]
+  urgency_allowed: [haute]
   article: TRA-5
   fr:
     - Il n'y a ni passage piéton ni ralentisseur devant l'école {lieu}, les voitures roulent vite.
@@ -553,7 +555,7 @@
   service: police_administrative
   split: test
   kind: general
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: TRA-1
   fr:
     - Les autobus sont bondés le matin {lieu}, les élèves restent à l'arrêt faute de place.
@@ -568,7 +570,7 @@
   service: etat_civil_accueil
   split: train
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: ADM-1
   fr:
     - J'ai demandé un acte de naissance à l'état civil {lieu} et il n'est toujours pas prêt.
@@ -581,7 +583,7 @@
   service: etat_civil_accueil
   split: train
   kind: admin
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: ADM-4
   fr:
     - L'agent du guichet m'a mal parlé à la commune {lieu} et a refusé de m'expliquer la procédure.
@@ -594,7 +596,7 @@
   service: etat_civil_accueil
   split: train
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: ADM-5
   fr:
     - Le site de la commune affiche une erreur quand je demande un document en ligne, j'habite {lieu}.
@@ -607,7 +609,7 @@
   service: etat_civil_accueil
   split: val
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: ADM-2
   fr:
     - On m'a demandé trois fois les mêmes papiers pour un certificat administratif {lieu}.
@@ -620,7 +622,7 @@
   service: etat_civil_accueil
   split: test
   kind: admin
-  urgencies: [faible, moyenne]
+  urgency_allowed: [faible, moyenne]
   article: ADM-3
   fr:
     - Un seul guichet est ouvert à la commune {lieu}, la file d'attente dure toute la matinée.
@@ -633,7 +635,7 @@
   service: etat_civil_accueil
   split: test
   kind: admin
-  urgencies: [faible, moyenne, haute]
+  urgency_allowed: [faible, moyenne, haute]
   article: ADM-2
   fr:
     - Je n'ai pas pu faire légaliser ma signature {lieu}, le responsable était absent.

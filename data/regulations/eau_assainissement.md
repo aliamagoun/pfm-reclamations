@@ -18,4 +18,4 @@ Un regard sans couvercle est sécurisé sous 12 heures par une barrière, puis l
 L'abonné peut contester une facture anormale dans les 30 jours. Le compteur est vérifié sur place et une réponse écrite est donnée sous 15 jours.
 
 ## EAU-6 : Remise en état après travaux
-Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service des travaux de voirie refait le revêtement sous 10 jours.
+Après une intervention sur une conduite, la tranchée est rebouchée sous 48 heures. Le service eau et assainissement, responsable du chantier, fait refaire le revêtement sous 10 jours.
