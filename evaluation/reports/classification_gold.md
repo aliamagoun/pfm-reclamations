@@ -1,8 +1,6 @@
 # Évaluation du Trieur : gold (100 cas)
 
-Relecture humaine : 0/100 cas relus, 0 étiquettes corrigées.
-
-**Scores provisoires : la relecture du gold n'est pas terminée.**
+Relecture humaine : 100/100 cas relus, 2 étiquettes corrigées.
 
 Modèle : `qwen2.5:7b`, 6 exemples few-shot, 1.92 s par réclamation (LLM).
 Poids du LLM dans la fusion, standard : theme 0.5, urgency 0.5, service 0.5, sentiment 0.2.
@@ -13,7 +11,7 @@ Poids du LLM dans la fusion, darija : theme 0.5, urgency 0.2, service 0.25, sent
 | Champ | LLM seul | Classifieur seul | Hybride | IC 95 % hybride | ≥ 0.85 |
 |---|---|---|---|---|---|
 | theme | 0.804 | 0.600 | 0.804 | 0.73 à 0.88 | non |
-| urgency | 0.853 | 0.630 | 0.863 | 0.79 à 0.92 | oui |
+| urgency | 0.871 | 0.611 | 0.862 | 0.79 à 0.92 | oui |
 | service | 0.798 | 0.496 | 0.798 | 0.72 à 0.87 | non |
 | sentiment | 0.859 | 0.699 | 0.829 | 0.75 à 0.90 | non |
 
@@ -22,7 +20,7 @@ Poids du LLM dans la fusion, darija : theme 0.5, urgency 0.2, service 0.25, sent
 | Champ | fr (n=50) | ar (n=25) | darija_ar (n=13) | darija_latn (n=12) | Écart max |
 |---|---|---|---|---|---|
 | theme | 0.807 | 0.794 | 0.725 | 0.771 | 0.082 |
-| urgency | 0.959 | 0.919 | 0.742 | 0.348 | 0.611 |
+| urgency | 0.959 | 0.958 | 0.797 | 0.348 | 0.611 |
 | service | 0.851 | 0.758 | 0.548 | 0.750 | 0.303 |
 | sentiment | 0.922 | 0.917 | 0.778 | 0.615 | 0.307 |
 
@@ -31,7 +29,7 @@ Poids du LLM dans la fusion, darija : theme 0.5, urgency 0.2, service 0.25, sent
 | Champ | fr (n=50) | ar (n=25) | darija_ar (n=13) | darija_latn (n=12) | Écart max |
 |---|---|---|---|---|---|
 | theme | 0.754 | 0.498 | 0.167 | 0.321 | 0.587 |
-| urgency | 0.678 | 0.675 | 0.315 | 0.615 | 0.363 |
+| urgency | 0.678 | 0.636 | 0.255 | 0.615 | 0.423 |
 | service | 0.584 | 0.365 | 0.224 | 0.333 | 0.360 |
 | sentiment | 0.773 | 0.685 | 0.849 | 0.229 | 0.620 |
 
@@ -40,7 +38,7 @@ Poids du LLM dans la fusion, darija : theme 0.5, urgency 0.2, service 0.25, sent
 | Champ | fr (n=50) | ar (n=25) | darija_ar (n=13) | darija_latn (n=12) | Écart max |
 |---|---|---|---|---|---|
 | theme | 0.807 | 0.794 | 0.725 | 0.771 | 0.082 |
-| urgency | 0.959 | 0.919 | 0.803 | 0.348 | 0.611 |
+| urgency | 0.959 | 0.958 | 0.742 | 0.348 | 0.611 |
 | service | 0.851 | 0.758 | 0.548 | 0.750 | 0.303 |
 | sentiment | 0.923 | 0.820 | 0.778 | 0.497 | 0.426 |
 
@@ -68,8 +66,8 @@ Lignes : vérité. Colonnes : prédiction.
 | | faible | haute | moyenne |
 |---|---|---|---|
 | **faible** | 24 | 1 | 3 |
-| **haute** | · | 32 | 3 |
-| **moyenne** | 2 | 5 | 30 |
+| **haute** | · | 33 | 4 |
+| **moyenne** | 2 | 4 | 29 |
 
 ### service
 
@@ -91,6 +89,27 @@ Lignes : vérité. Colonnes : prédiction.
 | **mecontent** | 2 | 24 | 7 |
 | **neutre** | 2 | 3 | 29 |
 
+## Analyse a posteriori (non officielle)
+
+**Ces chiffres ne sont pas les scores officiels.** Calculés après lecture des erreurs du gold, ils n'ont servi à aucun réglage : prompt, guide et poids sont restés inchangés.
+
+Pour trois concepts, la règle d'annotation est discutable et le modèle choisit systématiquement l'autre réponse défendable :
+
+| Concept | Réponse du guide | Autre réponse défendable |
+|---|---|---|
+| Passage piéton devant une école | thème transport | thème voirie |
+| Note de renseignements urbanistiques | thème et service urbanisme | thème administration, service etat_civil_accueil |
+| Atelier bruyant | service police_administrative | service urbanisme |
+
+| Champ | F1 officiel (hybride) | F1 en acceptant les deux réponses |
+|---|---|---|
+| theme | 0.804 | 0.980 |
+| urgency | 0.862 | 0.862 |
+| service | 0.798 | 0.913 |
+| sentiment | 0.829 | 0.829 |
+
+**Pourquoi le classifieur seul est faible** : par construction du split, les situations du test (concepts) ne sont jamais vues à l'entraînement. Avec 300 exemples, la régression logistique sur embeddings reconnaît des situations proches de celles qu'elle a apprises, mais généralise mal à des situations nouvelles ; le LLM, lui, s'appuie sur les définitions du prompt.
+
 ## Erreurs de l'hybride par concept
 
 | Champ | Concept | Vérité → prédiction | Cas |
@@ -99,14 +118,13 @@ Lignes : vérité. Colonnes : prédiction.
 | theme | urb_note_renseignement | urbanisme → administration | 6 |
 | theme | nui_atelier_bruyant | nuisances → urbanisme | 1 |
 | theme | adm_legalisation | administration → voirie | 1 |
+| urgency | ecl_poteau_penche | haute → moyenne | 3 |
 | urgency | nui_atelier_bruyant | faible → moyenne | 2 |
 | urgency | eau_coupure | moyenne → haute | 2 |
-| urgency | ecl_poteau_penche | haute → moyenne | 2 |
 | urgency | urb_etage_illegal | moyenne → haute | 1 |
 | urgency | tra_bus_surcharge | moyenne → faible | 1 |
 | urgency | urb_note_renseignement | moyenne → faible | 1 |
 | urgency | ecl_rue_non_equipee | faible → moyenne | 1 |
-| urgency | ecl_poteau_penche | moyenne → haute | 1 |
 | urgency | adm_file_attente | moyenne → haute | 1 |
 | urgency | voi_affaissement | haute → moyenne | 1 |
 | urgency | voi_vehicule_abandonne | faible → haute | 1 |

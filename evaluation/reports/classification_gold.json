@@ -2,8 +2,8 @@
   "split": "gold",
   "n": 100,
   "review": {
-    "reviewed": 0,
-    "corrected_fields": 0
+    "reviewed": 100,
+    "corrected_fields": 2
   },
   "weights": {
     "standard": {
@@ -37,11 +37,11 @@
         "gap": 0.082
       },
       "urgency": {
-        "f1": 0.853,
+        "f1": 0.871,
         "by_language": {
           "fr": 0.959,
-          "ar": 0.919,
-          "darija_ar": 0.742,
+          "ar": 0.958,
+          "darija_ar": 0.797,
           "darija_latn": 0.348
         },
         "gap": 0.611
@@ -79,14 +79,14 @@
         "gap": 0.587
       },
       "urgency": {
-        "f1": 0.63,
+        "f1": 0.611,
         "by_language": {
           "fr": 0.678,
-          "ar": 0.675,
-          "darija_ar": 0.315,
+          "ar": 0.636,
+          "darija_ar": 0.255,
           "darija_latn": 0.615
         },
-        "gap": 0.363
+        "gap": 0.423
       },
       "service": {
         "f1": 0.496,
@@ -121,11 +121,11 @@
         "gap": 0.082
       },
       "urgency": {
-        "f1": 0.863,
+        "f1": 0.862,
         "by_language": {
           "fr": 0.959,
-          "ar": 0.919,
-          "darija_ar": 0.803,
+          "ar": 0.958,
+          "darija_ar": 0.742,
           "darija_latn": 0.348
         },
         "gap": 0.611

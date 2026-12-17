@@ -30,6 +30,14 @@ from reclamations.schemas import Labels, Language
 REPORTS = PROJECT_ROOT / "evaluation" / "reports"
 SYSTEMS = {"llm": "LLM seul", "classifier": "Classifieur seul", "hybrid": "Hybride"}
 TARGET = 0.85
+# Concepts dont la règle d'annotation est discutable, avec l'autre réponse défendable.
+# Identifiés APRÈS lecture des erreurs du gold : jamais utilisés pour régler le système.
+AMBIGUOUS = {
+    ("tra_passage_pieton", "theme"): "voirie",
+    ("urb_note_renseignement", "theme"): "administration",
+    ("urb_note_renseignement", "service"): "etat_civil_accueil",
+    ("nui_atelier_bruyant", "service"): "urbanisme",
+}
 
 
 def load_inputs(ids: list[str]) -> tuple[list[str], np.ndarray]:
@@ -184,6 +192,7 @@ def write_report(split, items, truth, outputs, metrics, weights, meta, review) -
                   "|---" * (len(values) + 1) + "|"]
         for value, row in zip(values, confusion_matrix(t, p, labels=values), strict=True):
             lines.append(f"| **{value}** | " + " | ".join(str(n) if n else "·" for n in row) + " |")
+    lines += posthoc_section(items, truth, outputs["hybrid"], metrics)
     lines += ["", "## Erreurs de l'hybride par concept", "",
               "| Champ | Concept | Vérité → prédiction | Cas |", "|---|---|---|---|"]
     for field in FIELDS:
@@ -194,6 +203,35 @@ def write_report(split, items, truth, outputs, metrics, weights, meta, review) -
         lines += [f"| {field} | {c} | {a} → {b} | {n} |" for (c, a, b), n in errors.most_common()]
     (REPORTS / f"classification_{split}.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def posthoc_section(items, truth, hybrid, metrics) -> list[str]:
+    """F1 si l'on accepte aussi la réponse alternative des concepts ambigus."""
+    lines = ["", "## Analyse a posteriori (non officielle)", "",
+             "**Ces chiffres ne sont pas les scores officiels.** Calculés après lecture "
+             "des erreurs du gold, ils n'ont servi à aucun réglage : prompt, guide et poids sont "
+             "restés inchangés.", "",
+             "Pour trois concepts, la règle d'annotation est discutable et le modèle choisit "
+             "systématiquement l'autre réponse défendable :", "",
+             "| Concept | Réponse du guide | Autre réponse défendable |", "|---|---|---|",
+             "| Passage piéton devant une école | thème transport | thème voirie |",
+             "| Note de renseignements urbanistiques | thème et service urbanisme "
+             "| thème administration, service etat_civil_accueil |",
+             "| Atelier bruyant | service police_administrative | service urbanisme |", "",
+             "| Champ | F1 officiel (hybride) | F1 en acceptant les deux réponses |",
+             "|---|---|---|"]
+    for field in FIELDS:
+        lenient = [
+            t if AMBIGUOUS.get((item.concept, field)) == p else p
+            for item, t, p in zip(items, column(truth, field), column(hybrid, field), strict=True)]
+        lines.append(f"| {field} | {metrics['hybrid'][field]['f1']:.3f} "
+                     f"| {macro_f1(column(truth, field), lenient):.3f} |")
+    lines += ["", "**Pourquoi le classifieur seul est faible** : par construction du split, les "
+              "situations du test (concepts) ne sont jamais vues à l'entraînement. Avec 300 "
+              "exemples, la régression logistique sur embeddings reconnaît des situations proches "
+              "de celles qu'elle a apprises, mais généralise mal à des situations nouvelles ; le "
+              "LLM, lui, s'appuie sur les définitions du prompt."]
+    return lines
 
 
 def main() -> None:
