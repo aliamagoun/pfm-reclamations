@@ -1,6 +1,7 @@
 """Lieux connus et géocodage hors ligne : aucune adresse n'est envoyée à un service externe."""
 
 import csv
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -65,3 +66,14 @@ def geocode(text: str) -> Location | None:
             return Location(place.commune, place.quartier, place.lat, place.lon)
     center = in_commune[0]  # première ligne de chaque commune : le centre-ville
     return Location(center.commune, None, center.lat, center.lon)
+
+
+def nearest_place(lat: float, lon: float, max_km: float = 5.0) -> Place | None:
+    """Quartier connu le plus proche de coordonnées fournies par un formulaire."""
+    def km(place: Place) -> float:
+        dlat = (place.lat - lat) * 111.0
+        dlon = (place.lon - lon) * 111.0 * math.cos(math.radians(lat))
+        return math.hypot(dlat, dlon)
+
+    best = min(load_places(), key=km)
+    return best if km(best) <= max_km else None

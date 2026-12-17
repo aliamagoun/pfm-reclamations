@@ -27,6 +27,9 @@ from reclamations.schemas import (
 )
 
 N_EXAMPLES = 6
+# Places réservées aux dossiers corrigés par un humain : e5 regroupe l'arabizi par style plus
+# que par sens, si bien qu'une correction utile peut ne pas figurer parmi les plus proches.
+N_CORRECTIONS = 2
 WEIGHTS_PATH = DATA_DIR / "fusion_weights.json"
 
 # Reprend docs/guide_annotation.md : toute modification doit être faite aux deux endroits.
@@ -92,15 +95,33 @@ def language_group(language: Language) -> str:
     return "standard" if language in (Language.FR, Language.AR) else "darija"
 
 
-def find_examples(vector: np.ndarray, k: int = N_EXAMPLES,
-                  exclude_ids: list[str] | None = None) -> list[dict]:
-    """Voisins étiquetés : split train, ou nouveaux dossiers corrigés par un humain.
+_CORRECTED = """
+    SELECT c.id, c.text_masked, k.theme, k.urgency, k.service, k.sentiment
+    FROM complaints c
+    JOIN LATERAL (SELECT * FROM classifications WHERE complaint_id = c.id AND source = 'human'
+                  ORDER BY created_at DESC LIMIT 1) k ON TRUE
+    WHERE c.split IS NULL AND EXISTS (SELECT 1 FROM corrections WHERE complaint_id = c.id)
+      AND c.id <> ALL(%s)
+    ORDER BY c.embedding <=> %s::vector LIMIT %s"""
 
-    Les splits val et test (donc le gold) sont toujours exclus.
+
+def find_examples(vector: np.ndarray, k: int = N_EXAMPLES,
+                  exclude_ids: list[str] | None = None,
+                  use_corrections: bool = True) -> list[dict]:
+    """Exemples few-shot, du plus proche au moins proche.
+
+    Jusqu'à N_CORRECTIONS dossiers corrigés par un humain, puis les voisins étiquetés : split
+    train, ou nouveaux dossiers validés par un humain. Val et test (donc le gold) sont exclus.
+    L'évaluation désactive les corrections pour ne pas dépendre des démonstrations.
     """
+    exclude_ids = exclude_ids or []
     with connect() as conn:
         conn.execute("SET LOCAL hnsw.ef_search = 200")
-        return conn.execute(
+        corrected = conn.execute(
+            _CORRECTED, (exclude_ids, to_pgvector(vector), N_CORRECTIONS)
+        ).fetchall() if use_corrections else []
+        exclude_ids = [*exclude_ids, *(e["id"] for e in corrected)]
+        return corrected + conn.execute(
             """SELECT c.id, c.text_masked, k.theme, k.urgency, k.service, k.sentiment
                FROM complaints c
                JOIN LATERAL (
@@ -111,7 +132,7 @@ def find_examples(vector: np.ndarray, k: int = N_EXAMPLES,
                WHERE (c.split = 'train' OR (c.split IS NULL AND k.source = 'human'))
                  AND c.id <> ALL(%s)
                ORDER BY c.embedding <=> %s::vector LIMIT %s""",
-            (exclude_ids or [], to_pgvector(vector), k),
+            (exclude_ids, to_pgvector(vector), k - len(corrected)),
         ).fetchall()
 
 

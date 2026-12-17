@@ -21,6 +21,8 @@ uv run python -m reclamations.agents.classifier            # entraîne le classi
 uv run python -m evaluation.preprocessing                  # langue, PII, géocodage
 uv run python -m evaluation.classification --split val --tune   # réglage (jamais sur le gold)
 uv run python -m evaluation.classification --split gold    # mesure finale, cache du LLM
+uv run python -m evaluation.investigation                  # RAG, doublons, signaux
+uv run python scripts/demo.py --help                       # démo de bout en bout
 uv run pytest -m "not llm and not db"                      # tests rapides
 uv run pytest                                              # tous (base et Ollama requis)
 uv run ruff check .
@@ -48,6 +50,15 @@ uv run ruff check .
 - Fusion par champ : poids du LLM et probabilités du classifieur, par groupe de langues
   (`data/fusion_weights.json`). Le prompt reprend `docs/guide_annotation.md` : modifier les deux.
 - **Ne jamais modifier le prompt après avoir lu les erreurs du gold** sans le signaler dans le rapport.
+
+## Graphe (LangGraph)
+`preprocess → superviseur ⇄ trieur / enqueteur / redacteur → human_review [interrupt()] → finalize`
+- État en dictionnaires JSON, texte masqué uniquement ; thread_id = identifiant du dossier.
+- Aucun effet de bord dans `human_review` (réexécuté à la reprise) : écritures dans `finalize`.
+- Règles du Superviseur codées (`SUP-*`, `FLAG-*`) et journalisées dans `audit_log` (chaîne SHA-256).
+- Les dossiers corrigés par un humain occupent 2 places few-shot (`N_CORRECTIONS`).
+- Seuils réglés hors gold : doublons (`data/duplicate_thresholds.json`, train+val), bonus de
+  thème du RAG (val), poids de fusion (val + Darija de train par concept exclu).
 
 ## Méthode
 Étapes 1 à 8, avec arrêt et « go » des étudiants après chacune.

@@ -16,6 +16,21 @@ uv run python -m reclamations.datagen --show 10
 uv run pytest
 ```
 
+## Démo en ligne de commande
+Chaque commande est un processus distinct : la validation reprend le graphe là où il s'était
+arrêté, grâce au checkpointer PostgreSQL.
+
+```
+uv run python scripts/seed_db.py
+uv run python -m reclamations.agents.classifier
+uv run python scripts/demo.py submit "السلام عليكم، سميتي رشيد. الما مقطوع علينا فحي السلام فبني ملال من البارح. النمرة ديالي 0612345678" --date 2026-10-13T18:00
+uv run python scripts/demo.py queue
+uv run python scripts/demo.py show C-...
+uv run python scripts/demo.py review C-... edit --body "..." --fix urgency=haute
+uv run python scripts/demo.py audit C-...
+```
+`--date` rejoue une date passée, par exemple pendant le pic d'octobre à Béni Mellal.
+
 ## Données synthétiques
 | | Train | Val | Test | Total |
 |---|---|---|---|---|
@@ -31,8 +46,8 @@ Limite : un score obtenu sur des données synthétiques ne garantit pas la perfo
 ## Avancement
 - [x] Étape 1 : fondations et données
 - [x] Étape 2 : prétraitement et Trieur
-- [ ] Étape 3 : Enquêteur et Rédacteur
-- [ ] Étape 4 : graphe et boucle humaine
+- [x] Étape 3 : Enquêteur et Rédacteur
+- [x] Étape 4 : graphe et boucle humaine
 - [ ] Étape 5 : sécurité et traçabilité
 - [ ] Étape 6 : API
 - [ ] Étape 7 : frontend

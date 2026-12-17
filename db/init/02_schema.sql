@@ -10,8 +10,9 @@ CREATE TABLE complaints (
     geom            geography(Point, 4326),
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     status          TEXT NOT NULL DEFAULT 'recue'
-                    CHECK (status IN ('recue', 'en_traitement', 'a_valider', 'validee',
-                                      'rejetee', 'erreur')),
+                    -- historique : jeu synthétique, considéré comme déjà traité
+                    CHECK (status IN ('historique', 'recue', 'en_traitement', 'a_valider',
+                                      'validee', 'rejetee', 'erreur')),
     injection_score REAL NOT NULL DEFAULT 0,
     split           TEXT CHECK (split IN ('train', 'val', 'test')),  -- NULL hors jeu synthétique
     is_gold         BOOLEAN NOT NULL DEFAULT FALSE,

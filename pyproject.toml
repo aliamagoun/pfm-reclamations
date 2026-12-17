@@ -8,6 +8,8 @@ dependencies = [
     "fr-core-news-md",
     "httpx>=0.27",
     "joblib>=1.6.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-postgres>=3.3.0",
     "presidio-analyzer>=2.2.366",
     "psycopg[binary,pool]>=3.2",
     "pydantic>=2.8",
@@ -53,3 +55,7 @@ markers = [
     "db: nécessite la base PostgreSQL démarrée",
     "llm: nécessite Ollama",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# Un motif d'injection par ligne, plus lisible qu'un motif coupé.
+"src/reclamations/preprocessing/injection.py" = ["E501"]

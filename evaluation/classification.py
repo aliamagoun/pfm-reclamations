@@ -64,7 +64,7 @@ def llm_predictions(split: str, items, texts: list[str], vectors: np.ndarray,
     start = time.perf_counter()
     predictions = []
     for item, text, vector, skip in zip(items, texts, vectors, excluded, strict=True):
-        examples = trieur.find_examples(vector, exclude_ids=skip)
+        examples = trieur.find_examples(vector, exclude_ids=skip, use_corrections=False)
         # Langue de référence : identique à la détection (evaluation.preprocessing : 100 %).
         predictions.append(trieur.classify_with_llm(text, item.language, examples, client))
     meta = {"model": client.model, "n_examples": trieur.N_EXAMPLES,
