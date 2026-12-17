@@ -33,6 +33,14 @@ class Settings(BaseSettings):
 
     embedding_model: str = "intfloat/multilingual-e5-base"
 
+    # API : la clé est obligatoire (au moins 32 caractères), voir .env.example.
+    api_key: SecretStr = SecretStr("")
+    cors_origins: str = "http://localhost:3000"  # liste séparée par des virgules
+    rate_limit_default: str = "120/minute"
+    rate_limit_submit: str = "10/minute"
+    enable_docs: bool = False
+    demo_allow_backdate: bool = True  # autorise created_at dans la soumission (démo)
+
     @property
     def database_dsn(self) -> str:
         # make_conninfo échappe correctement les caractères spéciaux du mot de passe.

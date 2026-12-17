@@ -23,6 +23,9 @@ uv run python -m evaluation.classification --split val --tune   # réglage (jama
 uv run python -m evaluation.classification --split gold    # mesure finale, cache du LLM
 uv run python -m evaluation.investigation                  # RAG, doublons, signaux
 uv run python scripts/demo.py --help                       # démo de bout en bout
+uv run python scripts/verify_audit.py --anchor             # vérifie l'audit, ancre hors base
+uv run uvicorn reclamations.api.main:app --host 127.0.0.1 --port 8000   # API (clé dans .env)
+git config core.hooksPath .githooks                        # hook : bloque si un test échoue
 uv run pytest -m "not llm and not db"                      # tests rapides
 uv run pytest                                              # tous (base et Ollama requis)
 uv run ruff check .
@@ -59,6 +62,12 @@ uv run ruff check .
 - Les dossiers corrigés par un humain occupent 2 places few-shot (`N_CORRECTIONS`).
 - Seuils réglés hors gold : doublons (`data/duplicate_thresholds.json`, train+val), bonus de
   thème du RAG (val), poids de fusion (val + Darija de train par concept exclu).
+
+## API et sécurité
+- Toutes les routes `/v1/*` exigent `X-API-Key` ; `create_app()` refuse de démarrer sans clé.
+- Toute nouvelle route renvoyant du texte libre doit passer par `views.safe()`.
+- Décisions et justifications : `docs/decisions.md` ; déploiement : `docs/deploiement.md`.
+- Ne jamais commiter avec `--no-verify` : le hook bloque si ruff ou un test échoue.
 
 ## Méthode
 Étapes 1 à 8, avec arrêt et « go » des étudiants après chacune.

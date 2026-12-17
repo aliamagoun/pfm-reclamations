@@ -48,7 +48,7 @@ Limite : un score obtenu sur des données synthétiques ne garantit pas la perfo
 - [x] Étape 2 : prétraitement et Trieur
 - [x] Étape 3 : Enquêteur et Rédacteur
 - [x] Étape 4 : graphe et boucle humaine
-- [ ] Étape 5 : sécurité et traçabilité
-- [ ] Étape 6 : API
+- [x] Étape 5 : sécurité et traçabilité
+- [x] Étape 6 : API (voir docs/deploiement.md)
 - [ ] Étape 7 : frontend
 - [ ] Étape 8 : évaluation et documentation

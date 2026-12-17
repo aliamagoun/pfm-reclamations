@@ -25,7 +25,15 @@ def _config(complaint_id: str) -> dict:
 
 def submit(raw_text: str, channel: str = "formulaire", lat: float | None = None,
            lon: float | None = None, created_at: datetime | None = None) -> str:
-    """Masque, enregistre puis traite une réclamation jusqu'à l'attente de validation.
+    """Enregistre puis traite une réclamation jusqu'à l'attente de validation (CLI)."""
+    complaint_id, text_masked = create(raw_text, channel, lat, lon, created_at)
+    process(complaint_id, text_masked)
+    return complaint_id
+
+
+def create(raw_text: str, channel: str = "formulaire", lat: float | None = None,
+           lon: float | None = None, created_at: datetime | None = None) -> tuple[str, str]:
+    """Masque et enregistre la réclamation ; renvoie (identifiant, texte masqué).
 
     Le texte brut ne quitte jamais cette fonction : seul le texte masqué est stocké et transmis.
     `created_at` sert uniquement aux démonstrations (rejouer une date passée).
@@ -48,8 +56,12 @@ def submit(raw_text: str, channel: str = "formulaire", lat: float | None = None,
              place and place.quartier, lon, lon, lat, created_at, to_pgvector(vector)))
         audit.append(complaint_id, "systeme", "soumission",
                      {"channel": channel, "pii_masked": masked.counts}, conn=conn)
-    _run(complaint_id, {"complaint_id": complaint_id, "text_masked": masked.text})
-    return complaint_id
+    return complaint_id, masked.text
+
+
+def process(complaint_id: str, text_masked: str) -> None:
+    """Fait tourner les agents jusqu'à la validation humaine (peut prendre 10 à 30 s)."""
+    _run(complaint_id, {"complaint_id": complaint_id, "text_masked": text_masked})
 
 
 def resume(complaint_id: str, decision: HumanDecision) -> None:
