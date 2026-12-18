@@ -4,8 +4,8 @@
 - **Synthétiques** : 48 situations, écrites par l'équipe, avec bruit par règles. Les vraies
   réclamations sont plus longues, plus ambiguës, mélangent les langues. Un score obtenu ici ne
   garantit pas la performance réelle.
-- Gold de 100 cas, vérifié avec l'assistance d'un LLM puis contrôlé par l'équipe sur 20 cas :
-  quelques erreurs d'étiquette peuvent subsister.
+- Gold de 100 cas, vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008,
+  R-0204), sans contrôle humain systématique : des erreurs d'étiquette peuvent subsister.
 - Un défaut du générateur a été trouvé à la relecture (un poteau « sur le point de tomber »
   pouvait recevoir l'urgence moyenne) ; d'autres peuvent exister.
 

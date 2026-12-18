@@ -155,10 +155,9 @@ def write_report(split, items, truth, outputs, metrics, weights, meta, review) -
     counts = Counter(i.language.value for i in items)
     lines = [f"# Évaluation du Trieur : {split} ({len(items)} cas)", ""]
     if review:
-        if review["reviewers"] == {"equipe + assistance LLM": len(items)}:
+        if review["reviewers"] == {"assistance LLM": len(items)}:
             lines += ["Relecture : gold vérifié avec l'assistance d'un LLM (2 corrections "
-                      "d'urgence : R-0008, R-0204), puis contrôlé par l'équipe sur un "
-                      "échantillon de 20 cas.", ""]
+                      "d'urgence : R-0008, R-0204).", ""]
         lines += [f"Bilan : {review['reviewed']}/{len(items)} cas relus, "
                   f"{review['corrected_fields']} étiquettes corrigées, "
                   f"{len(review['comments'])} cas commentés."]

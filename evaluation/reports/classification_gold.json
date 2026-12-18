@@ -5,7 +5,7 @@
     "reviewed": 100,
     "corrected_fields": 2,
     "reviewers": {
-      "equipe + assistance LLM": 100
+      "assistance LLM": 100
     },
     "comments": {
       "R-0006": "concept ambigu pour le service : police administrative ou urbanisme (règle du guide : police_administrative)",

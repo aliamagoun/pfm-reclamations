@@ -1,6 +1,6 @@
 # Évaluation du Trieur : gold (100 cas)
 
-Relecture : gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204), puis contrôlé par l'équipe sur un échantillon de 20 cas.
+Relecture : gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204).
 
 Bilan : 100/100 cas relus, 2 étiquettes corrigées, 25 cas commentés.
 

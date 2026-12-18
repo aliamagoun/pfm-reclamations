@@ -77,10 +77,9 @@ def write_synthesis(pre, gold, inv, drafts, ops, saved) -> str:
         "Généré par `uv run python -m evaluation.run_all`. Aucun seuil ni poids n'a été réglé "
         "sur le gold ; les chiffres sont rapportés même quand la cible est manquée.", "",
         "## 1. Classification (gold, 100 cas)", "",
-        f"Gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204), "
-        f"puis contrôlé par l'équipe sur un échantillon de 20 cas "
-        f"({review['corrected_fields']} étiquettes corrigées, {len(review['comments'])} cas "
-        f"commentés).", "",
+        "Gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204). "
+        f"Bilan : {review['corrected_fields']} étiquettes corrigées, {len(review['comments'])} "
+        "cas commentés.", "",
         "| Champ | LLM seul | Classifieur seul | Hybride | Cible ≥ 0,85 | Écart max entre langues |",
         "|---|---|---|---|---|---|"]
     for field, m in hybrid.items():

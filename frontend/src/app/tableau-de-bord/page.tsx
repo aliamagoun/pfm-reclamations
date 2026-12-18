@@ -186,7 +186,10 @@ export default function DashboardPage() {
         <section className="mt-8" aria-labelledby="f1-title">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="f1-title" className="flex items-center gap-2 text-lg font-semibold"><Target className="size-5 text-primary" aria-hidden />Classification : F1 macro sur le gold</h2>
-            <p className="text-xs text-muted-foreground">{gold.n} cas, cible {TARGET}, système hybride</p>
+            <p className="text-xs text-muted-foreground">
+              {gold.n} cas, cible {TARGET}, système hybride. Gold vérifié avec l&apos;assistance d&apos;un LLM
+              (2 corrections d&apos;urgence : R-0008, R-0204).
+            </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Object.keys(FIELD_NAMES).map((field) => (

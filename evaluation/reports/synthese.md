@@ -4,7 +4,7 @@ Généré par `uv run python -m evaluation.run_all`. Aucun seuil ni poids n'a é
 
 ## 1. Classification (gold, 100 cas)
 
-Gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204), puis contrôlé par l'équipe sur un échantillon de 20 cas (2 étiquettes corrigées, 25 cas commentés).
+Gold vérifié avec l'assistance d'un LLM (2 corrections d'urgence : R-0008, R-0204). Bilan : 2 étiquettes corrigées, 25 cas commentés.
 
 | Champ | LLM seul | Classifieur seul | Hybride | Cible ≥ 0,85 | Écart max entre langues |
 |---|---|---|---|---|---|

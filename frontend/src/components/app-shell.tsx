@@ -124,7 +124,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">{children}</main>
       <footer className="mx-auto max-w-[1600px] px-4 pb-6 text-xs text-muted-foreground sm:px-6 lg:px-8">
-        Prototype pédagogique — ENSA Béni Mellal. Données entièrement fictives. Toute réponse est validée par un agent avant envoi.
+        Prototype académique (ENSA Béni Mellal), sans lien avec le portail national chikaya.ma.
+        Données entièrement fictives. Toute réponse est validée par un agent avant envoi.
       </footer>
     </div>
   );

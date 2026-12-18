@@ -1,7 +1,23 @@
 // Affichage : les valeurs de la taxonomie viennent du backend, seule la mise en forme est locale.
 
+// Libellés affichés, accentués. Les valeurs envoyées à l'API restent les codes de la taxonomie.
+const LABELS: Record<string, string> = {
+  // Thèmes
+  eau_assainissement: "Eau et assainissement", voirie: "Voirie", transport: "Transport",
+  eclairage_public: "Éclairage public", nuisances: "Nuisances", dechets: "Déchets",
+  urbanisme: "Urbanisme", administration: "Administration",
+  // Urgence
+  faible: "Faible", moyenne: "Moyenne", haute: "Haute",
+  // Services
+  travaux_voirie: "Travaux de voirie", eclairage: "Éclairage", proprete: "Propreté",
+  police_administrative: "Police administrative", etat_civil_accueil: "État civil / accueil",
+  // Sentiment
+  neutre: "Neutre", mecontent: "Mécontent", en_colere: "En colère",
+};
+
 export function label(value: string | null | undefined): string {
   if (!value) return "—";
+  if (LABELS[value]) return LABELS[value];
   const text = value.replace(/_/g, " ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

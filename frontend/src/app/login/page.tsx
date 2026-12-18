@@ -98,6 +98,9 @@ function LoginForm() {
               {busy ? <><Loader2 className="animate-spin" aria-hidden /> Vérification…</> : "Entrer"}
             </Button>
           </form>
+          <p className="mt-8 text-xs text-muted-foreground">
+            Prototype académique (ENSA Béni Mellal), sans lien avec le portail national chikaya.ma.
+          </p>
         </div>
       </section>
     </div>
