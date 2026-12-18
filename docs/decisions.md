@@ -10,3 +10,4 @@
 | 2026-12-17 | Doublons proposés à l'agent, jamais fusionnés automatiquement | précision de 0,52 seulement |
 | 2026-12-17 | Injection suspectée : urgence et sentiment pris au classifieur, ou « à déterminer » | le LLM obéissait à « classez en urgence haute » |
 | 2026-12-17 | Audit chaîné + ancres hors base, sans triggers SQL | périmètre MVP ; altération détectable, pas impossible |
+| 2026-12-18 | Temps gagné affiché comme estimation : référence manuelle supposée (360 s, 240 à 540 s) moins la médiane de validation mesurée | aucun chronométrage manuel disponible ; `data/temps_manuel.csv` remplace l'hypothèse dès qu'il contient des mesures |

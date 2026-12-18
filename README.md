@@ -46,7 +46,7 @@ Synthèse : `evaluation/reports/synthese.md`. Principaux résultats :
 | Pics injectés retrouvés | 2 / 2 | |
 | Brouillons citant l'article attendu (30 cas) | 63 % | |
 | Injections détectées (jeu de développement) | 15 / 15 | |
-| Temps gagné | à mesurer (référence manuelle) | |
+| Temps gagné par réclamation (**estimation**, référence manuelle de 360 s supposée, non mesurée) | ≈ 340 s (fourchette 220 à 520 s) | |
 
 ## Documentation
 | Document | Contenu |

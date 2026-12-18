@@ -1,0 +1,9 @@
+{
+ "manual_time": {
+  "seconds": 360,
+  "low": 240,
+  "high": 540,
+  "measured": false,
+  "note": "Hypothèse non mesurée : traitement manuel d'une réclamation (lecture, classement, recherche du règlement, rédaction). Remplacée par data/temps_manuel.csv (colonnes cas;secondes) dès qu'il contient des mesures."
+ }
+}

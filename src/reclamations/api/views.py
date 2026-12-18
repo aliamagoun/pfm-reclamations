@@ -6,7 +6,7 @@ un agent aurait saisi une donnée personnelle dans une réponse modifiée.
 
 import json
 
-from reclamations import audit
+from reclamations import audit, time_saved
 from reclamations.agents.superviseur import RULES
 from reclamations.config import PROJECT_ROOT
 from reclamations.db import connect
@@ -116,7 +116,9 @@ def kpi() -> dict:
                       count(*) FILTER (WHERE action = 'accept') AS accepted,
                       count(*) FILTER (WHERE action = 'edit') AS edited,
                       count(*) FILTER (WHERE action = 'reject') AS rejected,
-                      avg(duration_s) AS mean_duration_s
+                      avg(duration_s) AS mean_duration_s,
+                      percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_s)
+                        AS median_duration_s
                FROM reviews""").fetchone()
         result = {
             "by_status": counts("SELECT status AS key, count(*) AS n FROM complaints GROUP BY 1"),
@@ -133,6 +135,10 @@ def kpi() -> dict:
         }
     if reviews["total"]:
         result["draft_acceptance_rate"] = round(reviews["accepted"] / reviews["total"], 3)
+    # Temps gagné : toujours une estimation (référence manuelle supposée tant qu'elle
+    # n'est pas mesurée dans data/temps_manuel.csv).
+    median_s = reviews["median_duration_s"]
+    result["time_saved"] = time_saved.estimate(float(median_s) if median_s is not None else None)
     gold = _report("classification_gold.json")
     if gold:
         result["classification_gold"] = {

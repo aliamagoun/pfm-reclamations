@@ -5,23 +5,23 @@
 
 Étapes : prétraitement, classification (gold, cache du LLM), enquête, brouillons + juge,
 indicateurs d'exploitation (base), temps gagné. Aucun réglage n'est fait ici.
-Temps manuel de référence : data/temps_manuel.csv (colonnes cas;secondes), chronométré par
-l'équipe sur des réclamations traitées à la main ; sans ce fichier, le gain n'est pas calculé.
+Temps gagné : toujours une estimation (voir reclamations.time_saved). Référence manuelle :
+mesures de data/temps_manuel.csv si le fichier en contient, sinon l'hypothèse de
+evaluation/config.json (360 s, fourchette 240 à 540 s, non mesurée).
 """
 
 import argparse
-import csv
 import json
 import subprocess
 import sys
-from statistics import mean, median
+from statistics import median
 
 from evaluation.preprocessing import measure
-from reclamations.config import DATA_DIR, PROJECT_ROOT
+from reclamations.config import PROJECT_ROOT
 from reclamations.db import connect
+from reclamations.time_saved import estimate
 
 REPORTS = PROJECT_ROOT / "evaluation" / "reports"
-MANUAL_TIMES = DATA_DIR / "temps_manuel.csv"
 TARGET_F1 = 0.85
 
 
@@ -64,19 +64,11 @@ def operations() -> dict:
     }
 
 
-def manual_baseline() -> list[float]:
-    if not MANUAL_TIMES.exists():
-        return []
-    with MANUAL_TIMES.open(encoding="utf-8-sig", newline="") as file:
-        return [float(row["secondes"]) for row in csv.DictReader(file, delimiter=";")
-                if row.get("secondes")]
-
-
 def yes(ok: bool) -> str:
     return "oui" if ok else "non"
 
 
-def write_synthesis(pre, gold, inv, drafts, ops, manual) -> str:
+def write_synthesis(pre, gold, inv, drafts, ops, saved) -> str:
     hybrid = gold["metrics"]["hybrid"]
     review = gold["review"]
     d, check = drafts["summary"], drafts["judge_check"]
@@ -148,17 +140,29 @@ def write_synthesis(pre, gold, inv, drafts, ops, manual) -> str:
             f"- Durée médiane de validation : {ops['review_seconds_median']} s ; traitement "
             f"automatique médian (soumission → file de validation) : "
             f"{ops['automatic_seconds_median']} s sur {ops['automatic_cases']} dossiers."]
-    if manual and ops["review_seconds_median"]:
-        saved = mean(manual) - ops["review_seconds_median"]
-        lines += [f"- Temps manuel de référence : {mean(manual):.0f} s en moyenne sur "
-                  f"{len(manual)} cas chronométrés par l'équipe. **Temps gagné estimé : "
-                  f"{saved:.0f} s par réclamation ({saved / mean(manual):.0%}).** Estimation "
-                  "grossière : petits effectifs, agents qui connaissent déjà le système."]
+    if saved:
+        if saved["manual_measured"]:
+            reference = (f"{saved['manual_s']:.0f} s (médiane de {saved['manual_n']} cas "
+                         f"chronométrés par l'équipe, de {saved['manual_low_s']:.0f} à "
+                         f"{saved['manual_high_s']:.0f} s)")
+        else:
+            reference = (f"{saved['manual_s']:.0f} s (fourchette {saved['manual_low_s']:.0f} à "
+                         f"{saved['manual_high_s']:.0f} s), **hypothèse non mesurée** "
+                         "(`evaluation/config.json`)")
+        lines += [
+            f"- Temps manuel de référence : {reference}.",
+            f"- **Temps gagné (estimation) : {saved['saved_s']} s par réclamation "
+            f"({saved['saved_ratio']:.0%}), fourchette {saved['saved_low_s']} à "
+            f"{saved['saved_high_s']} s.** Calcul : référence manuelle moins la durée médiane "
+            f"de validation mesurée ({saved['review_median_s']} s) ; le traitement automatique "
+            "se déroule pendant que l'agent travaille sur d'autres dossiers.",
+            "- C'est une estimation, pas une mesure : petit échantillon de démonstration, "
+            "agents qui connaissent déjà le système"
+            + ("." if saved["manual_measured"] else ", et référence manuelle supposée. "
+               "Des mesures réelles notées dans `data/temps_manuel.csv` (colonnes "
+               "`cas;secondes`) remplaceront automatiquement l'hypothèse.")]
     else:
-        lines += ["- **Temps gagné : non calculé.** Il manque la référence manuelle : "
-                  "chronométrer une dizaine de réclamations traitées à la main (lecture, "
-                  "classement, recherche du règlement, rédaction) et les noter dans "
-                  "`data/temps_manuel.csv` (colonnes `cas;secondes`)."]
+        lines += ["- **Temps gagné : non calculé** (aucune validation humaine enregistrée)."]
     lines += ["", "## 6. Sécurité et traçabilité", "",
               "- Injection : 15 attaques sur 15 détectées, 0 fausse alerte sur 12 cas piégeux "
               "et sur les 500 réclamations synthétiques (jeu de développement : mesure optimiste).",
@@ -180,11 +184,12 @@ def main() -> None:
     gold = json.loads((REPORTS / "classification_gold.json").read_text("utf-8"))
     inv = json.loads((REPORTS / "investigation.json").read_text("utf-8"))
     drafts = json.loads((REPORTS / "drafts_judged.json").read_text("utf-8"))
-    ops, manual = operations(), manual_baseline()
+    ops = operations()
+    saved = estimate(ops["review_seconds_median"])
     (REPORTS / "synthese.md").write_text(
-        write_synthesis(pre, gold, inv, drafts, ops, manual), encoding="utf-8", newline="\n")
+        write_synthesis(pre, gold, inv, drafts, ops, saved), encoding="utf-8", newline="\n")
     (REPORTS / "synthese.json").write_text(json.dumps(
-        {"preprocessing": pre, "operations": ops, "manual_seconds": manual,
+        {"preprocessing": pre, "operations": ops, "time_saved_estimate": saved,
          "drafts": drafts["summary"], "judge_check": drafts["judge_check"]},
         indent=1, ensure_ascii=False) + "\n", "utf-8")
     print("\nSynthèse écrite dans evaluation/reports/synthese.md")

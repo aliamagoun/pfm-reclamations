@@ -39,3 +39,7 @@
   fonctionne plus.
 - Le classifieur n'est pas réentraîné avec les corrections humaines ; seules les 2 places
   few-shot en profitent.
+- Temps gagné : **estimation**, pas une mesure. La référence manuelle (360 s, fourchette 240
+  à 540 s) est une hypothèse de `evaluation/config.json` ; la durée de validation vient de
+  quelques décisions de démonstration prises par des agents qui connaissent le système.
+  Des chronométrages réels dans `data/temps_manuel.csv` remplacent l'hypothèse.

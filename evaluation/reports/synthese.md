@@ -47,8 +47,10 @@ Ces règles ont été écrites en voyant train et val : test donne la mesure hon
 
 - Décisions humaines enregistrées : 7 (démonstrations comprises) : 3 acceptées telles quelles, 1 modifiées, 3 rejetées ; taux d'acceptation sans modification 43%. Échantillon de démonstration, non représentatif.
 - Dossiers avec corrections d'étiquettes : 3.
-- Durée médiane de validation : 20.0 s ; traitement automatique médian (soumission → file de validation) : 5.6 s sur 8 dossiers.
-- **Temps gagné : non calculé.** Il manque la référence manuelle : chronométrer une dizaine de réclamations traitées à la main (lecture, classement, recherche du règlement, rédaction) et les noter dans `data/temps_manuel.csv` (colonnes `cas;secondes`).
+- Durée médiane de validation : 20.0 s ; traitement automatique médian (soumission → file de validation) : 8.6 s sur 14 dossiers.
+- Temps manuel de référence : 360 s (fourchette 240 à 540 s), **hypothèse non mesurée** (`evaluation/config.json`).
+- **Temps gagné (estimation) : 340 s par réclamation (94%), fourchette 220 à 520 s.** Calcul : référence manuelle moins la durée médiane de validation mesurée (20.0 s) ; le traitement automatique se déroule pendant que l'agent travaille sur d'autres dossiers.
+- C'est une estimation, pas une mesure : petit échantillon de démonstration, agents qui connaissent déjà le système, et référence manuelle supposée. Des mesures réelles notées dans `data/temps_manuel.csv` (colonnes `cas;secondes`) remplaceront automatiquement l'hypothèse.
 
 ## 6. Sécurité et traçabilité
 

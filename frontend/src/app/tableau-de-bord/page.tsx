@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  BookOpenText, CheckCircle2, Clock, Copy, FileStack, Hourglass, LayoutDashboard, PenLine, Target, TriangleAlert,
+  BookOpenText, CheckCircle2, Clock, FlaskConical, Timer, Copy, FileStack, Hourglass, LayoutDashboard, PenLine, Target, TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
 import { F1ByLanguage, HorizontalBars } from "@/components/charts";
@@ -19,7 +19,15 @@ interface Kpi {
   by_language: Record<string, number>;
   by_theme: Record<string, number>;
   by_commune: Record<string, number>;
-  reviews: { total: number; accepted: number; edited: number; rejected: number; mean_duration_s: number | null };
+  reviews: {
+    total: number; accepted: number; edited: number; rejected: number;
+    mean_duration_s: number | null; median_duration_s: number | null;
+  };
+  time_saved?: {
+    label: "estimation"; manual_s: number; manual_low_s: number; manual_high_s: number;
+    manual_measured: boolean; manual_n: number; review_median_s: number;
+    saved_s: number; saved_low_s: number; saved_high_s: number; saved_ratio: number;
+  } | null;
   corrections_by_field: Record<string, number>;
   pending: number;
   draft_acceptance_rate?: number;
@@ -51,6 +59,44 @@ function Stat({ icon: Icon, title, value, hint, tone = "neutral" }: {
           <p className="text-2xl font-semibold tabular-nums">{value}</p>
           {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function TimeSavedCard({ estimate }: { estimate: NonNullable<Kpi["time_saved"]> }) {
+  return (
+    <Card className="gap-0 border-dashed py-4">
+      <CardContent className="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div className="flex items-start gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+            <Timer className="size-5" aria-hidden />
+          </span>
+          <div>
+            <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              Temps gagné par réclamation
+              <span className="inline-flex items-center gap-1 rounded-full border border-accent-foreground/25 bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-foreground uppercase">
+                <FlaskConical className="size-3" aria-hidden />estimation
+              </span>
+            </p>
+            <p className="text-2xl font-semibold tabular-nums">
+              ≈ {(estimate.saved_s / 60).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} min
+              <span className="ml-2 text-sm font-normal text-muted-foreground">
+                ({estimate.saved_s} s, {Math.round(estimate.saved_ratio * 100)} %)
+              </span>
+            </p>
+            <p className="text-xs text-muted-foreground">
+              fourchette {estimate.saved_low_s} à {estimate.saved_high_s} s
+            </p>
+          </div>
+        </div>
+        <p className="max-w-2xl flex-1 text-xs leading-relaxed text-muted-foreground">
+          Référence manuelle {estimate.manual_measured
+            ? `mesurée : médiane de ${estimate.manual_n} cas chronométrés (${estimate.manual_low_s} à ${estimate.manual_high_s} s)`
+            : `supposée, non mesurée : ${estimate.manual_s} s (${estimate.manual_low_s} à ${estimate.manual_high_s} s)`}
+          {" "}moins la durée médiane de validation mesurée ({estimate.review_median_s} s). Échantillon de démonstration :
+          à confirmer par des chronométrages réels.
+        </p>
       </CardContent>
     </Card>
   );
@@ -130,10 +176,11 @@ export default function DashboardPage() {
         <Stat icon={PenLine} title="Brouillons acceptés tels quels"
           value={kpi.draft_acceptance_rate != null ? `${Math.round(kpi.draft_acceptance_rate * 100)} %` : "—"}
           hint={`${reviews.accepted} acceptés, ${reviews.edited} modifiés, ${reviews.rejected} rejetés`} />
-        <Stat icon={Clock} title="Durée moyenne de validation"
-          value={reviews.mean_duration_s != null ? `${Math.round(reviews.mean_duration_s)} s` : "—"}
+        <Stat icon={Clock} title="Durée médiane de validation"
+          value={reviews.median_duration_s != null ? `${Math.round(reviews.median_duration_s)} s` : "—"}
           hint="de l'ouverture du dossier à la décision" />
       </div>
+      {kpi.time_saved && <div className="mt-4"><TimeSavedCard estimate={kpi.time_saved} /></div>}
 
       {gold && (
         <section className="mt-8" aria-labelledby="f1-title">

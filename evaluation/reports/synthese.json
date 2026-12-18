@@ -48,10 +48,23 @@
   "acceptance_rate": 0.429,
   "cases_with_corrections": 3,
   "review_seconds_median": 20.0,
-  "automatic_seconds_median": 5.6,
-  "automatic_cases": 8
+  "automatic_seconds_median": 8.6,
+  "automatic_cases": 14
  },
- "manual_seconds": [],
+ "time_saved_estimate": {
+  "label": "estimation",
+  "manual_s": 360,
+  "manual_low_s": 240,
+  "manual_high_s": 540,
+  "manual_measured": false,
+  "manual_n": 0,
+  "manual_source": "hypothèse de evaluation/config.json, non mesurée",
+  "review_median_s": 20.0,
+  "saved_s": 340,
+  "saved_low_s": 220,
+  "saved_high_s": 520,
+  "saved_ratio": 0.944
+ },
  "drafts": {
   "fr": {
    "n": 10,
