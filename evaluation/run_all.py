@@ -25,6 +25,11 @@ REPORTS = PROJECT_ROOT / "evaluation" / "reports"
 TARGET_F1 = 0.85
 
 
+def seconds(value: float | None) -> str:
+    """Durée lisible ; « non mesurée » sans décision chronométrée (ex. démo en ligne de commande)."""
+    return "non mesurée" if value is None else f"{value} s"
+
+
 def run(module: str, *args: str) -> None:
     print(f"\n=== {module} {' '.join(args)}", flush=True)
     subprocess.run([sys.executable, "-W", "ignore", "-m", module, *args], check=True,
@@ -136,7 +141,7 @@ def write_synthesis(pre, gold, inv, drafts, ops, saved) -> str:
             f"{ops['rejected']} rejetées ; taux d'acceptation sans modification "
             f"{ops['acceptance_rate']:.0%}. Échantillon de démonstration, non représentatif.",
             f"- Dossiers avec corrections d'étiquettes : {ops['cases_with_corrections']}.",
-            f"- Durée médiane de validation : {ops['review_seconds_median']} s ; traitement "
+            f"- Durée médiane de validation : {seconds(ops['review_seconds_median'])} ; traitement "
             f"automatique médian (soumission → file de validation) : "
             f"{ops['automatic_seconds_median']} s sur {ops['automatic_cases']} dossiers."]
     if saved:

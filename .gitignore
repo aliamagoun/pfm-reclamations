@@ -15,3 +15,20 @@ node_modules/
 # Outils locaux
 .claude/settings.local.json
 data/models/
+# LaTeX (fichiers de compilation ; le PDF du rapport est versionné)
+*.aux
+*.log
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.xdv
+# Dossier de rendu (produit localement)
+rendu/
