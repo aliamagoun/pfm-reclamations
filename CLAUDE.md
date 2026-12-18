@@ -25,6 +25,7 @@ uv run python -m evaluation.investigation                  # RAG, doublons, sign
 uv run python -m evaluation.run_all                        # tous les KPI -> reports/synthese.md
 uv run python scripts/demo.py --help                       # démo de bout en bout
 uv run python scripts/verify_audit.py --anchor             # vérifie l'audit, ancre hors base
+uv run python scripts/captures.py                          # captures du rapport (next start requis)
 uv run uvicorn reclamations.api.main:app --host 127.0.0.1 --port 8000   # API (clé dans .env)
 git config core.hooksPath .githooks                        # hook : bloque si un test échoue
 uv run pytest -m "not llm and not db"                      # tests rapides

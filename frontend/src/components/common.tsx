@@ -138,13 +138,15 @@ export function StatusBadge({ status }: { status: string }) {
 
 const FLAG_ICONS: Record<string, LucideIcon> = {
   "FLAG-CONF": CircleAlert, "FLAG-DUP": Copy, "FLAG-SIG": Radar, "FLAG-URG": Siren,
-  "FLAG-GEO": MapPinOff, "FLAG-TBD": ShieldAlert,
+  "FLAG-GEO": MapPinOff, "FLAG-TBD": ShieldAlert, "SEC-INJ": ShieldAlert,
 };
 
 export function FlagBadge({ code, description }: { code: string; description?: string }) {
   const Icon = FLAG_ICONS[code] ?? Info;
   const badge = (
-    <Badge variant="outline" className="gap-1 border-warning-ink/25 bg-warning-soft font-mono text-[11px] text-warning-ink">
+    <Badge variant="outline" className={cn("gap-1 font-mono text-[11px]", code.startsWith("SEC-")
+      ? "border-danger-ink/25 bg-danger-soft text-danger-ink"
+      : "border-warning-ink/25 bg-warning-soft text-warning-ink")}>
       <Icon className="size-3" aria-hidden /> {code.replace("FLAG-", "")}
     </Badge>
   );

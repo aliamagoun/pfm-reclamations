@@ -65,7 +65,8 @@ function QueueCard({ item, flags, selected, onSelect }: {
           <ThemeDot theme={item.theme} className="size-3" />
           <span className="truncate font-medium">{label(item.theme)}</span>
         </div>
-        <UrgencyBadge value={item.urgency} />
+        {/* FLAG-TBD : urgence à fixer par l'agent (injection suspectée). */}
+        <UrgencyBadge value={item.urgency} pending={flags?.some((f) => f.code === "FLAG-TBD")} />
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1"><MapPin className="size-3" aria-hidden />{item.commune ?? "Lieu inconnu"}</span>
@@ -90,9 +91,15 @@ function QueueSkeleton() {
   );
 }
 
-function QueueOverview({ queue }: { queue: QueueItem[] }) {
+function QueueOverview({ queue, flags }: {
+  queue: QueueItem[]; flags: Record<string, { code: string; label: string }[]>;
+}) {
   const counts = { haute: 0, moyenne: 0, faible: 0 } as Record<string, number>;
-  for (const item of queue) counts[item.urgency ?? "faible"] = (counts[item.urgency ?? "faible"] ?? 0) + 1;
+  for (const item of queue) {
+    // Injection suspectée (FLAG-TBD) : urgence à déterminer, non comptée.
+    if (flags[item.id]?.some((f) => f.code === "FLAG-TBD")) continue;
+    counts[item.urgency ?? "faible"] = (counts[item.urgency ?? "faible"] ?? 0) + 1;
+  }
   const oldest = queue.reduce<string | null>((o, i) => (!o || i.created_at < o ? i.created_at : o), null);
   const stats = [
     { label: "En attente", value: queue.length, className: "text-foreground" },
@@ -482,10 +489,15 @@ function CaseView({ id, taxonomy, onDone }: { id: string; taxonomy: Taxonomy; on
             </p>
           </figure>
 
-          {!!detail.flags?.length && (
+          {(!!detail.flags?.length || !!detail.triage?.overridden?.length) && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-xs font-medium text-muted-foreground">Points d&apos;attention</span>
-              {detail.flags.map((flag) => <FlagBadge key={flag.code} code={flag.code} description={flag.label} />)}
+              {/* Règle SEC-INJ du Trieur (journal d'audit) : champs du LLM ignorés, classifieur seul. */}
+              {!!detail.triage?.overridden?.length && (
+                <FlagBadge code="SEC-INJ" description={`Injection suspectée : ${detail.triage.overridden
+                  .map((f) => FIELD_NAMES[f as Field] ?? f).join(" et ").toLowerCase()} du LLM ignorés (classifieur seul).`} />
+              )}
+              {detail.flags?.map((flag) => <FlagBadge key={flag.code} code={flag.code} description={flag.label} />)}
             </div>
           )}
           {!!detail.route?.length && (
@@ -597,7 +609,7 @@ function ValidationPage() {
         <section id="dossier" aria-label="Dossier sélectionné" className="min-w-0 scroll-mt-20">
           {selected && taxonomy
             ? <CaseView key={selected} id={selected} taxonomy={taxonomy} onDone={done} />
-            : selected ? <CaseSkeleton /> : <QueueOverview queue={queue ?? []} />}
+            : selected ? <CaseSkeleton /> : <QueueOverview queue={queue ?? []} flags={flags} />}
         </section>
       </div>
     </>
