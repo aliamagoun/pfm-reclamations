@@ -111,6 +111,8 @@ def test_dashboard_endpoints(client):
     kpi = client.get("/v1/kpi", headers=HEADERS).json()
     assert kpi["by_status"]["historique"] == 500
     assert kpi["classification_gold"]["f1"]["hybrid"]["theme"] > 0
+    assert set(kpi["classification_gold"]["f1_by_language"]["urgency"]) == {
+        "fr", "ar", "darija_ar", "darija_latn"}
     signals = client.get("/v1/signals", headers=HEADERS).json()
     assert {(s["commune"], s["theme"]) for s in signals} >= {
         ("Béni Mellal", "eau_assainissement"), ("Khouribga", "dechets")}

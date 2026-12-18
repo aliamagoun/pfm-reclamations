@@ -138,7 +138,10 @@ def kpi() -> dict:
         result["classification_gold"] = {
             "n": gold["n"], "review": gold["review"],
             "f1": {s: {f: m["f1"] for f, m in fields.items()}
-                   for s, fields in gold["metrics"].items()}}
+                   for s, fields in gold["metrics"].items()},
+            # Hybride, par champ et par langue (effectifs faibles : à lire avec prudence).
+            "f1_by_language": {f: m["by_language"]
+                               for f, m in gold["metrics"]["hybrid"].items()}}
     if investigation := _report("investigation.json"):
         result["investigation"] = {k: v for k, v in investigation.items() if k != "signals"}
     return result
